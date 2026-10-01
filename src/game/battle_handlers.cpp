@@ -175,7 +175,7 @@ void onSceneCastSkillCostMp(net::Session& session, const proto::SceneCastSkillCo
     book.setMp(book.maxMp());
 
     proto::SyncLineupNotify sync;
-    sync.lineup = scene::lineupInfo(*player);
+    sync.lineup = scene::activeLineup(*player);
     sync.reason_list.push_back(proto::SyncLineupReason::SyncLineupReason_SyncReasonMpAdd);
     session.send(cmd::SyncLineupNotify, sync);
 
@@ -404,7 +404,7 @@ void onSceneReviveAfterRebattle(net::Session& session,
     // Nobody here ever carries damage between fights, but the client has just drawn
     // the party as dead and only redraws it from the lineup notify.
     proto::SyncLineupNotify sync;
-    sync.lineup = scene::lineupInfo(*player);
+    sync.lineup = scene::activeLineup(*player);
     session.send(cmd::SyncLineupNotify, sync);
 
     proto::SceneReviveAfterRebattleScRsp rsp;

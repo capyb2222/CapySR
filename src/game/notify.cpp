@@ -29,7 +29,7 @@ void lineupChanged(net::Session& session, Player& player) {
     session.send(cmd::SceneGroupRefreshScNotify, refresh);
 
     proto::SyncLineupNotify sync;
-    sync.lineup = scene::lineupInfo(player);
+    sync.lineup = scene::activeLineup(player);
     session.send(cmd::SyncLineupNotify, sync);
 }
 

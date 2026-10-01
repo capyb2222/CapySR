@@ -128,7 +128,7 @@ proto::GetChallengeScRsp history(const Player* player) {
 }
 
 proto::LineupInfo extraLineup(const Player& player, const std::vector<uint32_t>& party,
-                              proto::ExtraLineupType type) {
+                              proto::ExtraLineupType type, uint32_t leader) {
     Roster roster = player.roster();
 
     proto::LineupInfo info;
@@ -138,7 +138,7 @@ proto::LineupInfo extraLineup(const Player& player, const std::vector<uint32_t>&
     info.index = static_cast<uint32_t>(type) + 10;
     info.max_mp = maxMp(party);
     info.mp = info.max_mp;
-    info.leader_slot = 0;
+    info.leader_slot = leader < party.size() ? leader : 0;
 
     uint32_t slot = 0;
     for (uint32_t avatarId : party) {
@@ -148,7 +148,8 @@ proto::LineupInfo extraLineup(const Player& player, const std::vector<uint32_t>&
 }
 
 proto::LineupInfo lineup(const Player& player, uint32_t stage) {
-    return extraLineup(player, player.challenge().party[half(stage)], lineupTypeOf(stage));
+    return extraLineup(player, player.challenge().party[half(stage)], lineupTypeOf(stage),
+                       player.challenge().leader);
 }
 
 proto::CurChallenge current(const Player& player) {
@@ -405,6 +406,7 @@ void settle(net::Session& session, Player& player, bool win) {
 bool advance(net::Session& session, Player& player) {
     ChallengeRun& run = player.challenge();
     ++run.stage;
+    run.leader = 0;
 
     proto::SceneInfo scene;
     if (!enterArena(player, scene)) {
@@ -475,6 +477,7 @@ bool nextPhase(net::Session& session, Player& player, proto::SceneInfo& out) {
     if (config == nullptr || run.stage >= config->stageNum) return false;
 
     ++run.stage;
+    run.leader = 0;
     if (!enterArena(player, out)) {
         --run.stage;
         return false;

@@ -87,6 +87,9 @@ struct ChallengeRun {
     Position originPos;
 
     uint32_t totalScore() const { return score[0] + score[1]; }
+    // The slot the client leads with; a new node starts from the first.
+    uint32_t leader = 0;
+
     const std::vector<uint32_t>& curParty() const { return party[stage > 1 ? 1 : 0]; }
 };
 
@@ -101,6 +104,7 @@ struct PeakRun {
     // The arena actually entered; a season newer than the scene dump borrows another.
     uint32_t entryId = 0;
     uint32_t mazeGroupId = 0;
+    uint32_t leader = 0;
     SceneLocation origin;
     Position originPos;
 };
@@ -126,6 +130,8 @@ struct TierceRun {
     Position originPos;
 
     uint32_t totalScore() const { return scores[0] + scores[1] + scores[2]; }
+    uint32_t leader = 0;
+
     const std::vector<uint32_t>& curParty() const { return party[stage < 3 ? stage : 2]; }
 };
 

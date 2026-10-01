@@ -97,6 +97,11 @@ bool load(Player& player, uint32_t entryId, uint32_t teleportId, bool commit,
 proto::LineupInfo lineupInfo(const Player& player, uint32_t index);
 // The squad the player is walking around with.
 proto::LineupInfo lineupInfo(const Player& player);
+// The team the client is controlling: a challenge, three-node or Anomaly Arbitration run's
+// team while one is going, otherwise the squad.
+proto::LineupInfo activeLineup(const Player& player);
+// Moves the lead to `slot` on that same team.
+void setActiveLeader(Player& player, uint32_t slot);
 proto::SceneMapInfo mapInfo(const Player& player, uint32_t floorId);
 
 // The party actors as their own group, which is how a lineup edit is pushed.

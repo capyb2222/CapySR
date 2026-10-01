@@ -245,7 +245,8 @@ uint32_t start(Player& player, uint32_t peakId, uint32_t buffId, std::vector<uin
 
 proto::LineupInfo lineup(const Player& player) {
     return challenge::extraLineup(player, player.peak().party,
-                                  proto::ExtraLineupType::ExtraLineupType_LineupChallenge);
+                                  proto::ExtraLineupType::ExtraLineupType_LineupChallenge,
+                                  player.peak().leader);
 }
 
 const ChallengeArena* arena(const Player& player, ChallengeArena& storage) {

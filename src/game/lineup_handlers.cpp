@@ -25,7 +25,7 @@ void onGetCurLineupData(net::Session& session, const proto::GetCurLineupDataCsRe
 
     proto::GetCurLineupDataScRsp rsp;
     rsp.retcode = 0;
-    rsp.lineup = scene::lineupInfo(*player);
+    rsp.lineup = scene::activeLineup(*player);
     session.send(cmd::GetCurLineupDataScRsp, rsp);
 }
 
@@ -104,8 +104,7 @@ void onChangeLineupLeader(net::Session& session, const proto::ChangeLineupLeader
     Player* player = playerOf(session, "ChangeLineupLeader");
     if (player == nullptr) return;
 
-    LineupBook& book = player->lineups();
-    book.setLeaderSlot(book.curIndex(), req.slot);
+    scene::setActiveLeader(*player, req.slot);
     player->save();
 
     proto::ChangeLineupLeaderScRsp rsp;
@@ -176,7 +175,7 @@ void onRecoverAllLineup(net::Session& session, const proto::RecoverAllLineupCsRe
     // Nobody ever loses hp here, so this only has to push the party back so the client
     // redraws the bars it just emptied.
     proto::SyncLineupNotify sync;
-    sync.lineup = scene::lineupInfo(*player);
+    sync.lineup = scene::activeLineup(*player);
     sync.reason_list.push_back(proto::SyncLineupReason::SyncLineupReason_SyncReasonMpAdd);
     session.send(cmd::SyncLineupNotify, sync);
 

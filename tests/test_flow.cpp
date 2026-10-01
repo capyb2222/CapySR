@@ -750,6 +750,30 @@ void runFlowTests() {
         }
         check(nodeMonsters == 1, "holding only the node's own monster");
 
+        // A technique mid-run is cast by the run's team: the lineup pushed back with its
+        // cost has to be that team, led from the slot the client moved the lead to.
+        {
+            net::Packet stale;
+            while (client.sawNotify(cmd::SyncLineupNotify)) client.await(cmd::SyncLineupNotify, stale);
+            proto::ChangeLineupLeaderCsReq lead;
+            lead.slot = 1;
+            client.send(cmd::ChangeLineupLeaderCsReq, lead);
+            check(client.await(cmd::ChangeLineupLeaderScRsp, packet), "moving the lead mid-run answers");
+            proto::SceneCastSkillCostMpCsReq cost;
+            cost.attacked_by_entity_id = 2;
+            cost.cast_entity_id = 1;
+            client.send(cmd::SceneCastSkillCostMpCsReq, cost);
+            check(client.await(cmd::SceneCastSkillCostMpScRsp, packet), "a technique's cost answers");
+            net::Packet syncPacket;
+            proto::SyncLineupNotify sync;
+            check(client.await(cmd::SyncLineupNotify, syncPacket) && parseBody(syncPacket, sync),
+                  "and pushes the team back");
+            check(sync.lineup.has() && sync.lineup->extra_lineup_type ==
+                                           proto::ExtraLineupType::ExtraLineupType_LineupChallenge,
+                  "as the run's team, not the squad");
+            check(sync.lineup.has() && sync.lineup->leader_slot == 1, "led from the slot it was moved to");
+        }
+
         if (nodeMonster != 0) {
             proto::SceneCastSkillCsReq cast;
             cast.cast_entity_id = 1;

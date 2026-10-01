@@ -63,7 +63,7 @@ void leave(net::Session& session, Player& player);
 // Shared with Anomaly Arbitration, which fights with the same kind of team and leaves
 // the same way.
 proto::LineupInfo extraLineup(const Player& player, const std::vector<uint32_t>& party,
-                              proto::ExtraLineupType type);
+                              proto::ExtraLineupType type, uint32_t leader = 0);
 void putBack(net::Session& session, Player& player, uint32_t entryId, const Position& at);
 
 }  // namespace challenge

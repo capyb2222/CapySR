@@ -6,7 +6,10 @@
 #include "core/logger.h"
 #include "data/excel.h"
 #include "data/scene_res.h"
+#include "game/challenge.h"
+#include "game/peak.h"
 #include "game/player.h"
+#include "game/tierce.h"
 
 namespace game {
 namespace {
@@ -103,6 +106,26 @@ proto::LineupInfo lineupInfo(const Player& player, uint32_t index) {
 
 proto::LineupInfo lineupInfo(const Player& player) {
     return lineupInfo(player, player.lineups().curIndex());
+}
+
+proto::LineupInfo activeLineup(const Player& player) {
+    if (player.tierce().active) return tierce::lineup(player, player.tierce().stage);
+    if (player.challenge().active) return challenge::lineup(player, player.challenge().stage);
+    if (player.peak().active) return peak::lineup(player);
+    return lineupInfo(player);
+}
+
+void setActiveLeader(Player& player, uint32_t slot) {
+    if (player.tierce().active) {
+        player.tierce().leader = slot;
+    } else if (player.challenge().active) {
+        player.challenge().leader = slot;
+    } else if (player.peak().active) {
+        player.peak().leader = slot;
+    } else {
+        LineupBook& book = player.lineups();
+        book.setLeaderSlot(book.curIndex(), slot);
+    }
 }
 
 proto::SceneEntityGroupInfo actorGroup(Player& player, const Position& at) {

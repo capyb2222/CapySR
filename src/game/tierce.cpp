@@ -279,7 +279,8 @@ proto::ChallengeTierceChallengeInfo current(const Player& player) {
 
 proto::LineupInfo lineup(const Player& player, uint32_t stage) {
     uint32_t index = std::min(stage, kNodes - 1);
-    return challenge::extraLineup(player, player.tierce().party[index], lineupTypeOf(index));
+    return challenge::extraLineup(player, player.tierce().party[index], lineupTypeOf(index),
+                                  player.tierce().leader);
 }
 
 void setLineups(Player& player, uint32_t tierceId,
@@ -380,6 +381,7 @@ bool nextStage(net::Session& session, Player& player, proto::SceneInfo& out) {
     if (!run.active || run.singleStage || run.stage + 1 >= kNodes) return false;
 
     ++run.stage;
+    run.leader = 0;
     if (run.party[run.stage].empty()) {
         --run.stage;
         return false;
