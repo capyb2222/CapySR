@@ -9,3 +9,4 @@ src/net/cmd_ids.cpp
 .vscode/
 .idea/
 *.user
+tools/

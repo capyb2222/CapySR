@@ -4,6 +4,29 @@ A server reimplementation written in C++ for a certain anime game with star and 
 
 ![Screenshot](aha.png)
 
+## Feature progress
+
+🟢 = Working
+🟡 = WIP
+🔴 = Not implemented yet
+
+| Module | Status | Notes |
+|--------|--------|-------|
+| Team formation | 🟢 | Lineups, slot switching, preset lineups |
+| Warp/Gacha | 🟢 | Full pull flow and result display |
+| Open-world scene | 🟢 | Scene loading, interaction, exploration |
+| Challenge modes | 🟢 | MoC / PF / AS playable |
+| Anomaly Arbitration | 🔴 | |
+| Battle flow | 🟡 | Core combat loop works, Battle College missing |
+| Shop | 🟡 | Buying works, roll shop missing |
+| Friend system | 🟡 | List and display work, applying/deleting missing |
+| Quest system | 🟡 | Quest list shows, rewards can't be claimed |
+| Characters and gear | 🟡 | Built from srtools, in-game leveling/promotion/eidolons/upgrades missing |
+| Mail | 🔴 | Mail list only, no attachments or deleting |
+| Items | 🔴 | Using, selling and composing items missing |
+| Currency Wars | 🔴 | Not planned for implementation soon |
+| Achievements | 🔴 | |
+
 ## Prebuilt
 
 Don't want to build it yourself? You can grab the prebuilt from [Releases](https://github.com/capyb2222/CapySR/releases), and skip to [Running it](#running-it).
