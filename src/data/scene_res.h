@@ -88,6 +88,9 @@ public:
     // Where each entrance drops the player, for the floors whose dump has no
     // teleport pads to fall back on.
     bool loadAnchors(const std::string& path);
+    // Every map section of every floor, from the level data; each floor lights all of
+    // its own, not only the ones the dump happened to capture.
+    bool loadSections(const std::string& path);
     bool loaded() const { return !floors_.empty(); }
 
     const ResTeleport* anchor(uint32_t entryId, uint32_t anchorId = 0) const;

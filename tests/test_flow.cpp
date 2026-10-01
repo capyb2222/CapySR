@@ -1,5 +1,6 @@
 // Drives the real gateway over a real socket: handshake, KCP, framing, handlers.
 // Everything below the game logic is the same code the client talks to.
+#include <algorithm>
 #include <chrono>
 #include <cstdio>
 #include <cstring>
@@ -12,6 +13,7 @@
 
 #include "core/config.h"
 #include "core/util.h"
+#include "data/scene_res.h"
 #include "game/command.h"
 #include "game/handlers.h"
 #include "game/inventory.h"
@@ -328,6 +330,28 @@ void runFlowTests() {
         if (!joined) client.reportInbox(cmd::JoinLineupScRsp);
         check(client.sawNotify(cmd::SyncLineupNotify), "lineup notify pushed with the edit");
         check(client.sawNotify(cmd::SceneGroupRefreshScNotify), "scene refresh pushed too");
+    }
+
+    if (sceneLoaded) {
+        // The Anomaly Arbitration carriage: a floor the dump captured unlit. It has to
+        // arrive with every section of its map lit, or the client backs out of it.
+        const data::ResFloor* lobby = data::SceneRes::get().byEntry(100000352);
+        proto::EnterSceneCsReq enter;
+        enter.entry_id = 100000352;
+        client.send(cmd::EnterSceneCsReq, enter);
+        check(client.await(cmd::EnterSceneScRsp, packet), "entering the arbitration carriage answers");
+        net::Packet scenePacket;
+        proto::EnterSceneByServerScNotify pushed;
+        check(client.await(cmd::EnterSceneByServerScNotify, scenePacket) && parseBody(scenePacket, pushed),
+              "and pushes the carriage");
+        bool lit = lobby != nullptr && !lobby->sections.empty() && pushed.scene.has();
+        if (lit) {
+            for (uint32_t section : lobby->sections) {
+                const auto& sent = pushed.scene->lighten_section_list;
+                if (std::find(sent.begin(), sent.end(), section) == sent.end()) lit = false;
+            }
+        }
+        check(lit, "with every section of its map lit");
     }
 
     if (sceneLoaded) {
@@ -706,6 +730,16 @@ void runFlowTests() {
         size_t nodeMonsters = 0;
         if (startRsp.scene) {
             check(startRsp.scene->entry_id == 3014002, "on the floor's own map entrance");
+            const data::ResTeleport* start = data::SceneRes::get().anchor(startRsp.scene->entry_id);
+            bool placed = false;
+            for (const proto::SceneEntityGroupInfo& group : startRsp.scene->entity_group_list) {
+                for (const proto::SceneEntityInfo& entity : group.entity_list) {
+                    if (!entity.actor || !entity.motion || !entity.motion->pos || start == nullptr) continue;
+                    placed = entity.motion->pos->x == start->pos.x && entity.motion->pos->y == start->pos.y &&
+                             entity.motion->pos->z == start->pos.z;
+                }
+            }
+            check(placed, "with the team standing on the arena's start anchor");
             for (const proto::SceneEntityGroupInfo& group : startRsp.scene->entity_group_list) {
                 for (const proto::SceneEntityInfo& entity : group.entity_list) {
                     if (!entity.npc_monster) continue;

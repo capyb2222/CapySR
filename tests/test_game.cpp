@@ -1346,6 +1346,7 @@ void runGameTests() {
     data::Tables::get().load(core::Config::get().paths.dataSources);
     data::SceneRes::get().load(core::Config::get().paths.sceneRes);
     data::SceneRes::get().loadAnchors(core::Config::get().paths.anchors);
+    data::SceneRes::get().loadSections(core::Config::get().paths.sections);
     game::SrTools::instance().loadFromDisk();
 
     testLineupPacking();

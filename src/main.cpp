@@ -57,6 +57,7 @@ int main(int argc, char** argv) {
     data::Tables::get().load(config.paths.dataSources);
     data::SceneRes::get().load(config.paths.sceneRes);
     data::SceneRes::get().loadAnchors(config.paths.anchors);
+    data::SceneRes::get().loadSections(config.paths.sections);
     game::SrTools::instance().loadFromDisk();
     game::registerAllHandlers();
 

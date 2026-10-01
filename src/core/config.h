@@ -56,6 +56,7 @@ struct PathsConfig {
                                          "resources/excel-beta"};
     std::string sceneRes = "resources/res.json";
     std::string anchors = "resources/Anchor.json";
+    std::string sections = "resources/Sections.json";
     std::string resources = "resources";
 };
 

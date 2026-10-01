@@ -1,5 +1,6 @@
 #include "data/scene_res.h"
 
+#include <algorithm>
 #include <cstdlib>
 
 #include <nlohmann/json.hpp>
@@ -111,6 +112,41 @@ const ResTeleport* SceneRes::anchor(uint32_t entryId, uint32_t anchorId) const {
         }
     }
     return &it->second.front();
+}
+
+bool SceneRes::loadSections(const std::string& path) {
+    bool ok = false;
+    std::string text = util::readFile(path, &ok);
+    if (!ok) {
+        logging::warn("scene", "{} not found -- floors light only the sections the dump has", path);
+        return false;
+    }
+
+    json doc;
+    try {
+        doc = json::parse(text);
+    } catch (const std::exception& e) {
+        logging::warn("scene", "{} is not valid json: {}", path, e.what());
+        return false;
+    }
+    auto list = doc.find("floors");
+    if (list == doc.end() || !list->is_object()) return false;
+
+    size_t floors = 0;
+    for (ResFloor& floor : floors_) {
+        auto it = list->find(std::to_string(floor.floorId));
+        if (it == list->end() || !it->is_array()) continue;
+        for (const json& id : *it) {
+            if (!id.is_number_unsigned()) continue;
+            uint32_t section = id.get<uint32_t>();
+            if (std::find(floor.sections.begin(), floor.sections.end(), section) == floor.sections.end()) {
+                floor.sections.push_back(section);
+            }
+        }
+        ++floors;
+    }
+    logging::info("scene", "map sections for {} of {} floors from {}", floors, floors_.size(), path);
+    return floors != 0;
 }
 
 bool SceneRes::loadAnchors(const std::string& path) {
