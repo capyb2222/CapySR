@@ -12,6 +12,7 @@
 #include <ikcp.h>
 
 #include "core/config.h"
+#include "core/files.h"
 #include "core/util.h"
 #include "data/scene_res.h"
 #include "game/command.h"
@@ -730,6 +731,14 @@ void runFlowTests() {
         size_t nodeMonsters = 0;
         if (startRsp.scene) {
             check(startRsp.scene->entry_id == 3014002, "on the floor's own map entrance");
+            {
+                files::flush();
+                bool ok = false;
+                std::string saved = util::readFile(core::Config::get().paths.playerFile, &ok);
+                std::string arena = "\"entry_id\": " + std::to_string(startRsp.scene->entry_id);
+                check(ok && saved.find(arena) == std::string::npos,
+                      "and a save taken mid-run keeps the spot the run started from");
+            }
             const data::ResTeleport* start = data::SceneRes::get().anchor(startRsp.scene->entry_id);
             bool placed = false;
             for (const proto::SceneEntityGroupInfo& group : startRsp.scene->entity_group_list) {

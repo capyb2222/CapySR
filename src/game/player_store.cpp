@@ -269,6 +269,21 @@ std::string playerStateJson(const Player& player) {
                           {"favourite", squad.favourite}});
     }
 
+    // Runs are not saved, so neither is standing in an arena: a save taken mid-run keeps
+    // the spot the run was started from, which is where the next login has to land.
+    SceneLocation location = player.location();
+    Position position = player.position();
+    if (player.tierce().active) {
+        location = player.tierce().origin;
+        position = player.tierce().originPos;
+    } else if (player.challenge().active) {
+        location = player.challenge().origin;
+        position = player.challenge().originPos;
+    } else if (player.peak().active) {
+        location = player.peak().origin;
+        position = player.peak().originPos;
+    }
+
     json j{
         {"uid", player.uid()},
         {"name", player.name()},
@@ -281,14 +296,11 @@ std::string playerStateJson(const Player& player) {
         {"mp", book.mp()},
         {"squads", squads},
         {"position",
-         {{"x", player.position().x},
-          {"y", player.position().y},
-          {"z", player.position().z},
-          {"rot_y", player.position().rotY}}},
+         {{"x", position.x}, {"y", position.y}, {"z", position.z}, {"rot_y", position.rotY}}},
         {"scene",
-         {{"plane_id", player.location().planeId},
-          {"floor_id", player.location().floorId},
-          {"entry_id", player.location().entryId}}},
+         {{"plane_id", location.planeId},
+          {"floor_id", location.floorId},
+          {"entry_id", location.entryId}}},
     };
 
     const PeakProgress& progress = player.peakProgress();
