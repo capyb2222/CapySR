@@ -349,3 +349,16 @@ ContentPackageSyncDataScNotify
 # Kept only so tests/test_main.cpp can exercise fill() on a deep tree; the modules
 # themselves are answered with silence, see src/game/module_handlers.cpp.
 GetRogueHandbookDataScRsp
+
+# Currency Wars
+GridFightGetDataCsReq
+GridFightGetDataScRsp
+GridFightStartGamePlayCsReq
+GridFightStartGamePlayScRsp
+GridFightHandlePendingActionCsReq
+GridFightHandlePendingActionScRsp
+GridFightSyncUpdateResultScNotify
+CycleScoreRewardGetDataCsReq
+CycleScoreRewardGetDataScRsp
+GridFightResumeGamePlayCsReq
+GridFightResumeGamePlayScRsp

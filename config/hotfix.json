@@ -62,5 +62,13 @@
         "ifix_version": "0",
         "lua_url": "https://autopatchos.starrails.com/lua/BetaLive/output_16679499_5abbd35a74c5_19c4f9432fbf41",
         "lua_version": ""
+    },
+    "OSBETAWin4.6.52": {
+        "asset_bundle_url": "https://autopatchos.starrails.com/asb/BetaLive/output_16745161_ab68020d7aa9_073c0232e154cd",
+        "ex_resource_url": "https://autopatchos.starrails.com/design_data/BetaLive/output_16755051_300cb1cd6a4f_da10e6bf55fa4f",
+        "ifix_url": "https://autopatchos.starrails.com/ifix/BetaLive/output_0_40d2ce0253_6d871f8bca6eb4",
+        "ifix_version": "0",
+        "lua_url": "https://autopatchos.starrails.com/lua/BetaLive/output_16745283_0b6f44e69f46_ce3b335b25851f",
+        "lua_version": ""
     }
 }

@@ -37,16 +37,14 @@ constexpr uint16_t kSilent[] = {
     cmd::RogueMagicQueryCsReq,
     // Activities and side modes.
     cmd::GetAlleyInfoCsReq,
-    cmd::GridFightGetDataCsReq,
     cmd::TrainPartyGetDataCsReq,
     cmd::SocialPlayGetDataCsReq,
     cmd::ChimeraDuelGetDataCsReq,
     cmd::ChenLingGetDataCsReq,
     cmd::GetEvolveBuildQueryInfoCsReq,
-    // Second round, from the OS 4.5.53 client's own log: CycleScore.Sync,
+    // Second round, from the OS 4.5.53 client's own log:
     // PetMarbleModule._OnPetMarbleGetDataScRsp and DrinkMakerBar._UpdateGameplayData
     // dereference their way through an empty body.
-    cmd::CycleScoreRewardGetDataCsReq,
     cmd::PetMarbleGetDataCsReq,
     cmd::GetDrinkMakerDataCsReq,
 };

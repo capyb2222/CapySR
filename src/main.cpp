@@ -10,6 +10,7 @@
 #include "core/logger.h"
 #include "core/util.h"
 #include "data/excel.h"
+#include "data/grid_fight.h"
 #include "data/scene_res.h"
 #include "game/handlers.h"
 #include "game/srtools.h"
@@ -55,6 +56,7 @@ int main(int argc, char** argv) {
     if (!root.empty()) logging::debug("capysr", "working directory: {}", root);
 
     data::Tables::get().load(config.paths.dataSources);
+    data::GridFight::get().load(config.paths.dataSources);
     data::SceneRes::get().load(config.paths.sceneRes);
     data::SceneRes::get().loadAnchors(config.paths.anchors);
     data::SceneRes::get().loadSections(config.paths.sections);

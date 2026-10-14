@@ -1,10 +1,13 @@
 #include "game/scene.h"
 
 #include <algorithm>
+#include <map>
+#include <string>
 
 #include "core/config.h"
 #include "core/logger.h"
 #include "data/excel.h"
+#include "data/grid_fight.h"
 #include "data/scene_res.h"
 #include "game/challenge.h"
 #include "game/peak.h"
@@ -16,6 +19,20 @@ namespace {
 
 // World 100 is the Express interior, which the client only accepts as 501.
 uint32_t fixWorldId(uint32_t worldId) { return worldId == 100 ? 501u : worldId; }
+
+// A floor's saved values as the client should see them. The Currency Wars console is a
+// client-side group behind flags its intro mission raises; that mission is reported
+// finished, so the flags go out raised too.
+std::map<std::string, int32_t> savedValuesOf(const data::ResFloor& floor) {
+    std::map<std::string, int32_t> values = floor.savedValues;
+    auto console = values.find("FSV_370GridFight");
+    if (console != values.end() && data::GridFight::get().loaded()) {
+        console->second = 2;
+        // The beta's floor defines this one too and logs an error when it is absent.
+        values.emplace("FSV_470GridFight", 0);
+    }
+    return values;
+}
 
 proto::Vector toVector(const data::ResVector& v) {
     proto::Vector out;
@@ -170,7 +187,7 @@ bool load(Player& player, uint32_t entryId, uint32_t teleportId, bool commit,
         return false;
     }
 
-    // Entering a scene lands on an anchor; re-entering the one you are standing in
+    // Entering a scene lands on an anchor; only re-reading the one you are standing in
     // keeps your coordinates. The teleport the client named wins, then the
     // entrance's own anchor, then any pad on the floor.
     Position spawn = player.position();
@@ -179,8 +196,10 @@ bool load(Player& player, uint32_t entryId, uint32_t teleportId, bool commit,
         logging::warn("scene", "entry {} has no teleport {}, landing on its entrance", entryId,
                       teleportId);
     }
-    // A teleport that asked to go somewhere always moves the player, even on this floor.
-    if (anchor == nullptr && (teleportId != 0 || floor->floorId != player.location().floorId)) {
+    // A request to go somewhere always moves the player, even on this floor: the guide's
+    // Go buttons name an entrance of the map you may already be in.
+    if (anchor == nullptr &&
+        (commit || teleportId != 0 || floor->floorId != player.location().floorId)) {
         const data::EntranceInfo* entrance = data::Tables::get().entrance(entryId);
         uint32_t anchorId = entrance != nullptr ? entrance->startAnchorId : 0;
         anchor = data::SceneRes::get().anchor(entryId, anchorId);
@@ -211,7 +230,7 @@ bool load(Player& player, uint32_t entryId, uint32_t teleportId, bool commit,
     scene.leader_entity_id =
         arenaTeam ? 1 : player.lineups().leaderSlot(player.lineups().curIndex()) + 1;
     scene.scene_identifier.emplace().floor_id = floor->floorId;
-    for (const auto& [name, value] : floor->savedValues) scene.floor_saved_data[name] = value;
+    for (const auto& [name, value] : savedValuesOf(*floor)) scene.floor_saved_data[name] = value;
 
     auto& missions = scene.scene_mission_info.emplace();
 
@@ -360,7 +379,7 @@ proto::SceneMapInfo mapInfo(const Player& player, uint32_t floorId) {
     info.entry_id = floor->entryId;
     info.cur_map_entry_id = player.location().entryId;
     info.lighten_section_list = floor->sections;
-    for (const auto& [name, value] : floor->savedValues) info.floor_saved_value_map[name] = value;
+    for (const auto& [name, value] : savedValuesOf(*floor)) info.floor_saved_value_map[name] = value;
 
     for (const data::ResGroup& group : floor->groups) {
         proto::MazeGroup mazeGroup;

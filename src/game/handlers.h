@@ -27,6 +27,7 @@ void registerGachaHandlers();
 void registerShopHandlers();
 void registerCollectionHandlers();
 void registerChatHandlers();
+void registerGridFightHandlers();
 void registerModuleHandlers();
 void registerMiscHandlers();
 

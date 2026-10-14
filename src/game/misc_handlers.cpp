@@ -4,6 +4,7 @@
 #include <utility>
 
 #include "core/logger.h"
+#include "data/grid_fight.h"
 #include "game/client_lua.h"
 #include "game/handlers.h"
 #include "net/cmd_ids.h"
@@ -58,6 +59,7 @@ constexpr std::pair<uint16_t, uint16_t> kResponseAliases[] = {
     {cmd::UpdateServerPrefsCsReq, cmd::UpdateServerPrefsDataScRsp},
     {cmd::GetMatchPlayDataCsReq, cmd::MultiplayerGetMatchPlayDataScRsp},
     {cmd::SwitchHandDataCsReq, cmd::GetSwitchHandDataScRsp},
+    {cmd::GridFightGetFormationCsReq, cmd::GetGameFormationScRsp},
     {cmd::VoracityInvasionGetDataCsReq, cmd::GetVoracityInvasionDataScRsp},
     {cmd::PlayerReturnInfoQueryCsReq, cmd::PlayerReturnInfoQueryScRsp},
 };
@@ -77,8 +79,6 @@ struct ScheduledActivity {
     int64_t begin;
     int64_t end;
 };
-// Grid Fight (71001, 71005) stays off: its data request goes unanswered, and a scheduled
-// Grid Fight makes the red dot check throw inside GridFightActivityData.
 constexpr ScheduledActivity kSchedule[] = {
     {5010601, 50106, 1664355600, 4294967295},
     {5011101, 50111, 1664355600, 4294967295},
@@ -94,6 +94,17 @@ void onGetActivityScheduleConfig(net::Session& session,
         data.panel_id = activity.panelId;
         data.begin_time = activity.begin;
         data.end_time = activity.end;
+        rsp.schedule_data.push_back(data);
+    }
+    // Only with its tables: a scheduled Currency Wars whose data request goes unanswered
+    // makes the red dot check throw inside GridFightActivityData.
+    const data::GridFight& gridFight = data::GridFight::get();
+    if (gridFight.loaded() && gridFight.activityModuleId() != 0) {
+        proto::ActivityScheduleData data;
+        data.activity_id = gridFight.activityModuleId();
+        data.panel_id = gridFight.activityModuleId() / 100;
+        data.begin_time = kSchedule[0].begin;
+        data.end_time = kSchedule[0].end;
         rsp.schedule_data.push_back(data);
     }
     session.send(cmd::GetActivityScheduleConfigScRsp, rsp);
@@ -197,6 +208,7 @@ void registerAllHandlers() {
     registerShopHandlers();
     registerCollectionHandlers();
     registerChatHandlers();
+    registerGridFightHandlers();
     registerModuleHandlers();
     registerMiscHandlers();
     logging::info("game", "{} packet handlers registered, {} answered empty",

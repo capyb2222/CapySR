@@ -14,6 +14,7 @@
 #include "core/config.h"
 #include "core/files.h"
 #include "core/util.h"
+#include "data/grid_fight.h"
 #include "data/scene_res.h"
 #include "game/command.h"
 #include "game/handlers.h"
@@ -589,11 +590,65 @@ void runFlowTests() {
         check(client.await(cmd::GetActivityScheduleConfigScRsp, packet), "activity schedule answered");
         proto::GetActivityScheduleConfigScRsp scheduleRsp;
         check(parseBody(packet, scheduleRsp), "activity schedule parses");
+        // Currency Wars is scheduled exactly when its tables are there to answer for it.
+        const data::GridFight& tables = data::GridFight::get();
         bool gridFight = false;
         for (const proto::ActivityScheduleData& data : scheduleRsp.schedule_data) {
-            gridFight |= data.activity_id == 7100101 || data.activity_id == 7100501;
+            gridFight |= data.activity_id / 100000 == 71;
         }
-        check(!scheduleRsp.schedule_data.empty() && !gridFight, "without Grid Fight in it");
+        check(!scheduleRsp.schedule_data.empty() && gridFight == tables.loaded(),
+              "with Currency Wars only when it can be answered");
+
+        // The weekly cycle has to end in the future or the Currency Wars menu closes itself.
+        client.sendEmpty(cmd::CycleScoreRewardGetDataCsReq);
+        check(client.await(cmd::CycleScoreRewardGetDataScRsp, packet), "weekly score answered");
+        proto::CycleScoreRewardGetDataScRsp cycleRsp;
+        int64_t nowSec = static_cast<int64_t>(util::nowSec());
+        check(parseBody(packet, cycleRsp) && cycleRsp.cycle_score &&
+                  cycleRsp.cycle_score->start_time <= nowSec &&
+                  cycleRsp.cycle_score->end_time > nowSec,
+              "with a cycle that is running");
+
+        if (tables.loaded()) {
+            client.sendEmpty(cmd::GridFightGetDataCsReq);
+            check(client.await(cmd::GridFightGetDataScRsp, packet), "currency wars data answered");
+            proto::GridFightGetDataScRsp dataRsp;
+            check(parseBody(packet, dataRsp), "currency wars data parses");
+            check(dataRsp.system_info && dataRsp.system_info->static_info &&
+                      dataRsp.system_info->static_info->season == tables.season(),
+                  "for the client's season");
+            check(dataRsp.system_info->static_info->handbook &&
+                      !dataRsp.system_info->static_info->handbook->role_info->role_id_list.empty(),
+                  "with the handbook filled");
+            check(!dataRsp.current_info, "and no run in progress");
+            check(dataRsp.system_info->permanent_info &&
+                      dataRsp.system_info->permanent_info->last_tutorial_finished_season_id ==
+                          tables.season(),
+                  "and the tutorial behind us");
+
+            // Starting a run at the top rank opens on the portal choice.
+            proto::GridFightStartGamePlayCsReq start;
+            start.season = tables.season();
+            start.division_id = dataRsp.system_info->static_info->division_id;
+            client.send(cmd::GridFightStartGamePlayCsReq, start);
+            check(client.await(cmd::GridFightStartGamePlayScRsp, packet), "starting a run answers");
+            proto::GridFightStartGamePlayScRsp startRsp;
+            check(parseBody(packet, startRsp) && startRsp.retcode == 0 && startRsp.current_info,
+                  "with a run");
+            if (startRsp.current_info) {
+                const proto::GridFightCurrentInfo& run = *startRsp.current_info;
+                check(run.pending_action && run.pending_action->portal_action &&
+                          run.pending_action->portal_action->portal_id_list.size() == 3,
+                      "waiting on three portals");
+                check(run.game_info_list.size() == 10, "with every info block");
+            }
+            // A season we do not run is refused, not answered empty.
+            start.season = tables.season() + 7;
+            client.send(cmd::GridFightStartGamePlayCsReq, start);
+            check(client.await(cmd::GridFightStartGamePlayScRsp, packet) &&
+                      parseBody(packet, startRsp) && startRsp.retcode != 0,
+                  "an unknown season is refused");
+        }
     }
 
     // The CapySR watermark rides on every pause toggle.

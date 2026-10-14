@@ -14,6 +14,7 @@
 #include "core/files.h"
 #include "core/util.h"
 #include "data/excel.h"
+#include "data/grid_fight.h"
 #include "data/scene_res.h"
 #include "game/battle.h"
 #include "game/challenge.h"
@@ -1344,6 +1345,7 @@ void runGameTests() {
     // real client is using.
     core::Config::get().paths.playerFile = "build/test-player.json";
     data::Tables::get().load(core::Config::get().paths.dataSources);
+    data::GridFight::get().load(core::Config::get().paths.dataSources);
     data::SceneRes::get().load(core::Config::get().paths.sceneRes);
     data::SceneRes::get().loadAnchors(core::Config::get().paths.anchors);
     data::SceneRes::get().loadSections(core::Config::get().paths.sections);

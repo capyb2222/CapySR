@@ -1,4 +1,4 @@
-// OSBETAWin4.6.51, named after the 4.5.51 set
+// OSBETAWin4.6.52, named after the 4.5.51 set
 syntax = "proto3";
 
 enum Syntax {
@@ -13229,7 +13229,7 @@ message GridFightCurrentInfo {
 	uint32 season = 3;
 	GridFightPendingAction pending_action = 5;
 	GridFightContextData context_data = 6;
-	uint32 BPJIBLFACNN = 8;
+	uint32 tutorial_progress_id = 8;
 	uint32 unique_id = 9;
 	GridFightGameData game_data = 10;
 	repeated GridFightGameInfo game_info_list = 12;
@@ -13548,6 +13548,7 @@ message GridFightShopGoodsInfo {
 		DMGPLPIOAJK_LLIBLKCJEMI = 391;
 		DMGPLPIOAJK_INBCCAIFHNL = 179;
 		DMGPLPIOAJK_IFDICIIOHHI = 859;
+		DMGPLPIOAJK_EPKLGNNBPGM = 291;
 	}
 	FKGIEPHGACD HDAIPLJBGAB = 2;
 	bool sold_out = 7;
@@ -13556,7 +13557,11 @@ message GridFightShopGoodsInfo {
 		GridFightRoleGoodsInfo role_goods_info = 1403;
 		GridFightSpecialGoodsInfo special_goods_info = 391;
 		CCKPBIKOIBB INBCCAIFHNL = 179;
+		FAEAEFEECCA EPKLGNNBPGM = 291;
 	}
+}
+message FAEAEFEECCA {
+
 }
 message GridFightRarityWeightEntry {
 	uint32 weight = 2;
@@ -13795,6 +13800,7 @@ message GridFightGameItemInfo {
 		CNIDCPENHML_GEKCCCPGBGJ = 448;
 		CNIDCPENHML_KJJFBPOJCPJ = 637;
 		CNIDCPENHML_LAMPKAPPPPE = 201;
+		CNIDCPENHML_IIKHFCNBAHD = 1240;
 	}
 	uint32 unique_id = 1;
 	GridFightGameItemDescriptor descriptor = 5;
@@ -13829,7 +13835,12 @@ message GridFightGameItemInfo {
 		HEHOBDGMMJM INHGPDPNILL = 1763;
 		GHMLCIMANAM BKAFGJDFMLF = 1025;
 		PIFMLFKCOOG GBHONNJKEHL = 1844;
+		NCPLNIMCJGO IIKHFCNBAHD = 1240;
 	}
+}
+message NCPLNIMCJGO {
+	bool HCOFMFKFMDK = 3;
+	uint32 JFNDJEPDJDC = 15;
 }
 message AKHEHAMBLEB {
 	int64 start_time = 7;
@@ -14862,7 +14873,7 @@ message GridFightHandlePendingActionScRsp {
 }
 message GridFightStartGamePlayCsReq {
 	uint32 division_id = 2;
-	uint32 BPJIBLFACNN = 3;
+	uint32 tutorial_progress_id = 3;
 	uint32 season = 4;
 	bool is_overlock = 9;
 }
@@ -15108,6 +15119,7 @@ message GridFightFinishInfo {
 	repeated GridGameTraitInfo grid_fight_trait_info = 12;
 	bool is_overlock = 308;
 	repeated GridFightAugmentDamageStatistics augment_statistics = 402;
+	map<string, uint32> POCKGKDFLKK = 514;
 	GridFightContextData context_data = 526;
 	uint32 MBMJNEDIFFC = 623;
 	repeated FPHPFJLAJDK KCOMPKMJCMC = 645;
@@ -15156,14 +15168,14 @@ message GridFightStaticGameInfo {
 	uint32 tutorial_completion = 15;
 }
 message GLHCHCJMFGA {
-	uint32 BPJIBLFACNN = 1;
+	uint32 tutorial_progress_id = 1;
 	uint32 EOIOGEJFELB = 7;
 	uint32 PODEGEHGIJH = 13;
 }
 message GridFightPermanentGameInfo {
 	GridFightTalentInfo talent = 1;
-	map<uint32, GLHCHCJMFGA> BCFLLIOMKEN = 6;
-	uint32 DBHOIDIIACL = 11;
+	map<uint32, GLHCHCJMFGA> season_progress_map = 6;
+	uint32 last_tutorial_finished_season_id = 11;
 }
 message GridFightSystemInfo {
 	GridFightPermanentGameInfo permanent_info = 8;
@@ -15315,7 +15327,7 @@ message GridFightSyncKeepWinCntNotify {
 	uint32 keep_win_count = 15;
 }
 message PDFEGFPLNHN {
-	uint32 BPJIBLFACNN = 2;
+	uint32 tutorial_progress_id = 2;
 	uint32 GHPODDOILHM = 8;
 }
 message GridFightBackToPrepareCsReq {
@@ -15536,7 +15548,7 @@ message CAMIICJDOBO {
 	}
 }
 message HHLIEDHOGGH {
-	uint32 DBHOIDIIACL = 15;
+	uint32 last_tutorial_finished_season_id = 15;
 }
 message HeartDialDialogueInfo {
 	uint32 dialogue_id = 7;
@@ -18231,25 +18243,25 @@ message GetUnreleasedBlockInfoScRsp {
 	repeated uint32 NJIIPBHBEDK = 13;
 	uint32 retcode = 14;
 }
-message GAAMBBFPCHB {
+message CycleScoreData {
 	int64 end_time = 1;
 	int64 start_time = 3;
 	repeated uint32 OPLNKCOLCKJ = 7;
-	uint32 PMJGAJGIFOA = 12;
+	uint32 score = 12;
 }
 message CycleScoreRewardGetDataCsReq {
 
 }
 message CycleScoreRewardGetDataScRsp {
 	uint32 retcode = 5;
-	GAAMBBFPCHB NFEDANFBIBE = 12;
+	CycleScoreData cycle_score = 12;
 }
 message CycleScoreRewardTakeRewardCsReq {
 	repeated uint32 LLJHJADNDKB = 7;
 }
 message CycleScoreRewardTakeRewardScRsp {
 	ItemList ENGHMIAMPLG = 2;
-	GAAMBBFPCHB NFEDANFBIBE = 4;
+	CycleScoreData cycle_score = 4;
 	uint32 retcode = 5;
 	repeated uint32 NGKOFMBBGNL = 10;
 }
@@ -18257,11 +18269,11 @@ message CycleScoreRewardDestroyExceedRewardCsReq {
 	repeated uint32 BHNEOLKFNAM = 5;
 }
 message CycleScoreRewardDestroyExceedRewardScRsp {
-	GAAMBBFPCHB NFEDANFBIBE = 3;
+	CycleScoreData cycle_score = 3;
 	uint32 retcode = 4;
 }
 message CycleScoreRewardUpdateInfoScNotify {
-	GAAMBBFPCHB NFEDANFBIBE = 13;
+	CycleScoreData cycle_score = 13;
 }
 message GetPlayerForbidCsReq {
 
