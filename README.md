@@ -51,7 +51,7 @@ Then find the outputs at `build\bin\`
 
 ## Running it
 
-Supports both `CN` and `OS` client. You can get the latest client here: [CN](https://gofile.io/d/cZx9oACJ) or [OS](https://gofile.io/d/R5Lo3clo). Recommends you use 7z to extract.
+Supports both `CN` and `OS` client. You can get the latest client here: [CN](https://gofile.io/d/cZx9oACJ) or [OS](https://gofile.io/d/7iY18uM4). Recommends you use 7z to extract.
 
 1. Copy `launcher.exe` and `hkrpg.dll` from launcher folder inside CapySR and paste them inside your client folder (Thank you Reversed Rooms)
 2. Start the server: `build\bin\capysr.exe` (`capysr.exe` if you use a prebuilt).
