@@ -7,8 +7,6 @@
 #include <vector>
 
 namespace data {
-
-// Scene geometry is quantised to 1/1000 of a unit, which is how the client sends it.
 struct ResVector {
     int32_t x = 0;
     int32_t y = 0;
@@ -78,25 +76,18 @@ struct ResFloor {
     const ResTeleport* anyTeleport() const;
 };
 
-// The scene dump: entry id -> one floor's groups, props, npcs, monsters and anchors.
-// Parsed into flat structs at startup so the json DOM can be released again.
 class SceneRes {
 public:
     static SceneRes& get();
 
     bool load(const std::string& path);
-    // Where each entrance drops the player, for the floors whose dump has no
-    // teleport pads to fall back on.
     bool loadAnchors(const std::string& path);
-    // Every map section of every floor, from the level data; each floor lights all of
-    // its own, not only the ones the dump happened to capture.
     bool loadSections(const std::string& path);
     bool loaded() const { return !floors_.empty(); }
 
     const ResTeleport* anchor(uint32_t entryId, uint32_t anchorId = 0) const;
 
     const ResFloor* byEntry(uint32_t entryId) const;
-    // Through mapDefaultEntranceMap, which names one entry per floor.
     const ResFloor* byFloor(uint32_t floorId) const;
     uint32_t defaultEntrance(uint32_t floorId) const;
 
@@ -112,5 +103,4 @@ private:
     std::unordered_map<uint32_t, std::vector<uint32_t>> relicRecommend_;
     std::unordered_map<uint32_t, std::vector<ResTeleport>> anchors_;
 };
-
-}  // namespace data
+}

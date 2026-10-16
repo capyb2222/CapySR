@@ -11,7 +11,6 @@ $build = Join-Path $root "build"
 
 if ($Clean -and (Test-Path $build)) { Remove-Item -Recurse -Force $build }
 
-# cmake needs cl.exe on PATH, so pull in the MSVC environment once.
 if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) {
     $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
     if (-not (Test-Path $vswhere)) { throw "vswhere.exe not found - install Visual Studio with the C++ workload" }
@@ -39,7 +38,6 @@ if ($Test) {
     if ($LASTEXITCODE -ne 0) { throw "tests failed" }
 }
 
-# A folder that runs as is: the exe finds config\ next to itself.
 if ($Package) {
     $dist = Join-Path $build "dist\CapySR-win64"
     if (Test-Path $dist) { Remove-Item -Recurse -Force $dist }

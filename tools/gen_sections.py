@@ -1,14 +1,4 @@
 #!/usr/bin/env python3
-"""Builds resources/Sections.json, every map section of every floor, from the game's level data.
-
-A floor's sections are the minimap sections of the areas in its navmap config
-(RuntimeFloor NavmapConfigPath -> MapInfo AreaList[].MinimapVolume.Sections[].ID).
-The server lights all of them, so no part of a map stays dark because the scene dump
-was captured before it was visited.
-
-Run it again after updating the data, e.g.
-    py tools/gen_sections.py --data <StarRailData> --out resources/Sections.json
-"""
 import argparse
 import glob
 import json

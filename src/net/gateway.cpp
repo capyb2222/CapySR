@@ -9,12 +9,11 @@
 
 namespace net {
 namespace {
-
 constexpr size_t kMaxDatagram = 1500;
 constexpr size_t kControlSize = 20;
 
 constexpr uint32_t kConnect = 0x000000FF;
-constexpr uint32_t kConnectAlt = 0xC84B145C;  // seen from some clients instead of 0xFF
+constexpr uint32_t kConnectAlt = 0xC84B145C;
 constexpr uint32_t kConnectTail = 0xFFFFFFFF;
 constexpr uint32_t kAccept = 0x00000145;
 constexpr uint32_t kAcceptTail = 0x14514545;
@@ -39,8 +38,7 @@ uint32_t readLE32(const char* p) {
     return static_cast<uint32_t>(u[0]) | (static_cast<uint32_t>(u[1]) << 8) |
            (static_cast<uint32_t>(u[2]) << 16) | (static_cast<uint32_t>(u[3]) << 24);
 }
-
-}  // namespace
+}
 
 Gateway::~Gateway() { stop(); }
 
@@ -67,7 +65,6 @@ void Gateway::stop() {
         std::lock_guard lock(mutex_);
         closing.swap(sessions_);
     }
-    // Each saves on its way out, the way an idle timeout would have.
     for (auto& [conv, session] : closing) session->close();
 }
 
@@ -131,7 +128,6 @@ void Gateway::receiveLoop() {
             continue;
         }
         size_t size = static_cast<size_t>(n);
-        // Whatever one datagram does, it costs that datagram and never the server.
         try {
             if (size == kControlSize) {
                 handleControl(buffer.data(), size, from);
@@ -207,8 +203,7 @@ void Gateway::accept(uint32_t enet, const UdpAddress& from) {
         }
     }
     if (existing) {
-        // A repeated handshake means the client restarted; give it a clean session.
-        drop(existing->conv(), "the client handshook again");
+        drop(existing->conv(), "new handshake");
     }
 
     uint32_t conv;
@@ -236,5 +231,4 @@ void Gateway::sendControl(uint32_t head, uint32_t p1, uint32_t p2, uint32_t data
     writeBE32(buffer + 16, tail);
     sendUdp(buffer, sizeof(buffer), to);
 }
-
-}  // namespace net
+}

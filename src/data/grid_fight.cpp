@@ -11,7 +11,6 @@ using nlohmann::json;
 
 namespace data {
 namespace {
-
 uint32_t u32(const json& row, const char* key) {
     auto it = row.find(key);
     if (it == row.end() || !it->is_number()) return 0;
@@ -35,7 +34,6 @@ std::vector<uint32_t> u32List(const json& row, const char* key) {
     return out;
 }
 
-// The first source that has the table wins; these only ship with the beta data.
 json readTable(const std::vector<std::string>& sources, const char* name) {
     for (const std::string& dir : sources) {
         bool ok = false;
@@ -55,8 +53,7 @@ void sortUnique(std::vector<uint32_t>& ids) {
     std::sort(ids.begin(), ids.end());
     ids.erase(std::unique(ids.begin(), ids.end()), ids.end());
 }
-
-}  // namespace
+}
 
 GridFight& GridFight::get() {
     static GridFight instance;
@@ -101,7 +98,6 @@ uint32_t GridFight::routeFor(const GridFightDivision& division) const {
     uint32_t tier = division.level > 0 ? division.level - 1 : 0;
     uint32_t routeId = division.seasonId * 1000 + tier * 100;
     if (routes_.count(routeId) != 0) return routeId;
-    // Unranked and tutorial tiers have no route of their own.
     uint32_t fallback = division.seasonId * 1000;
     return routes_.count(fallback) != 0 ? fallback : 0;
 }
@@ -255,5 +251,4 @@ bool GridFight::load(const std::vector<std::string>& sources) {
                   equipment_.size());
     return true;
 }
-
-}  // namespace data
+}

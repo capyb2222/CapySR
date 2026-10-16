@@ -1,4 +1,4 @@
-// OSBETAWin4.6.52, named after the 4.5.51 set
+// CNBETAWin4.6.53
 syntax = "proto3";
 
 enum Syntax {
@@ -1224,6 +1224,7 @@ enum GridFightLockType {
 	GridFightLockType_Gameplay = 6;
 	GridFightLockType_Reserved7 = 7;
 	GridFightLockType_Reserved8 = 8;
+	GridFightLockType_KBGPCLEPFPN = 9;
 }
 
 enum GridFightLockReason {
@@ -1231,6 +1232,7 @@ enum GridFightLockReason {
 	GridFightLockReason_Reserved1 = 1;
 	GridFightLockReason_Reserved2 = 2;
 	GridFightLockReason_PendingAction = 3;
+	GridFightLockReason_IPHCCJFGFEK = 4;
 }
 
 enum FDKAFBBHPFL {
@@ -5342,6 +5344,7 @@ message IFMNCFKBEGL {
 	uint32 NAEACGPKNNH = 9;
 	uint32 ABPDPMHFFNN = 11;
 	SceneBattleInfo LKDEFKKLEDJ = 12;
+	LFIKNHJBDBJ ICDCMLCALLD = 14;
 }
 message IOOHJLNKKKD {
 	uint32 ABPDPMHFFNN = 1;
@@ -13350,6 +13353,7 @@ message AMFPHALPHMF {
 message CGNAHGDKAFC {
 	uint32 BKMMMLDLBJI = 1;
 	repeated MLGNKOCLDCO ANMEKHCCDAA = 11;
+	bool FACDMAKFOCH = 5;
 }
 message GGHAADPCOAA {
 	uint32 BOCGKJCPIDP = 3;
@@ -13415,6 +13419,7 @@ message GridFightTraitEffectInfo {
 		FNJAPPBBGGN_GEPGMIEPBMB = 960;
 		FNJAPPBBGGN_PFEBKFJOGKO = 1325;
 		FNJAPPBBGGN_DPKFJEEJABC = 1672;
+		FNJAPPBBGGN_BMFKPELKAJF = 424;
 	}
 	uint32 effect_id = 13;
 	oneof NEBNJDMFELO {
@@ -13425,7 +13430,11 @@ message GridFightTraitEffectInfo {
 		BJFLPMNPFFK MPHGIPCONLF = 592;
 		HJCFNEPJKDM KJFIOEPKOBM = 793;
 		LDMNIHIFDFG KOEPOCADLDI = 911;
+		BODGPACJIDJ BMFKPELKAJF = 424;
 	}
+}
+message BODGPACJIDJ {
+	uint32 AFEDCLCMIPE = 7;
 }
 message GridFightTraitSyncInfo {
 	GridFightTraitEffectInfo trait_effect_info = 6;
@@ -14286,6 +14295,7 @@ message GridFightSyncData {
 		KMIJIKHMMMG_NHILDPKAAHO = 1147;
 		KMIJIKHMMMG_POLBMPCKFDO = 429;
 		KMIJIKHMMMG_FMNPBOJGLFI = 400;
+		KMIJIKHMMMG_IJCOONGGKNF = 1991;
 	}
 	oneof MNLCHEJKDHO {
 		GridGameRoleInfo add_role_info = 1787;
@@ -14344,6 +14354,7 @@ message GridFightSyncData {
 		GridFightAffixInfo MHFOELCFJGK = 1478;
 		GridFightRoleSwitchInfo role_switch_info = 283;
 		HJCAJKHNCDH CKNDFNACIPO = 793;
+		bool IJCOONGGKNF = 1991;
 	}
 }
 message GridFightSyncResultData {
@@ -14568,6 +14579,7 @@ message GridFightRecommendEquipmentActionInfo {
 }
 message HFCFMFONGIE {
 
+	repeated uint32 MDGKNEIKGIJ = 11;
 }
 message GridFightForgeRoleActionInfo {
 	repeated PGECGKEKFNC CKJAKKNOHEK = 6;
@@ -14677,6 +14689,7 @@ message GridFightPendingAction {
 		ODMDBNFHKOJ_OKPMJOCEKBC = 1240;
 		ODMDBNFHKOJ_DPKFJEEJABC = 166;
 		ODMDBNFHKOJ_PLJBPFHFAHL = 648;
+		ODMDBNFHKOJ_BMFKPELKAJF = 1506;
 	}
 	OEJKAOKHPPL EMHBAOIIKLC = 2;
 	uint32 queue_position = 6;
@@ -14696,7 +14709,13 @@ message GridFightPendingAction {
 		GEIBJKJDOHO LAJGNNBOLDG = 408;
 		BJALEHOMFKH LFIDNOAECMN = 501;
 		CFFDCICDAKK IOHJGOENAPF = 1054;
+		CEHMHNJPDGC BMFKPELKAJF = 1506;
 	}
+}
+message CEHMHNJPDGC {
+	repeated uint32 PNHBEHLICFL = 2;
+	uint32 effect_id = 12;
+	uint32 trait_id = 13;
 }
 message GridFightPortalBuffSelectAction {
 	uint32 portal_id = 8;
@@ -14841,6 +14860,8 @@ message GridFightHandlePendingActionCsReq {
 		KCBPKIMNJJH_OKPMJOCEKBC = 230;
 		KCBPKIMNJJH_DPKFJEEJABC = 1216;
 		KCBPKIMNJJH_PLJBPFHFAHL = 916;
+		KCBPKIMNJJH_BMFKPELKAJF = 1717;
+		KCBPKIMNJJH_CPDDOGMLFLA = 376;
 	}
 	uint32 queue_position = 8;
 	oneof FGLIODAJFML {
@@ -14865,7 +14886,15 @@ message GridFightHandlePendingActionCsReq {
 		EJEFKJGAKOO LAJGNNBOLDG = 1280;
 		FKILNIGOKBF LFIDNOAECMN = 582;
 		KCCPHHGCPMP IOHJGOENAPF = 462;
+		JKNGGJGFFPN BMFKPELKAJF = 1717;
+		OCABBNOOBJL CPDDOGMLFLA = 376;
 	}
+}
+message JKNGGJGFFPN {
+	uint32 role_id = 13;
+}
+message OCABBNOOBJL {
+
 }
 message GridFightHandlePendingActionScRsp {
 	uint32 queue_position = 12;
@@ -15013,6 +15042,7 @@ message GridFightTraitUpdateCsReq {
 		PFHDDKOGAOK_GDAMHENIIDJ = 30;
 		PFHDDKOGAOK_GEPGMIEPBMB = 1946;
 		PFHDDKOGAOK_DPKFJEEJABC = 1975;
+		PFHDDKOGAOK_BMFKPELKAJF = 606;
 	}
 	uint32 effect_id = 11;
 	uint32 trait_id = 12;
@@ -15020,7 +15050,11 @@ message GridFightTraitUpdateCsReq {
 		GPCFHMLMDHC FFBEPFLBHPL = 956;
 		AFPJPEABFKH JLCLHAKNMLL = 227;
 		MHKNPBJDFIC LFIDNOAECMN = 856;
+		OOBHMHFHLDA BMFKPELKAJF = 606;
 	}
+}
+message OOBHMHFHLDA {
+	uint32 role_id = 1;
 }
 message GridFightTraitUpdateScRsp {
 	uint32 retcode = 13;
@@ -15422,6 +15456,7 @@ message GNOBLNOCEHA {
 	repeated uint32 EAGFJDCKFEP = 10;
 	uint32 HLMMEHFLPEP = 11;
 	repeated OGEIHMPCFKA JPBEBBGOHJO = 13;
+	bool IJCOONGGKNF = 5;
 }
 message NAODPHAPKOA {
 	DFNHMOGNJGJ HDAIPLJBGAB = 2;
@@ -15434,10 +15469,6 @@ message OGEIHMPCFKA {
 }
 message FFECECBAEEH {
 	repeated OGEIHMPCFKA JPBEBBGOHJO = 4;
-}
-message KMHOLGAAGGI {
-	DFNHMOGNJGJ HDAIPLJBGAB = 5;
-	repeated uint32 DPGDDBEACAJ = 11;
 }
 message BMHEAGKIILO {
 	OGEIHMPCFKA CNFPNCMOAPP = 11;
@@ -22064,6 +22095,11 @@ message BCAJNMLLIED {
 	uint32 panel_id = 10;
 	repeated uint32 OLHODIFNABL = 12;
 	uint32 progress = 14;
+	repeated DOLMCHMNEIL EIKKALADEHM = 5;
+}
+message DOLMCHMNEIL {
+	uint32 index = 7;
+	uint32 optional_reward_id = 15;
 }
 message GetRechargeBenefitInfoScRsp {
 	repeated BCAJNMLLIED OABBABNPPOO = 14;
@@ -22074,6 +22110,7 @@ message SyncRechargeBenefitInfoScNotify {
 }
 message TakeRechargeBenefitRewardCsReq {
 	uint32 id = 1;
+	repeated DOLMCHMNEIL EIKKALADEHM = 5;
 }
 message TakeRechargeBenefitRewardScRsp {
 	ItemList reward = 11;

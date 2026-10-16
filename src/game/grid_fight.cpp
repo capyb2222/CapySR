@@ -10,11 +10,9 @@
 namespace game {
 namespace grid_fight {
 namespace {
-
 std::unordered_map<uint32_t, Run> runs;
 uint32_t nextUniqueId = 1;
 
-// `count` distinct picks, fewer when the pool is smaller.
 std::vector<uint32_t> pick(std::vector<uint32_t> pool, size_t count) {
     std::vector<uint32_t> out;
     while (!pool.empty() && out.size() < count) {
@@ -96,8 +94,7 @@ proto::GridFightGameInfo levelInfo(const Run& run) {
     for (uint32_t campId : run.campIds) level.camp_info_list.emplace_back().camp_id = campId;
     return info;
 }
-
-}  // namespace
+}
 
 Run* find(uint32_t uid) {
     auto it = runs.find(uid);
@@ -111,7 +108,7 @@ Run* start(uint32_t uid, uint32_t season, uint32_t divisionId, uint32_t tutorial
     const data::GridFight& tables = data::GridFight::get();
     const data::GridFightDivision* division = tables.division(divisionId);
     if (season != tables.season() || division == nullptr || division->seasonId != season) {
-        logging::warn("gridfight", "uid {} asked for season {} rank {}, which is not on offer", uid,
+        logging::warn("gridfight", "uid {}: season {} rank {} not available", uid,
                       season, divisionId);
         return nullptr;
     }
@@ -135,7 +132,6 @@ Run* start(uint32_t uid, uint32_t season, uint32_t divisionId, uint32_t tutorial
     run.level = tables.constant("GridFight_LotteryShopStartLevel", 1);
     run.portalOffer = pick(tables.portals(), 3);
 
-    // One camp per chapter, out of the ones the season lets a run roll.
     std::vector<uint32_t> camps;
     for (uint32_t id : tables.camps()) {
         const data::GridFightCamp* camp = tables.camp(id);
@@ -175,6 +171,5 @@ proto::GridFightCurrentInfo currentInfo(const Run& run) {
     info.game_info_list.emplace_back().pray_quest_info.emplace();
     return info;
 }
-
-}  // namespace grid_fight
-}  // namespace game
+}
+}

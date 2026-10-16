@@ -1,9 +1,3 @@
-// The three-node challenge floor.
-//
-// StartChallengeTierce answers with the run and the arena in one response -- unlike
-// Anomaly Arbitration, this one carries its SceneInfo in the reply rather than in a
-// notify, and the same goes for the next node and a restart. Clearing a node is
-// reported with ChallengeTierceSyncNotify; the client then asks for the node after it.
 #include <utility>
 
 #include "core/logger.h"
@@ -17,14 +11,12 @@
 
 namespace game {
 namespace {
-
 Player* playerOf(net::Session& session, const char* what) {
     Player* player = session.player();
     if (player == nullptr) logging::warn("game", "{} before login", what);
     return player;
 }
 
-// The team for the node being entered, so the client swaps to it before the scene.
 void pushLineup(net::Session& session, const Player& player) {
     uint32_t stage = player.tierce().stage;
 
@@ -47,7 +39,6 @@ void onGetChallengeTierceData(net::Session& session, const proto::GetChallengeTi
     session.send(cmd::GetChallengeTierceDataScRsp, tierce::history(*player));
 }
 
-// Asked every login. Carries the run in progress so a reconnect lands back in it.
 void onGetChallengeTierceController(net::Session& session,
                                     const proto::GetChallengeTierceControllerCsReq&) {
     Player* player = playerOf(session, "GetChallengeTierceController");
@@ -126,7 +117,6 @@ void onRestartChallengeTierce(net::Session& session, const proto::RestartChallen
     session.send(cmd::RestartChallengeTierceScRsp, rsp);
 }
 
-// The settle screen closing. Nothing to hand over -- rewards are already taken.
 void onConfirmChallengeTierceStageSettle(
     net::Session& session, const proto::ConfirmChallengeTierceStageSettleCsReq&) {
     proto::ConfirmChallengeTierceStageSettleScRsp rsp;
@@ -144,8 +134,7 @@ void onLeaveChallengeTierce(net::Session& session, const proto::LeaveChallengeTi
     rsp.retcode = 0;
     session.send(cmd::LeaveChallengeTierceScRsp, rsp);
 }
-
-}  // namespace
+}
 
 void registerTierceHandlers() {
     net::on<proto::GetChallengeTierceDataCsReq>(cmd::GetChallengeTierceDataCsReq,
@@ -165,5 +154,4 @@ void registerTierceHandlers() {
     net::on<proto::LeaveChallengeTierceCsReq>(cmd::LeaveChallengeTierceCsReq,
                                               onLeaveChallengeTierce);
 }
-
-}  // namespace game
+}

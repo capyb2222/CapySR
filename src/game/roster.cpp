@@ -8,14 +8,10 @@
 
 namespace game {
 namespace {
-
-// Somewhere in the past; the client only uses it to sort the character list.
 constexpr uint64_t kFirstMetTimestamp = 1712924677;
 
-// A relic's slot is the last digit of its id.
 uint32_t relicSlot(uint32_t relicId) { return relicId % 10; }
-
-}  // namespace
+}
 
 uint32_t relicUniqueId(uint32_t internalUid) { return internalUid + 1; }
 
@@ -29,26 +25,32 @@ uint32_t equipmentInternalUid(uint32_t uniqueId) {
     return uniqueId <= kEquipmentUidBase ? 0 : uniqueId - kEquipmentUidBase - 1;
 }
 
-Roster::Roster(std::shared_ptr<const SrToolsData> data, uint32_t mainCharacter, uint32_t marchType)
-    : data_(std::move(data)), mainCharacter_(mainCharacter), marchType_(marchType) {}
+Roster::Roster(std::shared_ptr<const SrToolsData> data, uint32_t mainCharacter, uint32_t marchType,
+               std::map<uint32_t, uint32_t> skins)
+    : data_(std::move(data)),
+      mainCharacter_(mainCharacter),
+      marchType_(marchType),
+      skins_(std::move(skins)) {}
+
+uint32_t Roster::skinOf(uint32_t avatarId) const {
+    auto it = skins_.find(avatarId);
+    if (it == skins_.end()) it = skins_.find(data::Tables::get().baseAvatarId(avatarId));
+    return it == skins_.end() ? 0 : it->second;
+}
 
 const std::vector<uint32_t>& Roster::baseAvatarIds() {
     static std::vector<uint32_t> ids;
     static std::mutex mutex;
     std::lock_guard lock(mutex);
-    // Built on the first call after the tables are loaded, and never again; an empty
-    // result means the tables were not ready, so it is not cached.
     if (!ids.empty()) return ids;
 
     const data::Tables& tables = data::Tables::get();
     for (const auto& [id, info] : tables.avatars()) {
         (void)info;
         uint32_t base = tables.baseAvatarId(id);
-        // Trial and story-only rows live outside the playable ranges.
         if (base < 1001 || (base > 1999 && base != 8001)) continue;
         if (std::find(ids.begin(), ids.end(), base) == ids.end()) ids.push_back(base);
     }
-    // The Trailblazer and March lead the roster, then everyone in id order.
     std::sort(ids.begin(), ids.end());
     auto pull = [](std::vector<uint32_t>& v, uint32_t id, size_t to) {
         auto it = std::find(v.begin(), v.end(), id);
@@ -93,7 +95,6 @@ proto::Avatar Roster::toAvatar(uint32_t baseId) const {
     proto::Avatar out;
     out.base_avatar_id = baseId;
     out.first_met_time_stamp = kFirstMetTimestamp;
-    // Only the Trailblazer and March carry a path; everyone else reports themselves.
     uint32_t pathId = resolvePath(baseId);
     out.cur_multi_path_avatar_type = tables.multiPathVariants(baseId) != nullptr ? pathId : baseId;
 
@@ -102,7 +103,6 @@ proto::Avatar Roster::toAvatar(uint32_t baseId) const {
         out.level = src->level;
         out.promotion = src->promotion;
     } else {
-        // Not in the srtools build: still show it, maxed, so it can be used.
         out.level = 80;
         out.promotion = 6;
     }
@@ -120,10 +120,10 @@ proto::AvatarPathData Roster::toPathData(const Avatar& avatar) const {
     out.avatar_id = avatar.avatarId;
     out.rank = avatar.rank;
     out.unk_enhanced_id = avatar.enhancedId;
+    out.dressed_skin_id = skinOf(avatar.avatarId);
     if (const Lightcone* lc = lightconeOf(avatar.avatarId)) {
         out.path_equipment_id = equipmentUniqueId(lc->internalUid);
     }
-    // The client keys traces by anchor type here, not by point id.
     for (const auto& [anchor, level] : avatar.skillsByAnchor) {
         proto::AvatarPathSkillTree point;
         point.point_id = anchor;
@@ -225,7 +225,6 @@ proto::BattleAvatar Roster::toBattleAvatar(uint32_t baseId, uint32_t index,
             out.skilltree_list.push_back(node);
         }
     } else if (const std::vector<data::SkillTreePoint>* tree = tables.skillTree(pathId)) {
-        // Not in the build: unlock the whole tree at its table maximum.
         for (const data::SkillTreePoint& point : *tree) {
             proto::AvatarSkillTree node;
             node.point_id = point.pointId;
@@ -258,8 +257,6 @@ proto::BattleAvatar Roster::toBattleAvatar(uint32_t baseId, uint32_t index,
         out.relic_list.push_back(std::move(battleRelic));
     }
 
-    // Technique buffs: what srtools says is switched on, else the table default,
-    // else the id * 100 + 1 shape every avatar follows.
     std::vector<uint32_t> techniques;
     uint32_t skillIndex = info != nullptr ? info->techniqueSkillIndex : 2;
     if (src != nullptr) {
@@ -281,5 +278,4 @@ proto::BattleAvatar Roster::toBattleAvatar(uint32_t baseId, uint32_t index,
     }
     return out;
 }
-
-}  // namespace game
+}

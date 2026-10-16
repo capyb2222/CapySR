@@ -1,16 +1,10 @@
-# Messages CapySR builds C++ for. The generator closes over everything these
-# reference, so only add the top-level packets (plus anything reached by hand).
-# Adding a handler? Add its CsReq/ScRsp here and rebuild.
 
-# Not reachable through any field: every retcode is a plain uint32 on the wire.
 Retcode
 
-# ---- dispatch ----
 Dispatch
 RegionInfo
 GateServer
 
-# ---- session / player ----
 PlayerGetTokenCsReq
 PlayerGetTokenScRsp
 PlayerLoginCsReq
@@ -62,7 +56,6 @@ SyncClientResVersionCsReq
 SyncClientResVersionScRsp
 ClientDownloadDataScNotify
 
-# ---- avatar ----
 GetAvatarDataCsReq
 GetAvatarDataScRsp
 AvatarExpUpCsReq
@@ -94,7 +87,6 @@ TakeOffRelicScRsp
 TakePromotionRewardCsReq
 TakePromotionRewardScRsp
 
-# ---- lineup ----
 GetCurLineupDataCsReq
 GetCurLineupDataScRsp
 GetAllLineupDataCsReq
@@ -120,7 +112,6 @@ MarkPresetLineupCsReq
 MarkPresetLineupScRsp
 SyncLineupNotify
 
-# ---- scene ----
 GetCurSceneInfoCsReq
 GetCurSceneInfoScRsp
 EnterSceneCsReq
@@ -161,7 +152,6 @@ DeactivateFarmElementScRsp
 ChangePropTimelineInfoCsReq
 ChangePropTimelineInfoScRsp
 
-# ---- battle ----
 SceneCastSkillCsReq
 SceneCastSkillScRsp
 SceneCastSkillCostMpCsReq
@@ -187,7 +177,6 @@ SceneReviveAfterRebattleScRsp
 ReEnterLastElementStageCsReq
 ReEnterLastElementStageScRsp
 
-# ---- challenges: memory of chaos, pure fiction, apocalyptic shadow ----
 GetChallengeCsReq
 GetChallengeScRsp
 GetCurChallengeCsReq
@@ -207,7 +196,6 @@ TakeChallengeRewardScRsp
 ChallengeLineupNotify
 ChallengeSettleNotify
 
-# ---- three-node challenge floors (memory of chaos and its siblings, 4.6) ----
 GetChallengeTierceDataCsReq
 GetChallengeTierceDataScRsp
 GetChallengeTierceControllerCsReq
@@ -226,7 +214,6 @@ LeaveChallengeTierceCsReq
 LeaveChallengeTierceScRsp
 ChallengeTierceSyncNotify
 
-# ---- anomaly arbitration ----
 GetChallengePeakDataCsReq
 GetChallengePeakDataScRsp
 GetCurChallengePeakCsReq
@@ -248,7 +235,6 @@ TakeChallengePeakRewardScRsp
 ChallengePeakGroupDataUpdateScNotify
 ChallengePeakSettleScNotify
 
-# ---- inventory ----
 GetBagCsReq
 GetBagScRsp
 GetShopListCsReq
@@ -274,7 +260,6 @@ GetMarkItemListScRsp
 GetBigDataAllRecommendCsReq
 GetBigDataAllRecommendScRsp
 
-# ---- friends / chat: the CapySR console ----
 GetFriendListInfoCsReq
 GetFriendListInfoScRsp
 GetFriendLoginInfoCsReq
@@ -291,7 +276,6 @@ SendMsgCsReq
 SendMsgScRsp
 RevcMsgScNotify
 
-# ---- mission / tutorial ----
 GetMissionStatusCsReq
 GetMissionStatusScRsp
 GetMissionDataCsReq
@@ -313,7 +297,6 @@ UnlockTutorialScRsp
 UnlockTutorialGuideCsReq
 UnlockTutorialGuideScRsp
 
-# ---- misc entry points the client hits during login ----
 GetArchiveDataCsReq
 GetArchiveDataScRsp
 GetUpdatedArchiveDataCsReq
@@ -346,11 +329,8 @@ GetPhoneDataCsReq
 GetPhoneDataScRsp
 ContentPackageSyncDataScNotify
 
-# Kept only so tests/test_main.cpp can exercise fill() on a deep tree; the modules
-# themselves are answered with silence, see src/game/module_handlers.cpp.
 GetRogueHandbookDataScRsp
 
-# Currency Wars
 GridFightGetDataCsReq
 GridFightGetDataScRsp
 GridFightStartGamePlayCsReq

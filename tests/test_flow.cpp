@@ -1,5 +1,3 @@
-// Drives the real gateway over a real socket: handshake, KCP, framing, handlers.
-// Everything below the game logic is the same code the client talks to.
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
@@ -32,7 +30,6 @@
 #include "tests/harness.h"
 
 namespace {
-
 using testing::check;
 
 constexpr uint16_t kTestPort = 23399;
@@ -55,7 +52,6 @@ uint32_t readBE32(const char* p) {
            (static_cast<uint32_t>(u[2]) << 8) | static_cast<uint32_t>(u[3]);
 }
 
-// The client half of the protocol, just enough of it to hold a conversation.
 class TestClient {
 public:
     ~TestClient() {
@@ -71,7 +67,6 @@ public:
 
         server_.port = port;
         net::UdpAddress local;
-        // 127.0.0.1 in network byte order.
         uint8_t loopback[4] = {127, 0, 0, 1};
         std::memcpy(&server_.ip, loopback, 4);
         (void)local;
@@ -112,15 +107,12 @@ public:
 
     void sendEmpty(uint16_t cmdId) { queue(net::encodePacket(cmdId, {}, {})); }
 
-    // ikcp_flush stamps segments from kcp->current, which only ikcp_update sets, so
-    // never flush without updating first -- the same rule the server follows.
     void queue(const std::string& packet) {
         ikcp_send(kcp_, packet.data(), static_cast<int>(packet.size()));
         ikcp_update(kcp_, static_cast<uint32_t>(util::nowMs()));
         ikcp_flush(kcp_);
     }
 
-    // Pumps until a packet with `cmdId` arrives; everything else is queued for later.
     bool await(uint16_t cmdId, net::Packet& out, int timeoutMs = 4000) {
         uint64_t deadline = util::nowMs() + static_cast<uint64_t>(timeoutMs);
         while (true) {
@@ -142,8 +134,6 @@ public:
         return false;
     }
 
-    // "waited for X, got Y and Z" is the difference between a one-line diagnosis and
-    // a guessing game when a handler answers on the wrong cmd id.
     void reportInbox(uint16_t wanted) const {
         std::printf("      waited for %s (%u), inbox held:", cmd::name(wanted).c_str(), wanted);
         if (inbox_.empty()) std::printf(" nothing");
@@ -193,7 +183,6 @@ private:
     std::vector<net::Packet> inbox_;
 };
 
-// Minimal HTTP/1.1 GET, for the admin routes.
 std::string httpGet(uint16_t port, const std::string& target) {
     uintptr_t sock = net::tcpConnect("127.0.0.1", port);
     if (sock == net::kInvalidSocket) return {};
@@ -216,12 +205,9 @@ template <class T>
 bool parseBody(const net::Packet& packet, T& out) {
     return out.parse(reinterpret_cast<const uint8_t*>(packet.body.data()), packet.body.size());
 }
-
-}  // namespace
+}
 
 void runFlowTests() {
-    // Keep the test off the real save file, and start it fresh: stamina and claimed
-    // rewards carry over between runs otherwise.
     core::Config::get().paths.playerFile = "build/test-player.json";
     std::error_code ec;
     std::filesystem::remove(core::Config::get().paths.playerFile, ec);
@@ -272,7 +258,6 @@ void runFlowTests() {
     check(client.await(cmd::PlayerLoginFinishScRsp, packet), "login finish answered");
     check(client.sawNotify(cmd::ContentPackageSyncDataScNotify), "content packages pushed");
 
-    // Avatars, gear and the party.
     proto::GetAvatarDataCsReq avatarReq;
     avatarReq.is_get_all = true;
     client.send(cmd::GetAvatarDataCsReq, avatarReq);
@@ -296,7 +281,6 @@ void runFlowTests() {
     check(lineupRsp.lineup && !lineupRsp.lineup->avatar_list.empty(), "the party is not empty");
     uint32_t firstMember = lineupRsp.lineup ? lineupRsp.lineup->avatar_list[0].id : 0;
 
-    // The scene, which is the packet the whole login exists to produce.
     client.sendEmpty(cmd::GetCurSceneInfoCsReq);
     check(client.await(cmd::GetCurSceneInfoScRsp, packet), "scene answered");
     proto::GetCurSceneInfoScRsp sceneRsp;
@@ -309,7 +293,6 @@ void runFlowTests() {
         std::printf("SKIP scene-dependent flow (no scene dump loaded)\n");
     }
 
-    // Walking around: the position is taken from entity 0.
     proto::SceneEntityMoveCsReq move;
     auto& motion = move.entity_motion_list.emplace_back();
     motion.entity_id = 0;
@@ -320,7 +303,6 @@ void runFlowTests() {
     client.send(cmd::SceneEntityMoveCsReq, move);
     check(client.await(cmd::SceneEntityMoveScRsp, packet), "movement acknowledged");
 
-    // A party edit has to push the refresh and the lineup notify before its response.
     if (firstMember != 0) {
         proto::JoinLineupCsReq join;
         join.OPCJCDKMJEI = firstMember;
@@ -335,8 +317,6 @@ void runFlowTests() {
     }
 
     if (sceneLoaded) {
-        // The Anomaly Arbitration carriage: a floor the dump captured unlit. It has to
-        // arrive with every section of its map lit, or the client backs out of it.
         const data::ResFloor* lobby = data::SceneRes::get().byEntry(100000352);
         proto::EnterSceneCsReq enter;
         enter.entry_id = 100000352;
@@ -357,7 +337,6 @@ void runFlowTests() {
     }
 
     if (sceneLoaded) {
-        // Enter a scene by teleport and fight whatever is standing there.
         proto::EnterSceneCsReq enter;
         enter.entry_id = 1000002;
         client.send(cmd::EnterSceneCsReq, enter);
@@ -384,8 +363,6 @@ void runFlowTests() {
             size_t partySize = pushed.lineup ? pushed.lineup->avatar_list.size() : 0;
 
             if (!monsters.empty()) {
-                // As the real client sends it: cast_entity_id is a per-cast counter, the
-                // actor that swung is attacked_by_entity_id, the monster is an assist.
                 uint32_t swinger = partySize >= 2 ? 2 : 1;
                 proto::SceneCastSkillCsReq cast;
                 cast.cast_entity_id = 42;
@@ -433,9 +410,6 @@ void runFlowTests() {
                     check(resultRsp.end_status == proto::BattleEndStatus::BATTLE_END_WIN,
                           "end status echoed");
 
-                    // LOADED here throws in the client and leaves the monster standing.
-                    // Earlier refreshes (the lineup edit's) are still queued, so skip to
-                    // the one that deletes.
                     bool deleted = false;
                     net::Packet refreshPacket;
                     while (!deleted && client.await(cmd::SceneGroupRefreshScNotify, refreshPacket, 500)) {
@@ -453,7 +427,6 @@ void runFlowTests() {
                 }
             }
 
-            // A monster that gets the first hit in names itself as the attacker.
             if (monsters.size() >= 2) {
                 proto::SceneCastSkillCsReq cast;
                 cast.cast_entity_id = 43;
@@ -477,7 +450,6 @@ void runFlowTests() {
                       "led by the monster that struck");
             }
 
-            // A swing at nothing, as the real client sends one on the Express.
             proto::SceneCastSkillCsReq miss;
             miss.cast_entity_id = 44;
             miss.attacked_by_entity_id = 1;
@@ -491,8 +463,6 @@ void runFlowTests() {
         }
     }
 
-    // Every npc the client asks about comes back as already met, under the id it asked
-    // about: an empty reply is what leaves an npc with no talk option.
     {
         proto::GetFirstTalkNpcCsReq talk;
         talk.npc_id_list = {1001, 1002, 1003};
@@ -520,8 +490,6 @@ void runFlowTests() {
         check(rewardRsp.npc_id == 1003, "about the npc that was asked for");
     }
 
-    // A calyx, the way the Survival Index starts one: no prop to walk up to, just a
-    // cocoon id and how many runs were bought.
     {
         proto::QuickStartCocoonStageCsReq quick;
         quick.cocoon_id = 1001;
@@ -543,7 +511,6 @@ void runFlowTests() {
         }
     }
 
-    // A Stagnant Shadow, from the Survival Index and from the overworld.
     {
         proto::QuickStartFarmElementCsReq shadow;
         shadow.PAOFHFLFFHD = 1012011;
@@ -568,7 +535,6 @@ void runFlowTests() {
               "and hands the shadow back");
     }
 
-    // Two login replies the client reads instead of only waiting on.
     {
         client.sendEmpty(cmd::GetGachaInfoCsReq);
         check(client.await(cmd::GetGachaInfoScRsp, packet), "gacha info answered");
@@ -590,7 +556,6 @@ void runFlowTests() {
         check(client.await(cmd::GetActivityScheduleConfigScRsp, packet), "activity schedule answered");
         proto::GetActivityScheduleConfigScRsp scheduleRsp;
         check(parseBody(packet, scheduleRsp), "activity schedule parses");
-        // Currency Wars is scheduled exactly when its tables are there to answer for it.
         const data::GridFight& tables = data::GridFight::get();
         bool gridFight = false;
         for (const proto::ActivityScheduleData& data : scheduleRsp.schedule_data) {
@@ -599,7 +564,6 @@ void runFlowTests() {
         check(!scheduleRsp.schedule_data.empty() && gridFight == tables.loaded(),
               "with Currency Wars only when it can be answered");
 
-        // The weekly cycle has to end in the future or the Currency Wars menu closes itself.
         client.sendEmpty(cmd::CycleScoreRewardGetDataCsReq);
         check(client.await(cmd::CycleScoreRewardGetDataScRsp, packet), "weekly score answered");
         proto::CycleScoreRewardGetDataScRsp cycleRsp;
@@ -626,7 +590,6 @@ void runFlowTests() {
                           tables.season(),
                   "and the tutorial behind us");
 
-            // Starting a run at the top rank opens on the portal choice.
             proto::GridFightStartGamePlayCsReq start;
             start.season = tables.season();
             start.division_id = dataRsp.system_info->static_info->division_id;
@@ -642,7 +605,6 @@ void runFlowTests() {
                       "waiting on three portals");
                 check(run.game_info_list.size() == 10, "with every info block");
             }
-            // A season we do not run is refused, not answered empty.
             start.season = tables.season() + 7;
             client.send(cmd::GridFightStartGamePlayCsReq, start);
             check(client.await(cmd::GridFightStartGamePlayScRsp, packet) &&
@@ -651,7 +613,6 @@ void runFlowTests() {
         }
     }
 
-    // The CapySR watermark rides on every pause toggle.
     {
         proto::SetClientPausedCsReq pause;
         pause.paused = true;
@@ -668,7 +629,6 @@ void runFlowTests() {
         check(lua.find("uid") == std::string::npos, "with nothing but the name");
     }
 
-    // A whole Memory of Chaos floor: start it, fight its node, settle it, leave.
     {
         proto::StartChallengeCsReq start;
         start.challenge_id = 1;
@@ -701,7 +661,6 @@ void runFlowTests() {
                 }
             }
         }
-        // The floor plants exactly one; the dump's own placeholders stay switched off.
         check(arenaMonsters == 1, "the arena holds only the monster the floor names");
 
         if (challengeMonster != 0) {
@@ -715,7 +674,6 @@ void runFlowTests() {
             check(parseBody(packet, castRsp), "the challenge fight parses");
             check(castRsp.battle_info.has(), "a fight was started");
             if (castRsp.battle_info) {
-                // The stage comes off the maze config's event id, not off PlaneEvent.
                 check(castRsp.battle_info->stage_id == 30001011, "against the floor's own stage");
                 check(castRsp.battle_info->rounds_limit == 20, "with the floor's cycle limit");
                 check(castRsp.battle_info->battle_avatar_list.size() == 2,
@@ -736,8 +694,6 @@ void runFlowTests() {
                 check(parseBody(settlePacket, settle), "the settle parses");
                 check(settle.is_win, "as a win");
                 check(settle.challenge_id == 1, "for the floor that was started");
-                // 20 cycles less the 4 used still clears both cycle targets, and
-                // nobody died, so all three stars.
                 check(settle.star == 7, "with all three stars");
             }
         }
@@ -753,8 +709,6 @@ void runFlowTests() {
         check(!curRsp.cur_challenge.has(), "and there is no longer one going");
     }
 
-    // The three-node floor: the packet 4.6 starts Memory of Chaos with. Unlike the older
-    // one it carries its arena in the reply rather than in a notify.
     {
         proto::StartChallengeTierceCsReq start;
         start.challenge_id = 5213;
@@ -814,8 +768,6 @@ void runFlowTests() {
         }
         check(nodeMonsters == 1, "holding only the node's own monster");
 
-        // A technique mid-run is cast by the run's team: the lineup pushed back with its
-        // cost has to be that team, led from the slot the client moved the lead to.
         {
             net::Packet stale;
             while (client.sawNotify(cmd::SyncLineupNotify)) client.await(cmd::SyncLineupNotify, stale);
@@ -849,7 +801,6 @@ void runFlowTests() {
             check(parseBody(packet, castRsp), "the node's fight parses");
             check(castRsp.battle_info.has(), "a fight was started");
             if (castRsp.battle_info) {
-                // The cycle pool is the tierce row's 45, not the floor's own 30.
                 check(castRsp.battle_info->rounds_limit == 45, "with the floor-wide cycle pool");
                 bool mazeBuff = false;
                 for (const proto::BattleBuff& buff : castRsp.battle_info->buff_list) {
@@ -898,8 +849,6 @@ void runFlowTests() {
         check(remembered, "and the floor is in it");
     }
 
-    // Anomaly Arbitration: a knight on its own arena -- team, start, fight, settle, retry,
-    // leave -- then season ten's boss on hard, whose arena is newer than the scene dump.
     {
         client.sendEmpty(cmd::GetChallengePeakDataCsReq);
         check(client.await(cmd::GetChallengePeakDataScRsp, packet), "arbitration data answered");
@@ -930,7 +879,6 @@ void runFlowTests() {
         }
         check(teamKept, "with the team in the knight's slot");
 
-        // Sent without a team, the start falls back on the one just set.
         proto::StartChallengePeakCsReq start;
         start.peak_id = 901;
         client.send(cmd::StartChallengePeakCsReq, start);
@@ -1006,7 +954,6 @@ void runFlowTests() {
             proto::ChallengePeakSettleScNotify settle;
             check(parseBody(settlePacket, settle), "the settle parses");
             check(settle.is_win && settle.peak_id == 901, "as a win for that knight");
-            // Four cycles or fewer, two or fewer, and nobody lost: three cycles meets two.
             check(settle.finished_target_list.size() == 2, "three cycles meets two targets of three");
         }
 
@@ -1071,8 +1018,6 @@ void runFlowTests() {
         check(after.peak_id == 0, "and there is no longer one going");
     }
 
-    // Every way out of a fight answers. None of these did before, which left the
-    // client sitting on the defeat screen or on a half-switched party.
     client.sendEmpty(cmd::QuitBattleCsReq);
     check(client.await(cmd::QuitBattleScRsp, packet), "quitting a battle answers");
 
@@ -1086,8 +1031,6 @@ void runFlowTests() {
     check(parseBody(packet, avatarData), "lineup avatar data parses");
     check(!avatarData.avatar_data_list.empty(), "with every avatar's hp in it");
 
-    // Switching to a squad nobody is in must still answer, or the client waits on it
-    // forever.
     proto::SwitchLineupIndexCsReq switchTo;
     switchTo.index = game::kSquadCount - 1;
     client.send(cmd::SwitchLineupIndexCsReq, switchTo);
@@ -1106,8 +1049,6 @@ void runFlowTests() {
     check(parseBody(packet, markRsp), "the mark parses");
     check(markRsp.retcode == 0 && markRsp._is_favourite, "the squad is now a favourite");
 
-    // The way out of a black screen. The client has no timeout on a transition it
-    // started, so pushing it a scene is what makes it let go and render again.
     {
         http::Server admin;
         sdk::registerAdminRoutes(admin, gateway);
@@ -1130,7 +1071,6 @@ void runFlowTests() {
         }
     }
 
-    // Warp: results only, and every refusal still answers.
     std::vector<core::WarpBanner> configuredPools = core::Config::get().gameplay.limitedWarpPools;
     core::Config::get().gameplay.limitedWarpPools.clear();
     client.sendEmpty(cmd::GetGachaInfoCsReq);
@@ -1209,7 +1149,6 @@ void runFlowTests() {
           "a custom 50/50 pool is refused with a body");
     core::Config::get().gameplay.limitedWarpPools = configuredPools;
 
-    // Stamina, farming and the bag.
     client.sendEmpty(cmd::ExchangeStaminaCsReq);
     proto::ExchangeStaminaScRsp exchange;
     check(client.await(cmd::ExchangeStaminaScRsp, packet) && parseBody(packet, exchange) &&
@@ -1248,7 +1187,6 @@ void runFlowTests() {
               claimed.retcode == 0 && !claimed.taken_reward_list.empty(),
           "season rewards can be claimed");
 
-    // Shops, Pom-Pom's outfits, the Jukebox, the Data Bank and phone messages.
     proto::GetShopListCsReq shops;
     shops.shop_type = 1;
     client.send(cmd::GetShopListCsReq, shops);
@@ -1269,6 +1207,28 @@ void runFlowTests() {
     check(client.await(cmd::SelectPamSkinScRsp, packet) && parseBody(packet, worn) && worn.retcode == 0 &&
               worn.cur_skin == 252001,
           "and one can be worn");
+
+    check(std::find(avatarRsp.skin_list.begin(), avatarRsp.skin_list.end(), 1140901u) !=
+              avatarRsp.skin_list.end(),
+          "avatar outfits are unlocked");
+    proto::DressAvatarSkinCsReq dressSkin;
+    dressSkin.avatar_id = 1409;
+    dressSkin.skin_id = 1140901;
+    client.send(cmd::DressAvatarSkinCsReq, dressSkin);
+    check(client.await(cmd::DressAvatarSkinScRsp, packet), "an outfit can be worn");
+    client.send(cmd::GetAvatarDataCsReq, avatarReq);
+    proto::GetAvatarDataScRsp dressedRsp;
+    check(client.await(cmd::GetAvatarDataScRsp, packet) && parseBody(packet, dressedRsp) &&
+              std::all_of(dressedRsp.avatar_path_data_info_list.begin(),
+                          dressedRsp.avatar_path_data_info_list.end(),
+                          [](const proto::AvatarPathData& path) {
+                              return (path.avatar_id == 1409) == (path.dressed_skin_id == 1140901);
+                          }),
+          "and shows on that avatar only");
+    proto::TakeOffAvatarSkinCsReq undress;
+    undress.avatar_id = 1409;
+    client.send(cmd::TakeOffAvatarSkinCsReq, undress);
+    check(client.await(cmd::TakeOffAvatarSkinScRsp, packet), "and taken off again");
 
     client.sendEmpty(cmd::GetJukeboxDataCsReq);
     proto::GetJukeboxDataScRsp jukebox;
@@ -1303,7 +1263,6 @@ void runFlowTests() {
                   proto::MessageGroupStatus::MessageGroupStatus_MessageGroupFinish,
           "phone conversations read as finished");
 
-    // The CapySR console: a friend to type commands at.
     client.sendEmpty(cmd::GetFriendListInfoCsReq);
     proto::GetFriendListInfoScRsp friends;
     check(client.await(cmd::GetFriendListInfoScRsp, packet) && parseBody(packet, friends) &&
@@ -1320,8 +1279,6 @@ void runFlowTests() {
               opened.retcode == 0 && !opened.chat_message_list.empty(),
           "and opening the thread shows how to use it");
 
-    // Says what the console answered, one line per RevcMsgScNotify. `lastSaid` keeps the
-    // envelope of the final one so the routing fields can be checked too.
     proto::RevcMsgScNotify lastSaid;
     proto::RevcMsgScNotify echoed;
     auto typed = [&](const std::string& text) {
@@ -1346,8 +1303,6 @@ void runFlowTests() {
             if (!client.await(cmd::RevcMsgScNotify, reply) || !parseBody(reply, said)) break;
             if (said.recv_message_data && !said.recv_message_data->message_datas.empty() &&
                 said.recv_message_data->message_datas[0].chat_data) {
-                // The player's own line comes back too, so the client can draw it; only
-                // the console's own answers are counted here.
                 bool fromConsole = said.recv_message_data->BKOALKHDLOB &&
                                    said.recv_message_data->BKOALKHDLOB->role_id == game::command::kConsoleUid;
                 if (fromConsole) {
@@ -1366,10 +1321,6 @@ void runFlowTests() {
               helped[0].find("CapySR console") != std::string::npos,
           "/help answers with every command");
 
-    // The three fields that decide whether the client shows the line at all. `source_uid`
-    // is the side the message is for -- the player -- and both unnamed role fields have
-    // to name the sender. Get any of them wrong and the reply arrives and renders
-    // nothing, which is exactly what happened in game while this test still passed.
     check(lastSaid.source_uid == core::Config::get().player.uid && lastSaid.recv_message_data &&
               lastSaid.recv_message_data->CKHPFFENOBE && lastSaid.recv_message_data->BKOALKHDLOB &&
               lastSaid.recv_message_data->CKHPFFENOBE->role_id == game::command::kConsoleUid &&
@@ -1399,8 +1350,6 @@ void runFlowTests() {
     check(nowhere.size() == 1 && nowhere[0].find("no command") != std::string::npos,
           "and an unknown command says so instead of going quiet");
 
-    // The chat box is hidden with everything else, so the UI has to come back by itself.
-    // Watermark pushes share the notify and are skipped.
     auto awaitLua = [&](const std::string& marker, int timeoutMs) {
         uint64_t deadline = util::nowMs() + static_cast<uint64_t>(timeoutMs);
         net::Packet pushedPacket;
@@ -1424,20 +1373,13 @@ void runFlowTests() {
     check(chatter.size() == 1 && chatter[0].find("/help") != std::string::npos,
           "plain chat is nudged towards /help");
 
-    // An unimplemented request still has to complete, or the client hangs on it. This
-    // one has no handler at all, so it exercises the name-derived fallback.
     client.sendEmpty(cmd::GetStarFightDataCsReq);
     check(client.await(cmd::GetStarFightDataScRsp, packet), "unhandled requests answer empty");
 
-    // A module we deliberately do not answer stays unanswered: a body we guessed at
-    // makes the client throw inside its own module, and for some of them drop the
-    // session. Silence is the safer default there.
     client.sendEmpty(cmd::ChessRogueQueryCsReq);
     check(!client.await(cmd::ChessRogueQueryScRsp, packet, 600),
           "a silenced module gets no reply");
 
-    // The same account logging in from a new port replaces the old session, instead of
-    // leaving it to write its stale copy over the new login's save when it times out.
     {
         TestClient second;
         check(second.connect(kTestPort), "a second client connects");

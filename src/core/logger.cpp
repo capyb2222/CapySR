@@ -17,8 +17,6 @@
 
 namespace logging {
 namespace {
-
-// Wide enough for the longest tag in use, "challenge".
 constexpr size_t kTagWidth = 10;
 
 constexpr const char* kReset = "\033[0m";
@@ -49,8 +47,6 @@ const char* levelStyle(Level l) {
     return "";
 }
 
-// A tag keeps its colour from run to run: it is picked off a hash of the name, from a
-// palette that stays clear of the warning and error colours.
 const char* tagStyle(std::string_view tag) {
     static constexpr const char* kPalette[] = {
         "\033[38;5;111m", "\033[38;5;147m", "\033[38;5;180m", "\033[38;5;116m",
@@ -85,8 +81,6 @@ struct Entry {
     BannerRows rows;
 };
 
-// The writer and everything it touches. A function-local static, so the thread is joined
-// on exit even when main() returns early without calling shutdown().
 class Sink {
 public:
     ~Sink() { stop(); }
@@ -127,7 +121,6 @@ public:
             emit(console, file);
             return;
         }
-        // The writer drains the whole queue at once, so it only needs waking when it is empty.
         bool wasEmpty = queue_.empty();
         queue_.push_back(std::move(entry));
         lock.unlock();
@@ -166,7 +159,6 @@ private:
         file += detail::fileLine(entry.level, time, entry.tag, entry.message);
     }
 
-    // One write and one flush per batch: the console is the slow part.
     void emit(const std::string& console, const std::string& file) {
         std::lock_guard out(outputMutex_);
         if (!console.empty()) {
@@ -193,11 +185,9 @@ Sink& sink() {
     static Sink instance;
     return instance;
 }
-
-}  // namespace
+}
 
 namespace detail {
-
 std::string consoleLine(Level level, std::string_view time, std::string_view tag,
                         std::string_view message, bool color) {
     std::string out;
@@ -228,7 +218,6 @@ std::string consoleLine(Level level, std::string_view time, std::string_view tag
             out.append(indent, ' ');
         }
         if (packet && start == 0 && !line.starts_with("  ")) {
-            // "DoGachaCsReq (1905) 5 bytes": the name stands out, the numbers step back.
             if (tag == "recv") {
                 styled("\033[32m", color ? "← " : "<- ");
             } else {
@@ -294,8 +283,7 @@ std::string bannerBox(std::string_view title, const BannerRows& rows, bool color
     out += '\n';
     return out;
 }
-
-}  // namespace detail
+}
 
 void init(Level lvl, bool color, const std::string& file) {
     g_level = lvl;
@@ -341,5 +329,4 @@ Level parseLevel(std::string_view name, Level fallback) {
     if (name == "error") return Level::Error;
     return fallback;
 }
-
-}  // namespace logging
+}

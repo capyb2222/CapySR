@@ -18,14 +18,10 @@ class Player;
 }
 
 namespace net {
-
 class Gateway;
 
 enum class SessionState { WaitingForToken, WaitingForLogin, Active, Closed };
 
-// Both timestamps are unsigned, and the receive thread can move `last` past the `now`
-// the updater captured a moment earlier -- so subtracting first underflows to ~1.8e19
-// and every session looks idle. Compare before subtracting.
 inline bool isIdle(uint64_t now, uint64_t last, uint64_t timeoutMs) {
     return now > last && now - last > timeoutMs;
 }
@@ -46,7 +42,6 @@ public:
     game::Player* player() { return player_.get(); }
     void setPlayer(std::shared_ptr<game::Player> player) { player_ = std::move(player); }
 
-    // Called from the gateway receive thread with raw UDP payload.
     void onUdp(const char* data, size_t size);
     void update(uint32_t nowMs);
     bool expired(uint64_t nowMs) const;
@@ -54,15 +49,11 @@ public:
 
     void sendRaw(uint16_t cmdId, std::string_view body);
     void sendEmpty(uint16_t cmdId);
-    // Sent from update() once util::nowMs() reaches atMs. One per cmd id: a newer call
-    // replaces the pending one.
     void sendLater(uint16_t cmdId, std::string body, uint64_t atMs);
     void cancelLater(uint16_t cmdId);
 
-    // Drops every other session logged in as `uid`; each saves on its way out.
     void dropOtherLogins(uint32_t uid);
 
-    // Runs `fn` holding the session, the way a packet handler runs. For other threads.
     template <class Fn>
     decltype(auto) locked(Fn&& fn) {
         std::lock_guard lock(mutex_);
@@ -89,9 +80,7 @@ private:
     std::shared_ptr<game::Player> player_;
     std::recursive_mutex mutex_;
     std::vector<char> recvBuffer_;
-    // Written by the receive thread, read by the updater thread.
     std::atomic<uint64_t> lastActivity_{0};
-    // Unimplemented requests answered empty since the last summary line; under mutex_.
     std::vector<std::string> emptyReplies_;
     uint32_t emptyReplyCount_ = 0;
     uint64_t lastEmptyReplyMs_ = 0;
@@ -100,7 +89,6 @@ private:
         std::string body;
         uint64_t atMs;
     };
-    std::vector<Delayed> delayed_;  // under mutex_
+    std::vector<Delayed> delayed_;
 };
-
-}  // namespace net
+}

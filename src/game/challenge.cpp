@@ -14,11 +14,6 @@
 
 namespace game {
 namespace {
-
-// Highest floor of each mode, in the order the client numbers reward_display_type:
-// Memory, Story (Pure Fiction), Boss (Apocalyptic Shadow). Hardcoded because the tables
-// still carry retired seasons -- the largest Memory group has 15 floors, and claiming a
-// floor the current season does not have is worse than being one behind.
 constexpr std::pair<uint32_t, uint32_t> kMaxLevels[] = {{1, 12}, {2, 4}, {3, 4}};
 
 uint32_t half(uint32_t stage) { return stage > 1 ? 1u : 0u; }
@@ -27,8 +22,6 @@ uint32_t fullStars(const data::ChallengeInfo& floor) {
     return floor.targetIds.empty() ? 0 : (uint32_t{1} << floor.targetIds.size()) - 1;
 }
 
-// The floor's stars as the history reports them: all of them under
-// unlock_all_challenges, otherwise the best the player has cleared it with.
 uint32_t floorStars(const Player* player, const data::ChallengeInfo& floor) {
     if (core::Config::get().gameplay.unlockAllChallenges) return fullStars(floor);
     if (player == nullptr) return 0;
@@ -42,8 +35,6 @@ const data::ChallengeInfo* configOf(const Player& player) {
     return data::Tables::get().challenge(run.challengeId);
 }
 
-// A challenge team is not a squad, so the technique-point cap comes from the avatars
-// standing in it rather than from the book.
 uint32_t maxMp(const std::vector<uint32_t>& party) {
     uint32_t extra = 0;
     for (uint32_t avatarId : party) {
@@ -57,8 +48,6 @@ proto::ExtraLineupType lineupTypeOf(uint32_t stage) {
                      : proto::ExtraLineupType::ExtraLineupType_LineupChallenge;
 }
 
-// Keeps the run as the floor's record when it beats the one there: more stars first, then
-// fewer cycles for Memory of Chaos or a higher score for the other two.
 void recordClear(Player& player) {
     const data::ChallengeInfo* config = configOf(player);
     if (config == nullptr) return;
@@ -84,11 +73,9 @@ void recordClear(Player& player) {
                                        : candidate.score > best.score));
     if (better) it->second = candidate;
 }
-
-}  // namespace
+}
 
 namespace challenge {
-
 proto::GetChallengeScRsp history(const Player* player) {
     const data::Tables& tables = data::Tables::get();
     bool cleared = core::Config::get().gameplay.unlockAllChallenges;
@@ -108,7 +95,6 @@ proto::GetChallengeScRsp history(const Player* player) {
         proto::ChallengeGroup group;
         group.group_id = season.id;
         if (player != nullptr) {
-            // Only what has actually been claimed; the rest shows as a reward to collect.
             const auto& taken = player->challengeRewardsTaken();
             auto it = taken.find(season.id);
             group.taken_stars_count_reward = it == taken.end() ? 0 : it->second;
@@ -133,8 +119,6 @@ proto::LineupInfo extraLineup(const Player& player, const std::vector<uint32_t>&
 
     proto::LineupInfo info;
     info.extra_lineup_type = type;
-    // An extra lineup is addressed as its type plus ten, which is how the client keeps
-    // it out of the six ordinary squads.
     info.index = static_cast<uint32_t>(type) + 10;
     info.max_mp = maxMp(party);
     info.mp = info.max_mp;
@@ -163,11 +147,9 @@ proto::CurChallenge current(const Player& player) {
     cur.dead_avatar_num = run.deadAvatars;
     cur.score_id = run.score[0];
     cur.score_two = run.score[1];
-    // The client counts cycles used, not cycles left.
     if (config != nullptr && config->roundLimit >= run.roundsLeft) {
         cur.round_count = config->roundLimit - run.roundsLeft;
     }
-    // Present but empty: the client reads through the buff info without a null check.
     cur.stage_info.emplace();
     return cur;
 }
@@ -249,7 +231,6 @@ proto::GetChallengeGroupStatisticsScRsp statistics(const Player& player, uint32_
     const data::ChallengeGroupInfo* season = tables.challengeGroup(groupId);
     data::ChallengeKind kind = season != nullptr ? season->kind : data::ChallengeKind::Memory;
 
-    // The highest floor cleared, then the most stars, then the fewest cycles or best score.
     const data::ChallengeInfo* bestFloor = nullptr;
     const ChallengeRecord* best = nullptr;
     for (const data::ChallengeInfo& floor : tables.challenges()) {
@@ -282,6 +263,7 @@ proto::GetChallengeGroupStatisticsScRsp statistics(const Player& player, uint32_
                 avatar.id = avatarId;
                 const Avatar* source = roster.find(roster.resolvePath(avatarId));
                 avatar.level = source != nullptr ? source->level : 1;
+                avatar.skin_id = roster.skinOf(roster.resolvePath(avatarId));
                 avatar.index = index++;
                 list.avatar_list.push_back(avatar);
             }
@@ -289,8 +271,6 @@ proto::GetChallengeGroupStatisticsScRsp statistics(const Player& player, uint32_
         }
     };
 
-    // The oneof has to be set to the arm that matches the season, or the client reads the
-    // wrong one and throws; the record inside stays absent until a floor is cleared.
     switch (kind) {
         case data::ChallengeKind::Story: {
             auto& stats = rsp.challenge_story.emplace();
@@ -364,7 +344,6 @@ uint32_t stars(const Player& player) {
 }
 
 namespace {
-
 void pushLineup(net::Session& session, const Player& player) {
     uint32_t stage = player.challenge().stage;
 
@@ -394,7 +373,6 @@ void settle(net::Session& session, Player& player, bool win) {
     notify.challenge_score = run.score[0];
     notify.score_two = run.score[1];
     notify.cur_challenge = current(player);
-    // Every reward is already reported as taken, so there is nothing to hand over.
     notify.reward.emplace();
     session.send(cmd::ChallengeSettleNotify, notify);
 
@@ -402,7 +380,6 @@ void settle(net::Session& session, Player& player, bool win) {
                   win ? "cleared" : "failed", run.stars, run.totalScore());
 }
 
-// Walks the run on to its second node and pushes the new arena.
 bool advance(net::Session& session, Player& player) {
     ChallengeRun& run = player.challenge();
     ++run.stage;
@@ -422,8 +399,7 @@ bool advance(net::Session& session, Player& player) {
     session.send(cmd::EnterSceneByServerScNotify, notify);
     return true;
 }
-
-}  // namespace
+}
 
 bool battleFinished(net::Session& session, Player& player,
                     const proto::PVEBattleResultCsReq& req) {
@@ -431,8 +407,6 @@ bool battleFinished(net::Session& session, Player& player,
     const data::ChallengeInfo* config = configOf(player);
     if (config == nullptr) return false;
 
-    // Pure Fiction and Apocalyptic Shadow report a running total, so this node's share
-    // is whatever is above what the earlier one banked.
     if (req.stt) {
         uint32_t total = req.stt->challenge_score;
         uint32_t before = run.totalScore();
@@ -440,7 +414,6 @@ bool battleFinished(net::Session& session, Player& player,
     }
 
     if (req.end_status != proto::BattleEndStatus::BATTLE_END_WIN) {
-        // Backing out of a node is not losing the floor; the client stays put.
         if (req.end_status != proto::BattleEndStatus::BATTLE_END_QUIT) {
             settle(session, player, false);
         }
@@ -451,12 +424,10 @@ bool battleFinished(net::Session& session, Player& player,
         for (const proto::AvatarBattleInfo& avatar : req.stt->battle_avatar_list) {
             if (avatar.avatar_status && avatar.avatar_status->left_hp == 0) ++run.deadAvatars;
         }
-        // MoC counts its cycles down across the whole floor, and never below one.
         run.roundsLeft = run.roundsLeft > req.stt->round_cnt ? run.roundsLeft - req.stt->round_cnt
                                                              : 1;
     }
 
-    // Monsters still standing means this node is not over.
     for (const SceneEntity& entity : player.sceneState().entities()) {
         if (entity.kind == EntityKind::Monster) return true;
     }
@@ -464,8 +435,6 @@ bool battleFinished(net::Session& session, Player& player,
     if (run.stage >= config->stageNum) {
         settle(session, player, true);
     } else if (config->kind != data::ChallengeKind::Boss) {
-        // Apocalyptic Shadow's client asks for the second node itself; the other two
-        // expect the server to walk them into it.
         advance(session, player);
     }
     return true;
@@ -492,7 +461,6 @@ void putBack(net::Session& session, Player& player, uint32_t entryId, const Posi
         logging::warn("challenge", "cannot put the player back at entry {}", entryId);
         return;
     }
-    // scene::load lands on an anchor; the player left from wherever they were standing.
     player.position() = at;
 
     proto::EnterSceneByServerScNotify notify;
@@ -515,6 +483,5 @@ void leave(net::Session& session, Player& player) {
     run = ChallengeRun{};
     putBack(session, player, entryId, at);
 }
-
-}  // namespace challenge
-}  // namespace game
+}
+}

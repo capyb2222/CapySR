@@ -6,7 +6,6 @@
 #include "core/util.h"
 
 namespace game::lua {
-
 proto::ClientDownloadDataScNotify push(std::string code) {
     static std::atomic<uint32_t> version{static_cast<uint32_t>(util::nowMs() / 1000)};
     proto::ClientDownloadDataScNotify notify;
@@ -17,9 +16,6 @@ proto::ClientDownloadDataScNotify push(std::string code) {
     return notify;
 }
 
-// The client runs Luau, whose typeof is not xLua's, so the Canvas type comes from
-// System.Type. Canvases keep their scripts running while switched off; UIRoot itself is
-// only switched off when no canvas could be found.
 std::string hideUi() {
     return R"(pcall(function()
     CapySRUi = CapySRUi or {}
@@ -58,5 +54,4 @@ std::string showUi() {
 end)
 )";
 }
-
-}  // namespace game::lua
+}

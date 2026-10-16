@@ -1,7 +1,6 @@
 #include "net/handler.h"
 
 namespace net {
-
 Handlers& Handlers::get() {
     static Handlers instance;
     return instance;
@@ -31,5 +30,4 @@ uint16_t Handlers::aliasFor(uint16_t reqId) const {
 }
 
 bool Handlers::muted(uint16_t cmdId) const { return muted_.count(cmdId) != 0; }
-
-}  // namespace net
+}

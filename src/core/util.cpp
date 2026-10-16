@@ -15,7 +15,6 @@
 
 namespace util {
 namespace {
-
 const char kB64[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
 int b64Value(char c) {
@@ -32,8 +31,7 @@ std::mt19937_64& engine() {
                                             static_cast<uint64_t>(nowMs()));
     return rng;
 }
-
-}  // namespace
+}
 
 std::string base64Encode(std::string_view data) {
     std::string out;
@@ -187,8 +185,6 @@ bool writeFile(const std::string& path, std::string_view data) {
         return !out.fail();
     };
 
-    // Written beside the target and moved over it in one step, so a crash mid-write leaves
-    // the old file whole instead of cut short.
     std::filesystem::path temp = target;
     temp += ".tmp";
     if (writeTo(temp)) {
@@ -200,8 +196,6 @@ bool writeFile(const std::string& path, std::string_view data) {
 #endif
     }
     std::filesystem::remove(temp, ec);
-    // Something is holding the target in a way that blocks the move; a direct write still
-    // beats dropping the save.
     return writeTo(target);
 }
 
@@ -221,11 +215,9 @@ std::string executableDir() {
 
 std::string findRootDir(const std::string& marker) {
     std::error_code ec;
-    // The working directory wins, so a deliberate `cd` still decides.
     std::filesystem::path here = std::filesystem::current_path(ec);
     if (!ec && std::filesystem::exists(here / marker, ec)) return here.string();
 
-    // Otherwise walk up from the executable: build/bin/capysr.exe is two below root.
     std::filesystem::path dir(executableDir());
     for (int depth = 0; depth < 5 && !dir.empty(); ++depth) {
         if (std::filesystem::exists(dir / marker, ec)) return dir.string();
@@ -246,5 +238,4 @@ bool fileExists(const std::string& path) {
     std::error_code ec;
     return std::filesystem::exists(path, ec);
 }
-
-}  // namespace util
+}

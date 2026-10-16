@@ -20,12 +20,10 @@
 #include "sdk/routes.h"
 
 namespace {
-
 std::atomic<bool> g_running{true};
 
 void onSignal(int) { g_running = false; }
-
-}  // namespace
+}
 
 int main(int argc, char** argv) {
     std::string configPath = "config/config.json";
@@ -38,9 +36,6 @@ int main(int argc, char** argv) {
         }
     }
 
-    // Every path in the config is relative to the repo root, so move there unless the
-    // caller named a config themselves. Without this, launching build\bin\capysr.exe
-    // directly starts a server with no config, no tables and no scenes.
     std::string root;
     if (!explicitConfig) {
         root = util::findRootDir(configPath);
@@ -63,13 +58,9 @@ int main(int argc, char** argv) {
     game::SrTools::instance().loadFromDisk();
     game::registerAllHandlers();
 
-    // Say plainly whether the client will be able to get in world, because every
-    // symptom of a missing data source looks like a broken server from the client.
     if (!data::Tables::get().loaded() || !data::SceneRes::get().loaded()) {
-        logging::error("capysr",
-                       "{} missing -- the client can log in but not enter the world. "
-                       "Fix the paths in {} (run from the repo root).",
-                       !data::Tables::get().loaded() ? "game tables" : "scene dump", configPath);
+        logging::error("capysr", "{} missing",
+                       !data::Tables::get().loaded() ? "game tables" : "scene dump");
     }
 
     net::Gateway gateway;

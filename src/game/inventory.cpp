@@ -9,7 +9,6 @@
 
 namespace game::inventory {
 namespace {
-
 constexpr uint32_t kNoLimit = std::numeric_limits<uint32_t>::max();
 constexpr uint32_t kMaxWorldLevel = 6;
 
@@ -28,20 +27,19 @@ uint32_t randomBetween(uint32_t low, uint32_t high, const std::function<double()
     return low + std::min(offset, high - low);
 }
 
-// How many of a material with no listed count drop, by ItemConfig.PurposeType.
 uint32_t dropAmount(const data::ItemInfo& item, uint32_t level) {
     switch (item.purposeType) {
-        case 1:  // character EXP
+        case 1:
             if (item.rarity == 2) return level < 3 ? level + 3 : 2;
             if (item.rarity == 3) return level < 3 ? level + 3 : level * 2 - 3;
             return 1;
-        case 2:  // Stagnant Shadow materials
+        case 2:
             return level;
-        case 3:  // trace materials
+        case 3:
             return 5;
-        case 4:  // Echo of War materials
+        case 4:
             return (level + 1) / 2;
-        case 5:  // light cone EXP
+        case 5:
             if (item.rarity == 2) return std::max<uint32_t>(level < 5 ? 5 - level : 0, 2);
             if (item.rarity == 3) return level % 3 + 1;
             return 1;
@@ -51,8 +49,7 @@ uint32_t dropAmount(const data::ItemInfo& item, uint32_t level) {
             return 0;
     }
 }
-
-}  // namespace
+}
 
 void refreshStamina(Player& player, int64_t now) {
     Inventory& bag = player.inventory();
@@ -74,7 +71,6 @@ void refreshStamina(Player& player, int64_t now) {
         bag.staminaUpdatedAt += missing * rules.recoverSeconds;
     }
 
-    // Full, so the time runs into reserve stamina instead.
     if (rules.reserveRecoverSeconds == 0 || bag.reserveStamina >= rules.reserveMax) {
         bag.staminaUpdatedAt = now;
         return;
@@ -162,7 +158,6 @@ const data::MappingInfo* dropTable(uint32_t mappingInfoId, uint32_t worldLevel) 
     if (mappingInfoId == 0) return nullptr;
     const data::Tables& tables = data::Tables::get();
     int64_t wanted = std::min(worldLevel, kMaxWorldLevel);
-    // Downwards first: a lower level never pays more than the player earned.
     for (int64_t distance = 0; distance <= kMaxWorldLevel; ++distance) {
         for (int64_t level : {wanted - distance, wanted + distance}) {
             if (level < 0 || level > kMaxWorldLevel || (distance == 0 && level != wanted)) continue;
@@ -259,5 +254,4 @@ proto::StaminaInfoScNotify staminaInfo(const Player& player) {
     notify.reserve_stamina = player.inventory().reserveStamina;
     return notify;
 }
-
-}  // namespace game::inventory
+}

@@ -2,7 +2,6 @@
 
 namespace net {
 namespace {
-
 uint32_t readBE32(const uint8_t* p) {
     return (static_cast<uint32_t>(p[0]) << 24) | (static_cast<uint32_t>(p[1]) << 16) |
            (static_cast<uint32_t>(p[2]) << 8) | static_cast<uint32_t>(p[3]);
@@ -23,8 +22,7 @@ void appendBE16(std::string& out, uint16_t v) {
     out += static_cast<char>((v >> 8) & 0xFF);
     out += static_cast<char>(v & 0xFF);
 }
-
-}  // namespace
+}
 
 std::string encodePacket(uint16_t cmdId, std::string_view head, std::string_view body) {
     std::string out;
@@ -71,5 +69,4 @@ bool decodePackets(std::string_view data, std::vector<Packet>& out, std::string*
     }
     return true;
 }
-
-}  // namespace net
+}

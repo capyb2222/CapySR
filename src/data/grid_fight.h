@@ -7,7 +7,6 @@
 #include <vector>
 
 namespace data {
-
 struct GridFightRole {
     uint32_t id = 0;
     uint32_t avatarId = 0;
@@ -25,7 +24,6 @@ struct GridFightDivision {
     uint32_t progress = 0;
 };
 
-// One stop on a run's route.
 struct GridFightNode {
     uint32_t chapterId = 0;
     uint32_t sectionId = 0;
@@ -33,7 +31,7 @@ struct GridFightNode {
     uint32_t stageId = 0;
     uint32_t goldReward = 0;
     uint32_t penaltyRuleId = 0;
-    std::string type;  // Monster, CampMonster, Boss, Supply, EliteBranch
+    std::string type;
     std::vector<uint32_t> params;
 };
 
@@ -50,7 +48,6 @@ struct GridFightCamp {
     std::vector<uint32_t> monsters;
 };
 
-// Currency Wars tables. The season is whichever one the client's own constants name.
 class GridFight {
 public:
     static GridFight& get();
@@ -60,7 +57,6 @@ public:
 
     uint32_t season() const { return season_; }
     uint32_t subSeason() const { return subSeason_; }
-    // The activity the mode's panel hangs off; its panel id is this / 100.
     uint32_t activityModuleId() const { return activityModuleId_; }
 
     uint32_t constant(std::string_view name, uint32_t fallback = 0) const;
@@ -69,10 +65,8 @@ public:
     const GridFightRole* role(uint32_t id) const;
     const std::vector<GridFightRole>& roles() const { return roles_; }
     const GridFightDivision* division(uint32_t id) const;
-    // The last rank of the current season.
     const GridFightDivision* highestDivision() const;
 
-    // Everything of the current season, sorted.
     const std::vector<uint32_t>& camps() const { return camps_; }
     const std::vector<uint32_t>& augments() const { return augments_; }
     const std::vector<uint32_t>& portals() const { return portals_; }
@@ -81,14 +75,11 @@ public:
     const std::vector<uint32_t>& talents() const { return talents_; }
     uint32_t tutorialCompletion() const { return tutorialCompletion_; }
 
-    // The route a rank plays: season * 1000 + (rank tier - 1) * 100.
     uint32_t routeFor(const GridFightDivision& division) const;
-    // Sorted by chapter, then section; null for an unknown route.
     const std::vector<GridFightNode>* route(uint32_t routeId) const;
     const GridFightPlayerLevel* playerLevel(uint32_t level) const;
     const std::vector<GridFightPlayerLevel>& playerLevels() const { return playerLevels_; }
     const GridFightCamp* camp(uint32_t id) const;
-    // The module the season's content hangs off; goes out in every run's basic info.
     uint32_t contentModuleId() const { return activityModuleId_; }
 
 private:
@@ -110,5 +101,4 @@ private:
     uint32_t tutorialCompletion_ = 0;
     bool loaded_ = false;
 };
-
-}  // namespace data
+}

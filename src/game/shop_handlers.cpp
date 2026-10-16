@@ -11,7 +11,6 @@
 
 namespace game {
 namespace {
-
 Player* playerOf(net::Session& session, const char* what) {
     Player* player = session.player();
     if (player == nullptr) logging::warn("game", "{} before login", what);
@@ -38,12 +37,10 @@ void onBuyGoods(net::Session& session, const proto::BuyGoodsCsReq& req) {
     }
     session.send(cmd::BuyGoodsScRsp, rsp);
 }
-
-}  // namespace
+}
 
 void registerShopHandlers() {
     net::on<proto::GetShopListCsReq>(cmd::GetShopListCsReq, onGetShopList);
     net::on<proto::BuyGoodsCsReq>(cmd::BuyGoodsCsReq, onBuyGoods);
 }
-
-}  // namespace game
+}

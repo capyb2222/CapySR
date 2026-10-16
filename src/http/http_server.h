@@ -11,14 +11,13 @@
 #include <vector>
 
 namespace http {
-
 struct Request {
     std::string method;
     std::string path;
     std::string rawQuery;
     std::map<std::string, std::string> query;
-    std::map<std::string, std::string> headers;  // keys lowercased
-    std::map<std::string, std::string> params;   // from :name / {name} patterns
+    std::map<std::string, std::string> headers;
+    std::map<std::string, std::string> params;
     std::string body;
     std::string remote;
 
@@ -48,13 +47,10 @@ public:
     void route(std::string method, std::string pattern, Handler handler);
     void get(std::string pattern, Handler handler) { route("GET", std::move(pattern), std::move(handler)); }
     void post(std::string pattern, Handler handler) { route("POST", std::move(pattern), std::move(handler)); }
-    // The SDK endpoints do not agree with themselves about GET vs POST between
-    // versions and regions, and none of them care, so serve both.
     void any(std::string pattern, Handler handler) {
         get(pattern, handler);
         post(std::move(pattern), std::move(handler));
     }
-    // Matches any path under prefix; used for the catch-all SDK stubs.
     void fallback(Handler handler) { fallback_ = std::move(handler); }
 
     bool start(const std::string& bind, uint16_t port);
@@ -76,12 +72,10 @@ private:
     uintptr_t listener_ = static_cast<uintptr_t>(-1);
     std::thread thread_;
     std::atomic<bool> running_{false};
-    // Open connections, each on its own thread; stop() waits for them.
     std::mutex connectionsMutex_;
     std::condition_variable connectionsDone_;
     std::set<uintptr_t> connections_;
 };
 
 std::string urlDecode(std::string_view s);
-
-}  // namespace http
+}

@@ -1,5 +1,3 @@
-// Pom-Pom's outfits, the Jukebox, the Data Bank and phone messages. A private server
-// has nothing to earn them with, so each collection is handed over whole.
 #include <algorithm>
 
 #include "core/logger.h"
@@ -14,7 +12,6 @@
 
 namespace game {
 namespace {
-
 Player* playerOf(net::Session& session, const char* what) {
     Player* player = session.player();
     if (player == nullptr) logging::warn("game", "{} before login", what);
@@ -41,7 +38,6 @@ void onSelectPamSkin(net::Session& session, const proto::SelectPamSkinCsReq& req
         player->setPamSkin(req.pam_skin);
         player->save();
     }
-    // Both fields carry the outfit now worn.
     proto::SelectPamSkinScRsp rsp;
     rsp.retcode = 0;
     rsp.cur_skin = player->pamSkin();
@@ -59,10 +55,9 @@ void onGetJukeboxData(net::Session& session, const proto::GetJukeboxDataCsReq&) 
         proto::LHHGCDLCJDA entry;
         entry.id = track.id;
         entry.group_id = track.groupId;
-        entry.BIMDKNLMICG = true;  // unlocked
+        entry.BIMDKNLMICG = true;
         rsp.IOKAJIBHLMP.push_back(entry);
     }
-    // What is playing.
     rsp.GFFOBALDBPM.emplace().JKNLCEEDAHJ.emplace().id = player->music();
     session.send(cmd::GetJukeboxDataScRsp, rsp);
 }
@@ -79,7 +74,6 @@ void onPlayBackGroundMusic(net::Session& session, const proto::PlayBackGroundMus
         player->setMusic(id);
         player->save();
         rsp.retcode = 0;
-        // Echoed whole, pause state included.
         rsp.GFFOBALDBPM = *req.IKJNIKIGFLF;
     }
     session.send(cmd::PlayBackGroundMusicScRsp, rsp);
@@ -111,13 +105,11 @@ void onGetArchiveData(net::Session& session, const proto::GetArchiveDataCsReq&) 
 }
 
 void onGetNpcMessageGroup(net::Session& session, const proto::GetNpcMessageGroupCsReq& req) {
-    // Nothing tracks how far a conversation got, so each one reads as finished: where the
-    // story leaves them, and what unlocks gated on a finished chat look for.
     const data::Tables& tables = data::Tables::get();
     proto::GetNpcMessageGroupScRsp rsp;
     rsp.retcode = 0;
     auto refreshed = static_cast<int64_t>(util::nowSec());
-    for (uint32_t contact : req.BJIPBBFIBPD) {  // contact ids
+    for (uint32_t contact : req.BJIPBBFIBPD) {
         const std::vector<data::MessageGroupInfo>* groups = tables.messageGroups(contact);
         if (groups == nullptr) continue;
         for (const data::MessageGroupInfo& info : *groups) {
@@ -137,8 +129,7 @@ void onGetNpcMessageGroup(net::Session& session, const proto::GetNpcMessageGroup
     }
     session.send(cmd::GetNpcMessageGroupScRsp, rsp);
 }
-
-}  // namespace
+}
 
 void registerCollectionHandlers() {
     net::on<proto::GetPamSkinDataCsReq>(cmd::GetPamSkinDataCsReq, onGetPamSkinData);
@@ -148,5 +139,4 @@ void registerCollectionHandlers() {
     net::on<proto::GetArchiveDataCsReq>(cmd::GetArchiveDataCsReq, onGetArchiveData);
     net::on<proto::GetNpcMessageGroupCsReq>(cmd::GetNpcMessageGroupCsReq, onGetNpcMessageGroup);
 }
-
-}  // namespace game
+}

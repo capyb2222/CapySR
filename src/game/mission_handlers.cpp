@@ -1,12 +1,3 @@
-// Missions, tutorials and quests, all reported as already done.
-//
-// With nothing finished the client believes it is still in the prologue: it takes the
-// scene, plays the Astral Express intro and then waits for the opening mission to drive
-// it somewhere, which reads as an infinite black screen. So every main mission is
-// finished, every tutorial finished, every requested sub-mission echoed back as complete.
-//
-// This is also what unlocks the world: the client gates map regions on finished main
-// missions.
 #include "core/config.h"
 #include "core/logger.h"
 #include "data/excel.h"
@@ -18,8 +9,6 @@
 
 namespace game {
 namespace {
-
-// Everything finished, bar the handful config names -- see gameplay.skip_missions.
 std::vector<uint32_t> finishedMainMissions() {
     const core::GameplayConfig& gameplay = core::Config::get().gameplay;
     const std::vector<uint32_t>& all = data::Tables::get().mainMissions();
@@ -35,8 +24,6 @@ std::vector<uint32_t> finishedMainMissions() {
 void onGetMissionStatus(net::Session& session, const proto::GetMissionStatusCsReq& req) {
     proto::GetMissionStatusScRsp rsp;
     rsp.retcode = 0;
-    // Whatever it asked about is finished. There are ~15k sub-missions in the tables,
-    // so echoing the request is the only sane way to answer this.
     for (uint32_t id : req.sub_mission_id_list) {
         proto::Mission mission;
         mission.id = id;
@@ -45,13 +32,10 @@ void onGetMissionStatus(net::Session& session, const proto::GetMissionStatusCsRe
         rsp.sub_mission_status_list.push_back(mission);
     }
     rsp.finished_main_mission_id_list = finishedMainMissions();
-    // The client cross-checks this against the version it is running.
     rsp.curversion_finished_main_mission_id_list = rsp.finished_main_mission_id_list;
     session.send(cmd::GetMissionStatusScRsp, rsp);
 }
 
-// The login-time mission snapshot, asked for before the first scene. Everything done,
-// same as the status query.
 void onGetMissionData(net::Session& session, const proto::GetMissionDataCsReq&) {
     proto::GetMissionDataScRsp rsp;
     rsp.retcode = 0;
@@ -90,8 +74,6 @@ void onGetQuestData(net::Session& session, const proto::GetQuestDataCsReq&) {
         proto::Quest quest;
         quest.id = id;
         quest.progress = 200;
-        // Closed rather than finished, or the client offers thousands of unclaimed
-        // rewards; only these four go out as finished.
         bool finished = id >= 2200503 && id <= 2200506;
         quest.status = finished ? proto::QuestStatus::QuestStatus_QuestFinish
                                 : proto::QuestStatus::QuestStatus_QuestClose;
@@ -100,11 +82,6 @@ void onGetQuestData(net::Session& session, const proto::GetQuestDataCsReq&) {
     session.send(cmd::GetQuestDataScRsp, rsp);
 }
 
-// The client asks for these while loading a floor, and MapDef.InitActivateHoyoGroupByMission
-// walks the answer to decide which scene groups are switched on. An empty reply left it
-// dereferencing a mission that was not in the list, and the NullReferenceException took
-// the rest of the group activation with it -- so props and monsters never appeared and
-// there was nothing in the world to swing at.
 void onGetMainMissionCustomValue(net::Session& session,
                                  const proto::GetMainMissionCustomValueCsReq& req) {
     proto::GetMainMissionCustomValueScRsp rsp;
@@ -118,8 +95,6 @@ void onGetMainMissionCustomValue(net::Session& session,
     session.send(cmd::GetMainMissionCustomValueScRsp, rsp);
 }
 
-// Which mission the compass points at. Echoed back so the marker settles instead of
-// snapping back to whatever it tracked before.
 void onUpdateTrackMainMission(net::Session& session,
                               const proto::UpdateTrackMainMissionCsReq& req) {
     proto::UpdateTrackMainMissionScRsp rsp;
@@ -138,7 +113,6 @@ void onFinishTalkMission(net::Session& session, const proto::FinishTalkMissionCs
 }
 
 void onUnlockTutorial(net::Session& session, const proto::UnlockTutorialCsReq& req) {
-    // Field 1 was never named in the dump; it is the tutorial id.
     uint32_t id = req.HPIMDINCCNN;
     logging::debug("game", "tutorial {} unlocked", id);
 
@@ -161,8 +135,7 @@ void onUnlockTutorialGuide(net::Session& session, const proto::UnlockTutorialGui
     guide.status = proto::TutorialStatus::TutorialStatus_TutorialFinish;
     session.send(cmd::UnlockTutorialGuideScRsp, rsp);
 }
-
-}  // namespace
+}
 
 void registerMissionHandlers() {
     net::on<proto::GetMissionStatusCsReq>(cmd::GetMissionStatusCsReq, onGetMissionStatus);
@@ -178,9 +151,7 @@ void registerMissionHandlers() {
     net::on<proto::UnlockTutorialCsReq>(cmd::UnlockTutorialCsReq, onUnlockTutorial);
     net::on<proto::UnlockTutorialGuideCsReq>(cmd::UnlockTutorialGuideCsReq, onUnlockTutorialGuide);
 
-    // The status request repeats constantly while walking around.
     net::Handlers::get().muteLog(cmd::GetMissionStatusCsReq);
     net::Handlers::get().muteLog(cmd::GetMissionStatusScRsp);
 }
-
-}  // namespace game
+}

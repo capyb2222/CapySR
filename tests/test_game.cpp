@@ -1,5 +1,3 @@
-// Exercises the game layer against the real tables and scene dump when they are
-// present; the data-driven checks are skipped (and reported) when they are not.
 #include <algorithm>
 #include <cstdio>
 #include <ctime>
@@ -32,7 +30,6 @@
 #include "tests/harness.h"
 
 namespace {
-
 using testing::check;
 
 void testLineupPacking() {
@@ -48,7 +45,6 @@ void testLineupPacking() {
     check(book.members(0).size() == 4, "four members");
     check(book.leaderSlot(0) == 0, "the first to join leads");
 
-    // A join that names an occupied slot moves the member, never duplicates it.
     check(book.join(0, 0, 1004), "move 1004 to the front");
     std::vector<uint32_t> moved = book.members(0);
     check(moved.size() == 4, "moving keeps the squad size");
@@ -64,7 +60,6 @@ void testLineupPacking() {
     check(book.members(0)[0] == 1003 && book.members(0)[2] == 1004, "swap took effect");
     check(!book.swap(0, 0, 3), "cannot swap with an empty slot");
 
-    // The leader follows the avatar, not the slot.
     book.setLeaderSlot(0, 2);
     check(book.squad(0).leaderAvatarId == 1004, "leader set by slot");
     book.swap(0, 0, 2);
@@ -77,7 +72,6 @@ void testLineupPacking() {
     check(book.members(0).size() == 3, "replace drops the duplicate");
     check(book.squad(0).leaderAvatarId == 1002, "replace honours leader_slot");
 
-    // The last member cannot leave: the client refuses an empty party.
     book.replace(0, {8001}, 0);
     check(!book.quit(0, 8001), "the last member stays");
     check(book.members(0).size() == 1, "squad still has its member");
@@ -93,7 +87,6 @@ void testSquadSwitching() {
     check(book.curIndex() == 2, "switched to squad 3");
     check(book.curMembers().size() == 2, "and it is that squad's members that walk around");
 
-    // Out of range is ignored rather than wrapping; the handler answers it as an error.
     book.setCurIndex(game::kSquadCount);
     check(book.curIndex() == 2, "an out of range index changes nothing");
 
@@ -109,7 +102,7 @@ void testMazeMpCap() {
     book.setMp(99);
     check(book.mp() == game::kBaseMazeMp, "mp is clamped to the cap");
 
-    book.join(0, 1, 1408);  // Phainon raises the cap by three
+    book.join(0, 1, 1408);
     check(book.maxMp() == game::kBaseMazeMp + 3, "cap raiser widens the pool");
     book.setMp(8);
     check(book.mp() == 8, "the wider pool can be filled");
@@ -120,8 +113,6 @@ void testMazeMpCap() {
 }
 
 void testItemUniqueIds() {
-    // srtools numbers from zero and unique id 0 means "nothing", so nothing maps to 0
-    // and the two ranges never meet.
     check(game::relicUniqueId(0) == 1, "first relic is 1");
     check(game::equipmentUniqueId(0) == 3001, "first lightcone is 3001");
     check(game::relicUniqueId(1274) < game::equipmentUniqueId(0), "ranges do not overlap");
@@ -167,7 +158,6 @@ void testTables() {
     check(std::find(globals.begin(), globals.end(), 140703u) != globals.end(), "Castorice global");
     check(std::find(globals.begin(), globals.end(), 150602u) != globals.end(), "Silver Wolf global");
 
-    // PlaneEvent 10301299 at world level 6 is the Express corridor fight.
     check(tables.stageForEvent(10301299, 6) == 103012996, "plane event resolves its stage");
     check(tables.stageForEvent(10301299, 0) != 0, "an unlisted world level falls back");
     check(tables.stageForEvent(999999999, 6) == 0, "an unknown event resolves to nothing");
@@ -175,13 +165,11 @@ void testTables() {
     const data::StageInfo* stage = tables.stage(103012996);
     check(stage != nullptr && !stage->waves.empty(), "the stage has monster waves");
 
-    // CocoonConfig is keyed by id * 100 + world level.
     const data::CocoonInfo* cocoon = tables.cocoon(1001, 6);
     check(cocoon != nullptr, "calyx 1001 exists at world level 6");
     check(cocoon != nullptr && cocoon->worldLevel == 6, "and it is the world level 6 row");
     check(cocoon != nullptr && !cocoon->stageIds.empty(), "with stages to draw from");
 
-    // FarmElementConfig: a shadow comes as its stage id, or as its id at a world level.
     check(tables.farmElementStage(1012011, 6) == 1012011, "a shadow's stage id is its own stage");
     check(tables.farmElementStage(1101, 1) == 1012011, "a shadow id resolves at its world level");
     check(tables.farmElementStage(999999999, 0) == 0, "an unknown shadow resolves to nothing");
@@ -194,7 +182,6 @@ void testTables() {
     check(tables.entrance(1000001) != nullptr, "map entrance 1000001 is loaded");
     check(tables.plane(10000) != nullptr, "plane 10000 is loaded");
 
-    // Main missions come from the client's own (beta) table, which lacks 2031101.
     const std::vector<uint32_t>& missions = tables.mainMissions();
     check(!tables.knowsMainMission(2031101) &&
               std::find(missions.begin(), missions.end(), 2031101u) == missions.end(),
@@ -232,7 +219,6 @@ void testGacha() {
     check(tables.battlePassReward(21028) && !tables.battlePassReward(21000),
           "battle pass light cones are known");
 
-    // The beta client's own table has six pools, and it throws on any other.
     check(tables.gachaPools().size() == 5, "the client's pools, less the beginner one");
     std::vector<data::GachaPool> standardOnly = game::offeredGachaPools(tables, {});
     check(standardOnly.size() == 1 && standardOnly[0].id == 1001,
@@ -329,7 +315,6 @@ void testGacha() {
     result = game::gachaResult({1101, 5, true}, roster);
     check(result.is_new && tokenCount(result, 252) == 0, "a character not in the build is new");
 
-    // A configured featured 5* replaces the pool's own, if it is of the pool's kind.
     std::optional<data::GachaPool> pearl = game::offeredGachaPool(tables, {{2001, 1503}}, 2001);
     check(pearl && pearl->type == data::GachaType::AvatarUp && pearl->featured == 1503 &&
               pearl->upChance == 50,
@@ -352,7 +337,6 @@ void testGacha() {
               "losing it gives a standard 5* character and the guarantee");
     }
 
-    // Stellar Warp standing in for Pearl's banner.
     data::GachaPool standardPearl = game::effectiveGachaPool(offered[0], tables, 1503);
     check(standardPearl.id == 1001 && standardPearl.type == data::GachaType::AvatarUp &&
               standardPearl.featured == 1503 && standardPearl.upChance == 50,
@@ -371,7 +355,6 @@ void testGacha() {
     }
     check(allStandardPearl, "and it draws her on a won 50/50");
 
-    // The real dice, 200000 pulls: no two lost 50/50s in a row, and the losses spread evenly.
     game::GachaPity simPity;
     std::map<uint32_t, uint32_t> lostTo;
     uint32_t fiveStars = 0, owed = 0, lost = 0;
@@ -403,7 +386,6 @@ void testGacha() {
     for (const auto& [id, count] : lostTo) std::printf(" %u=%u", id, count);
     std::printf("\n");
 
-    // Pity outlives a restart.
     std::string realPath = core::Config::get().paths.playerFile;
     core::Config::get().paths.playerFile = "build/test-gacha-player.json";
     game::Player saved(1);
@@ -494,7 +476,6 @@ void testInventory() {
               sync.material_list[0].num == 3 && sync.basic_info.has(),
           "a sync names bag totals and carries the wallet");
 
-    // Season rewards: paid once, and the history marks them.
     bool unlocked = core::Config::get().gameplay.unlockAllChallenges;
     core::Config::get().gameplay.unlockAllChallenges = true;
     uint32_t before = bag.hcoin;
@@ -514,7 +495,6 @@ void testInventory() {
     check(marked != 0 && (marked & ~line) == 0, "the history marks what was claimed");
     core::Config::get().gameplay.unlockAllChallenges = unlocked;
 
-    // A cleared floor shows in its season's statistics.
     game::ChallengeRecord& record = player.challengeRecords()[1];
     record.stars = 7;
     record.roundsUsed = 12;
@@ -554,7 +534,6 @@ void testShop() {
     namespace shop = game::shop;
     using data::GoodsRefresh;
 
-    // Noon, local time. 2026-09-14 is a Monday.
     auto at = [](int year, int month, int day) {
         std::tm tm{};
         tm.tm_year = year - 1900;
@@ -576,7 +555,6 @@ void testShop() {
               shop::periodOf(GoodsRefresh::Weekly, at(2026, 10, 2)) == 20260928,
           "and by the week, from Monday, across a month end");
 
-    // A material sold for credits, a few at a time.
     const data::GoodsInfo* pick = nullptr;
     const data::GoodsInfo* locked = nullptr;
     for (const auto& [shopId, info] : tables.shops()) {
@@ -595,9 +573,6 @@ void testShop() {
     check(pick != nullptr && locked != nullptr, "the shops stock materials for credits, and gear");
     if (pick == nullptr || locked == nullptr) return;
 
-    // Rotating stock is what a client on another patch has no row for: its shop module
-    // throws part way through building the shelf and the rest of that shop is lost. So
-    // nothing paid for with Oneiric Shards, and no recharge page, ever goes out.
     size_t paid = 0;
     for (const auto& [shopId, info] : tables.shops()) {
         for (uint32_t goodsId : info.goods) {
@@ -690,7 +665,6 @@ void testChallengeHistory() {
     check(tables.challenges().size() > 700, "the three challenge modes loaded their floors");
     check(tables.challengeGroups().size() > 90, "and their seasons");
 
-    // Memory of Chaos floor 1 of the first season, and the season it belongs to.
     const data::ChallengeInfo* floor = nullptr;
     for (const data::ChallengeInfo& c : tables.challenges()) {
         if (c.id == 1) floor = &c;
@@ -698,7 +672,6 @@ void testChallengeHistory() {
     check(floor != nullptr && floor->groupId == 100, "challenge 1 is in group 100");
     check(floor != nullptr && floor->targetIds.size() == 3, "a floor has three star targets");
 
-    // Reward line 1 pays out every three stars from 3 to 36.
     uint64_t mask = tables.challengeRewardStars(1);
     check((mask & (uint64_t{1} << 3)) != 0, "reward line 1 pays out at 3 stars");
     check((mask & (uint64_t{1} << 36)) != 0, "and at 36");
@@ -712,8 +685,6 @@ void testChallengeHistory() {
     check(rsp.serialize().size() + net::kPacketOverhead < net::kMaxKcpMessage,
           "the challenge history fits in one kcp message");
 
-    // Anomaly Arbitration. Production rows have no arena, so the beta dump fills it in,
-    // and places season ten, which production does not have at all.
     check(tables.peakGroups().size() >= 11, "every arbitration season loaded");
     const data::PeakInfo* knight = tables.peak(101);
     check(knight != nullptr && knight->mapEntranceId == 3013501 && knight->eventId == 30501011,
@@ -750,15 +721,12 @@ void testSceneRes() {
     check(res.byFloor(20411001) != nullptr, "floor lookup goes through the entrance map");
     check(res.byEntry(1) == nullptr, "an unknown entry is not invented");
 
-    // Half the entries have no teleport pad, so the entrance anchors are what put
-    // the player somewhere sane when they arrive.
     const data::ResTeleport* express = res.anchor(1000002);
     check(express != nullptr, "the Express entrance has an anchor");
     check(express == nullptr || express->pos.z != 0, "and it is a real position");
     check(res.anchor(1) == nullptr, "an entry with no anchor gets none");
 }
 
-// A player wired up the way a session would have it, without any networking.
 game::Player makeTestPlayer() {
     game::Player player(1337);
     player.setMainCharacter(8008);
@@ -779,7 +747,6 @@ void testRosterProtos() {
 
     const std::vector<uint32_t>& ids = game::Roster::baseAvatarIds();
     check(!ids.empty(), "the roster has base ids");
-    // Derived from AvatarConfig; 4.5 + 4.6-beta + the 4.6.51 overlay come to 89 base ids.
     check(ids.size() == 89, "the derived roster has all 89 base ids");
     check(std::find(ids.begin(), ids.end(), 1511u) != ids.end(), "Aha from the 4.6.51 overlay");
     check(std::find(ids.begin(), ids.end(), 6022u) == ids.end(), "story-only units are excluded");
@@ -804,7 +771,6 @@ void testRosterProtos() {
     check(battle.hp == 10000, "hp is a percentage in hundredths");
     check(battle.sp_bar && battle.sp_bar->max_sp >= 10000, "sp is scaled to hundredths");
     check(!battle.skilltree_list.empty(), "traces are filled in");
-    // A build may switch every technique off; then there is nothing to check.
     auto build = game::SrTools::instance().data();
     auto it = build->avatars.find(8008);
     bool techniquesOff = it != build->avatars.end() && it->second.techniques.empty();
@@ -829,7 +795,6 @@ void testSceneBuild() {
     check(!scene.entity_group_list.empty(), "the scene has entity groups");
     check(player.location().floorId == 20411001, "committing moved the player");
 
-    // The party is group 0 and its entity ids are slot + 1.
     const proto::SceneEntityGroupInfo& actors = scene.entity_group_list.back();
     check(actors.group_id == 0, "the party is the last group");
     check(actors.entity_list.size() == 2, "both party members are in the world");
@@ -838,7 +803,6 @@ void testSceneBuild() {
           "the actor carries the base id, not the path");
     check(scene.leader_entity_id == 1, "leader entity id points at the leader");
 
-    // Entity id bands let a kind be told from the id alone.
     bool propsBanded = true;
     bool monstersBanded = true;
     size_t monsters = 0;
@@ -867,13 +831,10 @@ void testSceneBuild() {
     (void)monsters;
 }
 
-// Every scene in the dump has to fit in one KCP message, or entering it silently
-// drops the packet and the client is left staring at a loading screen.
 void testChallengeRun() {
     if (!data::SceneRes::get().loaded() || !data::Tables::get().loaded()) return;
     const data::Tables& tables = data::Tables::get();
 
-    // Memory of Chaos floor 1: one node, in scene group 2 of map entrance 3000101.
     const data::ChallengeInfo* config = tables.challenge(1);
     check(config != nullptr, "challenge 1 is loaded");
     if (config == nullptr) return;
@@ -884,7 +845,6 @@ void testChallengeRun() {
     check(config->stages[0].mazeGroupId == 2, "its first node is scene group 2");
     check(config->stages[0].monsters.size() == 1, "holding one planted monster");
 
-    // Pure Fiction and Apocalyptic Shadow both fight two nodes.
     const data::ChallengeInfo* fiction = tables.challenge(20011);
     check(fiction != nullptr && fiction->kind == data::ChallengeKind::Story, "20011 is Pure Fiction");
     check(fiction != nullptr && fiction->stageNum == 2, "and has two nodes");
@@ -909,8 +869,6 @@ void testChallengeRun() {
     check(game::challenge::enterArena(player, scene), "the arena loads");
     check(player.location().entryId == config->mapEntranceId, "and the player is standing in it");
 
-    // Only the node's own monster is there, and it is the one the maze config names --
-    // not the placeholder the scene dump carries.
     size_t monsters = 0;
     size_t npcs = 0;
     for (const proto::SceneEntityGroupInfo& group : scene.entity_group_list) {
@@ -928,8 +886,6 @@ void testChallengeRun() {
     check(monsters == 1, "exactly one monster is in the arena");
     check(npcs == 0, "and nobody is standing around");
 
-    // A challenge event is its own stage id -- PlaneEvent maps it to itself, so the
-    // entity can carry it directly and skip the world-level lookup entirely.
     uint32_t eventId = config->stages[0].monsters[0].eventId;
     check(tables.stageForEvent(eventId, player.worldLevel()) == eventId,
           "a challenge event maps to itself");
@@ -940,13 +896,11 @@ void testChallengeRun() {
     check(planted != nullptr && planted->stageId == eventId, "so the entity carries the stage id");
     check(tables.stage(eventId) != nullptr, "and that stage is in the tables");
 
-    // Stars: cycles left and nobody dead, both met on a fresh run.
     check(game::challenge::stars(player) == 7, "an untouched run has all three stars");
     run.roundsLeft = 1;
     run.deadAvatars = 2;
     check(game::challenge::stars(player) == 0, "a slow run with deaths has none");
 
-    // Score targets are Pure Fiction's, so a Memory floor ignores them entirely.
     run.challengeId = fiction->id;
     run.roundsLeft = 0;
     run.score[0] = 30000;
@@ -988,7 +942,6 @@ void testEveryScenePacketFits() {
                     net::kMaxKcpMessage);
     }
 
-    // The bag is the other packet that grows with the player's data.
     game::Roster roster = player.roster();
     proto::GetBagScRsp bag;
     for (const game::Lightcone& lightcone : roster.data().lightcones) {
@@ -1001,8 +954,6 @@ void testEveryScenePacketFits() {
           "the bag fits in one kcp message");
 }
 
-// 4.6.51 seasons come from the beta dump alone: floors with no group rows, all three
-// modes in one table, Pure Fiction floors with no extras.
 void testNewSeasons() {
     const data::Tables& tables = data::Tables::get();
     if (!tables.loaded()) return;
@@ -1044,7 +995,6 @@ void testBattleBuild() {
         return;
     }
 
-    // Find a monster the dump placed in this scene and swing at it.
     uint32_t monsterEntity = 0;
     for (const game::SceneEntity& entity : player.sceneState().entities()) {
         if (entity.kind == game::EntityKind::Monster && entity.eventId != 0) {
@@ -1070,7 +1020,6 @@ void testBattleBuild() {
     check(player.battle().active, "the fight is recorded on the player");
     check(player.battle().battleId == info.battle_id, "and by its id");
 
-    // A basic attack gives the leader the element entry buff at SkillIndex 1.
     bool entryBuff = false;
     for (const proto::BattleBuff& buff : info.buff_list) {
         if (buff.id < 1000111 || buff.id > 1000117) continue;
@@ -1088,7 +1037,6 @@ void testBattleBuild() {
     }
     check(!ambush, "no ambush buff when the player struck first");
 
-    // Being attacked adds the ambush buff, and only to the first wave.
     request.attackedByEntityId = monsterEntity;
     request.skillIndex = 1;
     proto::SceneBattleInfo ambushed = game::battle::create(player, request);
@@ -1107,7 +1055,6 @@ void testBattleBuild() {
               "a technique is SkillIndex 2");
     }
 
-    // Global maze buffs ride along unless they are switched off.
     bool castorice = false;
     for (const proto::BattleBuff& buff : ambushed.buff_list) {
         if (buff.id == 140703) castorice = true;
@@ -1123,8 +1070,6 @@ void testBattleBuild() {
     check(!stillThere, "and can be switched off");
 }
 
-// The third node 4.6 bolts onto a floor: its own arena and monster, everything else
-// borrowed from the floor it extends.
 void testTierceRun() {
     if (!data::SceneRes::get().loaded() || !data::Tables::get().loaded()) return;
     const data::Tables& tables = data::Tables::get();
@@ -1162,7 +1107,6 @@ void testTierceRun() {
     check(player.location().entryId == floor->mapEntranceId,
           "and the first node is the floor's own arena");
 
-    // The third node is the one the tierce row plants, not one of the floor's two.
     player.tierce().stage = 2;
     game::ChallengeArena storage;
     const game::ChallengeArena* arena = game::tierce::arena(player, storage);
@@ -1172,7 +1116,6 @@ void testTierceRun() {
           "with the tierce's own monster");
     player.tierce().stage = 0;
 
-    // What the node brings to a fight comes from both rows.
     game::BattleRequest request;
     game::tierce::prepareBattle(player, request);
     check(request.party.size() == 1, "the node fights with its own team");
@@ -1180,13 +1123,11 @@ void testTierceRun() {
     check(request.stageBuffId == 1000, "and the buff picked for this node");
     check(request.roundsLimit == 45, "with the cycles left in the pool");
 
-    // Starting again keeps the spot the first attempt left from.
     game::SceneLocation origin = player.tierce().origin;
     proto::SceneInfo again;
     check(game::tierce::start(player, 5213, false, 0, stages, again) == 0, "a retry starts");
     check(player.tierce().origin.entryId == origin.entryId, "and goes back to the same place");
 
-    // Every floor with a third node shows up in the history, under the tierce's id.
     proto::GetChallengeTierceDataScRsp history = game::tierce::history(player);
     bool found = false;
     for (const proto::ChallengeTierceData& entry : history.challenge_info_list) {
@@ -1197,8 +1138,6 @@ void testTierceRun() {
     check(found, "the floor is in the history");
 }
 
-// "auto" hands a calyx over to the srtools build and leaves every other fight on the
-// stage the client named. See gameplay.battle_source.
 void testBattleSourceSplit() {
     if (!data::Tables::get().loaded()) return;
     if (core::Config::get().gameplay.battleSource != "auto") return;
@@ -1232,8 +1171,6 @@ void testBattleSourceSplit() {
     check(other.stage_id == calyxStage, "every other fight keeps its own stage");
 }
 
-// Writing an equip change back must not drop the parts of the build we do not
-// model -- the loadout presets are the user's, not ours.
 void testSrToolsRoundTrip() {
     const std::string original = core::Config::get().paths.srtoolsFile;
     bool ok = false;
@@ -1256,7 +1193,6 @@ void testSrToolsRoundTrip() {
         }
     });
 
-    // The write is queued; wait for it before reading.
     files::flush();
     std::string written = util::readFile(scratch, &ok);
     check(ok, "the build was written back");
@@ -1280,7 +1216,6 @@ void testSrToolsRoundTrip() {
         check(after["lightcones"][0]["item_id"] == movedItemId, "on the right lightcone");
     }
 
-    // A reload of the written file has to produce the same thing we just wrote.
     check(game::SrTools::instance().loadFromDisk(), "the written build reloads");
     auto reloaded = game::SrTools::instance().data();
     check(!reloaded->lightcones.empty() && reloaded->lightcones.front().equipAvatar == 1310,
@@ -1295,8 +1230,6 @@ void testSrToolsRoundTrip() {
     game::SrTools::instance().loadFromDisk();
 }
 
-// Launching build\bin\capysr.exe directly used to start a server with no config, no
-// tables and no scenes, and every symptom looked like a broken server.
 void testRootDirLookup() {
     check(!util::executableDir().empty(), "the executable knows where it lives");
 
@@ -1305,7 +1238,6 @@ void testRootDirLookup() {
     check(util::fileExists(root + "/config/config.json"), "and it really holds the config");
     check(util::findRootDir("no/such/marker.json").empty(), "a bogus marker finds nothing");
 
-    // The working directory wins, so a deliberate cd still decides.
     check(util::findRootDir("config/config.json") == root, "lookup is stable");
 }
 
@@ -1316,13 +1248,12 @@ void testPropInteraction() {
     game::SceneEntity prop;
     prop.entityId = 1001;
     prop.kind = game::EntityKind::Prop;
-    prop.state = 12;  // ChestClosed
+    prop.state = 12;
     player.sceneState().add(prop);
 
     game::SceneEntity* stored = player.sceneState().find(1001u);
     check(stored != nullptr, "the prop is in the registry");
 
-    // InteractConfig 1010 opens a prop that is Closed; a chest is not, so it stays.
     const data::InteractInfo* open = data::Tables::get().interact(1010);
     check(open != nullptr, "InteractConfig 1010 is loaded");
     check(open == nullptr || open->targetState == 1, "and it opens things");
@@ -1331,18 +1262,13 @@ void testPropInteraction() {
     check(data::propStateFromName("Closed") == 0, "Closed is zero");
     check(data::propStateFromName("Nonsense") == 0, "an unknown state reads as Closed");
 }
-
-}  // namespace
+}
 
 void runGameTests() {
-    // The tests read the same config the server does, so they exercise the real paths.
-    // Find the root the same way main() does, so the suite runs from anywhere.
     testRootDirLookup();
     std::string root = util::findRootDir("config/config.json");
     if (!root.empty()) util::setCurrentDir(root);
     core::Config::get().load("config/config.json");
-    // Anything that saves goes to a scratch file: a test must never write the save a
-    // real client is using.
     core::Config::get().paths.playerFile = "build/test-player.json";
     data::Tables::get().load(core::Config::get().paths.dataSources);
     data::GridFight::get().load(core::Config::get().paths.dataSources);

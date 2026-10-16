@@ -12,7 +12,6 @@
 
 namespace game {
 namespace {
-
 Player* playerOf(net::Session& session, const char* what) {
     Player* player = session.player();
     if (player == nullptr) logging::warn("game", "{} before login", what);
@@ -47,7 +46,6 @@ void onJoinLineup(net::Session& session, const proto::JoinLineupCsReq& req) {
     Player* player = playerOf(session, "JoinLineup");
     if (player == nullptr) return;
 
-    // Field 1 is the base avatar id; the dump never got a readable name for it.
     uint32_t avatarId = req.OPCJCDKMJEI;
     if (!player->lineups().join(req.index, req.slot, avatarId)) {
         logging::debug("game", "could not put {} in squad {} slot {}", avatarId, req.index,
@@ -72,8 +70,6 @@ void onSwapLineup(net::Session& session, const proto::SwapLineupCsReq& req) {
     Player* player = playerOf(session, "SwapLineup");
     if (player == nullptr) return;
 
-    // The two slot fields were never named in the dump; swapping is symmetric, so
-    // which one is the source does not matter.
     player->lineups().swap(req.index, req.MPIEGFCNBEN, req.ENBIBCPPLDC);
     player->save();
     if (req.index == player->lineups().curIndex()) notify::lineupChanged(session, *player);
@@ -84,7 +80,6 @@ void onReplaceLineup(net::Session& session, const proto::ReplaceLineupCsReq& req
     Player* player = playerOf(session, "ReplaceLineup");
     if (player == nullptr) return;
 
-    // The client does not always send the slots in order, and a zero id is a hole.
     std::vector<proto::LineupSlotData> slots = req.lineup_slot_list;
     std::sort(slots.begin(), slots.end(),
               [](const proto::LineupSlotData& a, const proto::LineupSlotData& b) {
@@ -137,8 +132,6 @@ void onSwitchLineupIndex(net::Session& session, const proto::SwitchLineupIndexCs
     if (req.index >= kSquadCount) {
         rsp.retcode = fail(proto::Retcode::RET_LINEUP_INVALID_INDEX);
     } else if (book.members(req.index).empty()) {
-        // Answering nothing here would leave the client waiting on a request it
-        // never sees completed.
         rsp.retcode = fail(proto::Retcode::RET_LINEUP_IS_EMPTY);
     } else {
         book.setCurIndex(req.index);
@@ -154,8 +147,6 @@ void onGetLineupAvatarData(net::Session& session, const proto::GetLineupAvatarDa
     if (player == nullptr) return;
     Roster roster = player->roster();
 
-    // The team screen reads hp from here rather than from the lineup, so every owned
-    // avatar has to be listed -- including the ones sitting on the bench.
     proto::GetLineupAvatarDataScRsp rsp;
     rsp.retcode = 0;
     for (uint32_t baseId : roster.baseAvatarIds()) {
@@ -172,8 +163,6 @@ void onRecoverAllLineup(net::Session& session, const proto::RecoverAllLineupCsRe
     Player* player = playerOf(session, "RecoverAllLineup");
     if (player == nullptr) return;
 
-    // Nobody ever loses hp here, so this only has to push the party back so the client
-    // redraws the bars it just emptied.
     proto::SyncLineupNotify sync;
     sync.lineup = scene::activeLineup(*player);
     sync.reason_list.push_back(proto::SyncLineupReason::SyncLineupReason_SyncReasonMpAdd);
@@ -200,8 +189,7 @@ void onMarkPresetLineup(net::Session& session, const proto::MarkPresetLineupCsRe
     }
     session.send(cmd::MarkPresetLineupScRsp, rsp);
 }
-
-}  // namespace
+}
 
 void registerLineupHandlers() {
     net::on<proto::GetCurLineupDataCsReq>(cmd::GetCurLineupDataCsReq, onGetCurLineupData);
@@ -217,5 +205,4 @@ void registerLineupHandlers() {
     net::on<proto::RecoverAllLineupCsReq>(cmd::RecoverAllLineupCsReq, onRecoverAllLineup);
     net::on<proto::MarkPresetLineupCsReq>(cmd::MarkPresetLineupCsReq, onMarkPresetLineup);
 }
-
-}  // namespace game
+}

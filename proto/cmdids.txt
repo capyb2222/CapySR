@@ -1,4 +1,4 @@
-# name = cmdid (OSBETAWin4.6.51, read from the client's packet registry)
+# CNBETAWin4.6.53
 None = 0
 GateServerScNotify = 1
 AFDOMLOABJB = 3

@@ -16,7 +16,6 @@
 
 namespace game {
 namespace {
-
 Player* playerOf(net::Session& session, const char* what) {
     Player* player = session.player();
     if (player == nullptr) logging::warn("game", "{} before login", what);
@@ -32,16 +31,52 @@ void onGetAvatarData(net::Session& session, const proto::GetAvatarDataCsReq& req
     rsp.retcode = 0;
     rsp.is_get_all = req.is_get_all;
     for (uint32_t baseId : Roster::baseAvatarIds()) rsp.avatar_list.push_back(roster.toAvatar(baseId));
-    // One row per path, so the client knows the traces and gear of every form.
     for (const auto& [id, avatar] : roster.data().avatars) {
         (void)id;
         rsp.avatar_path_data_info_list.push_back(roster.toPathData(avatar));
     }
+    for (const auto& [skin, owner] : data::Tables::get().avatarSkins()) {
+        (void)owner;
+        rsp.skin_list.push_back(skin);
+    }
     session.send(cmd::GetAvatarDataScRsp, rsp);
 }
 
-// Moves a lightcone onto an avatar, taking it off whoever had it and taking off the
-// one the avatar was already wearing. Returns the unique ids that changed.
+void onDressAvatarSkin(net::Session& session, const proto::DressAvatarSkinCsReq& req) {
+    Player* player = playerOf(session, "DressAvatarSkin");
+    if (player == nullptr) return;
+
+    const data::Tables& tables = data::Tables::get();
+    uint32_t baseId = tables.baseAvatarId(req.avatar_id);
+    auto skin = tables.avatarSkins().find(req.skin_id);
+    if (skin == tables.avatarSkins().end() ||
+        (skin->second != req.avatar_id && skin->second != baseId)) {
+        logging::warn("game", "skin {} does not fit avatar {}", req.skin_id, req.avatar_id);
+        session.sendEmpty(cmd::DressAvatarSkinScRsp);
+        return;
+    }
+    player->avatarSkins()[baseId] = req.skin_id;
+    player->saveNow();
+    notify::avatarChanged(session, *player, baseId, {}, {});
+    if (player->lineups().cur().contains(baseId)) notify::lineupChanged(session, *player);
+
+    session.sendEmpty(cmd::DressAvatarSkinScRsp);
+}
+
+void onTakeOffAvatarSkin(net::Session& session, const proto::TakeOffAvatarSkinCsReq& req) {
+    Player* player = playerOf(session, "TakeOffAvatarSkin");
+    if (player == nullptr) return;
+
+    uint32_t baseId = data::Tables::get().baseAvatarId(req.avatar_id);
+    player->avatarSkins().erase(req.avatar_id);
+    player->avatarSkins().erase(baseId);
+    player->saveNow();
+    notify::avatarChanged(session, *player, baseId, {}, {});
+    if (player->lineups().cur().contains(baseId)) notify::lineupChanged(session, *player);
+
+    session.sendEmpty(cmd::TakeOffAvatarSkinScRsp);
+}
+
 std::vector<uint32_t> dressLightcone(uint32_t avatarId, uint32_t equipmentUid) {
     std::vector<uint32_t> touched;
     SrTools::instance().mutate([&](SrToolsData& data) {
@@ -85,8 +120,6 @@ void onTakeOffEquipment(net::Session& session, const proto::TakeOffEquipmentCsRe
     session.sendEmpty(cmd::TakeOffEquipmentScRsp);
 }
 
-// `wanted` maps relic slot -> the relic unique id that should end up there; a slot
-// mapped to 0 is taken off.
 std::vector<uint32_t> dressRelics(uint32_t avatarId,
                                   const std::map<uint32_t, uint32_t>& wanted) {
     std::vector<uint32_t> touched;
@@ -103,7 +136,6 @@ std::vector<uint32_t> dressRelics(uint32_t avatarId,
                     touched.push_back(uniqueId);
                 }
             } else if (wornHere && slot != wanted.end()) {
-                // The avatar is changing this slot, so whatever was in it comes off.
                 relic.equipAvatar = 0;
                 touched.push_back(uniqueId);
             }
@@ -163,7 +195,6 @@ void onSetAvatarPath(net::Session& session, const proto::SetAvatarPathCsReq& req
     changed.cur_multi_path_avatar_type = static_cast<proto::MultiPathAvatarType>(avatarId);
     session.send(cmd::AvatarPathChangedNotify, changed);
 
-    // The party may be showing this avatar, so the world models change with it.
     if (player->lineups().cur().contains(baseId)) notify::lineupChanged(session, *player);
 
     proto::SetAvatarPathScRsp rsp;
@@ -192,7 +223,6 @@ void onSetAvatarEnhancedId(net::Session& session, const proto::SetAvatarEnhanced
 }
 
 void onTakePromotionReward(net::Session& session, const proto::TakePromotionRewardCsReq&) {
-    // Every avatar already reports its promotion rewards as taken.
     proto::TakePromotionRewardScRsp rsp;
     rsp.retcode = 0;
     session.send(cmd::TakePromotionRewardScRsp, rsp);
@@ -217,13 +247,14 @@ void onGetBigDataAllRecommend(net::Session& session,
     }
     session.send(cmd::GetBigDataAllRecommendScRsp, rsp);
 }
-
-}  // namespace
+}
 
 void registerAvatarHandlers() {
     net::on<proto::GetAvatarDataCsReq>(cmd::GetAvatarDataCsReq, onGetAvatarData);
     net::on<proto::DressAvatarCsReq>(cmd::DressAvatarCsReq, onDressAvatar);
     net::on<proto::TakeOffEquipmentCsReq>(cmd::TakeOffEquipmentCsReq, onTakeOffEquipment);
+    net::on<proto::DressAvatarSkinCsReq>(cmd::DressAvatarSkinCsReq, onDressAvatarSkin);
+    net::on<proto::TakeOffAvatarSkinCsReq>(cmd::TakeOffAvatarSkinCsReq, onTakeOffAvatarSkin);
     net::on<proto::DressRelicAvatarCsReq>(cmd::DressRelicAvatarCsReq, onDressRelicAvatar);
     net::on<proto::TakeOffRelicCsReq>(cmd::TakeOffRelicCsReq, onTakeOffRelic);
     net::on<proto::SetAvatarPathCsReq>(cmd::SetAvatarPathCsReq, onSetAvatarPath);
@@ -232,5 +263,4 @@ void registerAvatarHandlers() {
     net::on<proto::GetBigDataAllRecommendCsReq>(cmd::GetBigDataAllRecommendCsReq,
                                                 onGetBigDataAllRecommend);
 }
-
-}  // namespace game
+}

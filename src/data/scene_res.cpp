@@ -12,7 +12,6 @@ using json = nlohmann::json;
 
 namespace data {
 namespace {
-
 uint32_t u32(const json& j, const char* key, uint32_t fallback = 0) {
     auto it = j.find(key);
     return (it != j.end() && it->is_number()) ? it->get<uint32_t>() : fallback;
@@ -47,7 +46,6 @@ uint32_t parseId(const std::string& s) {
     return static_cast<uint32_t>(std::strtoul(s.c_str(), nullptr, 10));
 }
 
-// The plane key is "P<planeId>_F<floorId>".
 bool parsePlaneKey(const std::string& key, uint32_t& planeId, uint32_t& floorId) {
     size_t sep = key.find('_');
     if (key.size() < 4 || key[0] != 'P' || sep == std::string::npos || sep + 2 > key.size() ||
@@ -58,8 +56,7 @@ bool parsePlaneKey(const std::string& key, uint32_t& planeId, uint32_t& floorId)
     floorId = parseId(key.substr(sep + 2));
     return planeId != 0 && floorId != 0;
 }
-
-}  // namespace
+}
 
 const ResTeleport* ResFloor::teleport(uint32_t id) const {
     for (const ResGroup& group : groups) {
@@ -118,7 +115,7 @@ bool SceneRes::loadSections(const std::string& path) {
     bool ok = false;
     std::string text = util::readFile(path, &ok);
     if (!ok) {
-        logging::warn("scene", "{} not found -- floors light only the sections the dump has", path);
+        logging::warn("scene", "{} not found", path);
         return false;
     }
 
@@ -154,7 +151,7 @@ bool SceneRes::loadAnchors(const std::string& path) {
     bool ok = false;
     std::string text = util::readFile(path, &ok);
     if (!ok) {
-        logging::debug("scene", "{} not found -- entrances fall back to teleport pads", path);
+        logging::debug("scene", "{} not found", path);
         return false;
     }
 
@@ -166,7 +163,6 @@ bool SceneRes::loadAnchors(const std::string& path) {
         return false;
     }
 
-    // Bare array, or the single-key wrapper the beta extracts use.
     const json* rows = &doc;
     if (doc.is_object()) {
         for (const auto& entry : doc.items()) {
@@ -205,7 +201,7 @@ bool SceneRes::load(const std::string& path) {
     bool ok = false;
     std::string text = util::readFile(path, &ok);
     if (!ok) {
-        logging::warn("scene", "{} not found -- scenes will be empty", path);
+        logging::warn("scene", "{} not found", path);
         return false;
     }
 
@@ -357,5 +353,4 @@ bool SceneRes::load(const std::string& path) {
                   groupCount, entityCount, path, util::nowMs() - started);
     return !floors_.empty();
 }
-
-}  // namespace data
+}

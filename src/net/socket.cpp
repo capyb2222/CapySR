@@ -25,7 +25,6 @@ using socklen_t = int;
 
 namespace net {
 namespace {
-
 sockaddr_in makeAddr(const std::string& host, uint16_t port) {
     sockaddr_in addr{};
     addr.sin_family = AF_INET;
@@ -37,8 +36,7 @@ sockaddr_in makeAddr(const std::string& host, uint16_t port) {
     }
     return addr;
 }
-
-}  // namespace
+}
 
 void initSockets() {
 #ifdef _WIN32
@@ -155,7 +153,6 @@ uintptr_t udpBind(const std::string& bind, uint16_t port) {
     setsockopt(static_cast<int>(s), SOL_SOCKET, SO_SNDBUF, reinterpret_cast<const char*>(&bufSize),
                sizeof(bufSize));
 #ifdef _WIN32
-    // Without this a client that vanishes makes recvfrom fail with WSAECONNRESET forever.
     BOOL behavior = FALSE;
     DWORD bytes = 0;
     WSAIoctl(static_cast<SOCKET>(s), SIO_UDP_CONNRESET, &behavior, sizeof(behavior), nullptr, 0,
@@ -190,5 +187,4 @@ bool udpSend(uintptr_t socket, const char* data, size_t size, const UdpAddress& 
                      reinterpret_cast<sockaddr*>(&addr), sizeof(addr));
     return n == static_cast<int>(size);
 }
-
-}  // namespace net
+}

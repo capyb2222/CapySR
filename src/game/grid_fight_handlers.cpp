@@ -1,4 +1,3 @@
-// Currency Wars (GridFight).
 #include <algorithm>
 
 #include "core/util.h"
@@ -13,9 +12,6 @@
 
 namespace game {
 namespace {
-
-// Everything of the season unlocked: handbook, both talent trees, the top rank, and
-// the tutorial behind us.
 proto::GridFightSystemInfo systemInfo() {
     const data::GridFight& tables = data::GridFight::get();
     proto::GridFightSystemInfo info;
@@ -44,8 +40,6 @@ proto::GridFightSystemInfo systemInfo() {
     book.portal_info->unlocked_portal_id_list = tables.portals();
     book.equip_info->grid_fight_item_list = tables.equipment();
 
-    // The tutorial counts as played, up to this season: without that the start button
-    // launches the tutorial stage instead of a run.
     proto::GridFightPermanentGameInfo& permanent = info.permanent_info.emplace();
     permanent.talent.emplace().talent_id_list = tables.talents();
     permanent.last_tutorial_finished_season_id = tables.season();
@@ -59,8 +53,6 @@ proto::GridFightSystemInfo systemInfo() {
     return info;
 }
 
-// TEMP (dev): a hand-built GridFightCurrentInfo read from this file replaces the run in
-// both replies, so a field layout can be tried against the client without a restart.
 std::string overrideRun() {
     bool ok = false;
     std::string bytes = util::readFile("data/cw_override.bin", &ok);
@@ -85,7 +77,6 @@ void onGetData(net::Session& session, const proto::GridFightGetDataCsReq&) {
     proto::GridFightGetDataScRsp rsp;
     rsp.retcode = 0;
     rsp.system_info.emplace() = systemInfo();
-    // A run in progress rides along, which is how the client offers to resume it.
     const Player* player = session.player();
     if (const grid_fight::Run* run = player != nullptr ? grid_fight::find(player->uid()) : nullptr) {
         rsp.current_info.emplace() = grid_fight::currentInfo(*run);
@@ -112,8 +103,6 @@ void onStartGamePlay(net::Session& session, const proto::GridFightStartGamePlayC
     session.send(cmd::GridFightStartGamePlayScRsp, rsp);
 }
 
-// "Continue" on a run the server no longer has (they do not survive a restart) is
-// refused, so the client stops offering it.
 void onResumeGamePlay(net::Session& session, const proto::GridFightResumeGamePlayCsReq& req) {
     proto::GridFightResumeGamePlayScRsp rsp;
     const Player* player = session.player();
@@ -122,28 +111,23 @@ void onResumeGamePlay(net::Session& session, const proto::GridFightResumeGamePla
     session.send(cmd::GridFightResumeGamePlayScRsp, rsp);
 }
 
-// The weekly points cycle. The Currency Wars menu counts down to its end and closes
-// itself when that is already past, so an unanswered request shuts the menu at once.
 void onCycleScoreGetData(net::Session& session, const proto::CycleScoreRewardGetDataCsReq&) {
     constexpr int64_t kWeek = 7 * 24 * 3600;
-    constexpr int64_t kFirstReset = 4 * 24 * 3600 + 4 * 3600;  // Monday 1970-01-05 04:00 UTC
+    constexpr int64_t kFirstReset = 4 * 24 * 3600 + 4 * 3600;
     int64_t now = static_cast<int64_t>(util::nowSec());
     proto::CycleScoreRewardGetDataScRsp rsp;
     rsp.retcode = 0;
     proto::CycleScoreData& cycle = rsp.cycle_score.emplace();
     cycle.start_time = now - (now - kFirstReset) % kWeek;
-    // Nothing pushes a new cycle at the reset, so this one always has a full week left.
     cycle.end_time = now + kWeek;
     session.send(cmd::CycleScoreRewardGetDataScRsp, rsp);
 }
-
-}  // namespace
+}
 
 void registerGridFightHandlers() {
     net::on<proto::CycleScoreRewardGetDataCsReq>(cmd::CycleScoreRewardGetDataCsReq,
                                                  onCycleScoreGetData);
 
-    // Without the tables the request stays unanswered, as for any mode we lack.
     if (!data::GridFight::get().loaded()) {
         net::onSilent(cmd::GridFightGetDataCsReq);
         return;
@@ -153,5 +137,4 @@ void registerGridFightHandlers() {
     net::on<proto::GridFightResumeGamePlayCsReq>(cmd::GridFightResumeGamePlayCsReq,
                                                  onResumeGamePlay);
 }
-
-}  // namespace game
+}

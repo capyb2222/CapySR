@@ -1,6 +1,3 @@
-// The CapySR console, as a friend. There is no GM panel on a private server, so the
-// server puts itself in the friend list and reads whatever is typed at it: a line
-// starting with '/' runs as a command, anything else is echoed back with a nudge.
 #include <string>
 #include <vector>
 
@@ -17,23 +14,17 @@
 
 namespace game {
 namespace {
-
 constexpr uint32_t kConsoleUid = command::kConsoleUid;
 
-// One line of chat, attributed to `senderUid`.
 proto::ChatMessageData chatLine(const std::string& text, uint32_t senderUid) {
     proto::ChatMessageData message;
     message.create_time = static_cast<uint64_t>(util::nowSec());
     proto::MessageChatData& data = message.message_datas.emplace_back();
     data.message_type = proto::MsgType::MsgType_CustomText;
-    // A oneof scalar is only written when its case is set; without this the line goes
-    // out empty and the client shows a blank bubble.
     proto::ChatData& chat = data.chat_data.emplace();
     chat.message_text = text;
     chat.PGBLIFDKBHK_case = proto::ChatData::k_message_text;
 
-    // Two unnamed fields carry the same {role type, uid} pair and both have to name the
-    // sender, in history and in a live push alike. Filling one renders nothing at all.
     proto::EKNABKLPEEL side;
     side.KPOBMNLKLOK = proto::HCMEILLLKBD::HCMEILLLKBD_JDOAIPKBIPE;
     side.role_id = senderUid;
@@ -48,17 +39,11 @@ void say(net::Session& session, const std::string& text) {
 
     proto::RevcMsgScNotify notify;
     notify.chat_type = proto::ChatType::ChatType_Private;
-    // Named `source_uid` in the dump, but it is the side the message is *for*. With the
-    // sender's uid in it the client has no thread to file the line under, and shows
-    // nothing.
     notify.source_uid = player->uid();
     notify.recv_message_data = chatLine(text, kConsoleUid);
     session.send(cmd::RevcMsgScNotify, notify);
 }
 
-// The client does not draw the line it just sent -- it waits to be handed it back. So
-// the player's own message goes home the same way, from the player, addressed to the
-// console.
 void echo(net::Session& session, const std::string& text) {
     const Player* player = session.player();
     if (player == nullptr) return;
@@ -88,8 +73,6 @@ void onGetFriendListInfo(net::Session& session, const proto::GetFriendListInfoCs
     info.head_icon = defaults.headIcon;
     info.online_status = proto::FriendOnlineStatus::FRIEND_ONLINE_STATUS_ONLINE;
     info.last_active_time = static_cast<int64_t>(util::nowSec());
-    // Without these two the client drops the entry from its own list the next time the
-    // friend screen opens, and never asks for the list again.
     info.platform = proto::PlatformType::PC;
     info.chat_bubble_id = 220005;
 
@@ -110,8 +93,6 @@ void onGetChatEmojiList(net::Session& session, const proto::GetChatEmojiListCsRe
     session.send(cmd::GetChatEmojiListScRsp, rsp);
 }
 
-// The chat tab's conversation list. Without the console in it the thread exists but
-// there is nothing to tap to open it.
 void onGetChatFriendHistory(net::Session& session, const proto::GetChatFriendHistoryCsReq&) {
     proto::GetChatFriendHistoryScRsp rsp;
     rsp.retcode = 0;
@@ -150,8 +131,6 @@ void onSendMsg(net::Session& session, const proto::SendMsgCsReq& req) {
                      std::find(req.target_list.begin(), req.target_list.end(), kConsoleUid) !=
                          req.target_list.end();
 
-    // The replies go out before the ScRsp: the client stops listening for the thread
-    // once the request it sent has been answered.
     if (toConsole && !text.empty()) {
         echo(session, text);
         if (text.front() == '/') {
@@ -165,8 +144,7 @@ void onSendMsg(net::Session& session, const proto::SendMsgCsReq& req) {
     rsp.retcode = 0;
     session.send(cmd::SendMsgScRsp, rsp);
 }
-
-}  // namespace
+}
 
 void registerChatHandlers() {
     net::on<proto::GetFriendListInfoCsReq>(cmd::GetFriendListInfoCsReq, onGetFriendListInfo);
@@ -177,5 +155,4 @@ void registerChatHandlers() {
     net::on<proto::GetPrivateChatHistoryCsReq>(cmd::GetPrivateChatHistoryCsReq, onGetPrivateChatHistory);
     net::on<proto::SendMsgCsReq>(cmd::SendMsgCsReq, onSendMsg);
 }
-
-}  // namespace game
+}

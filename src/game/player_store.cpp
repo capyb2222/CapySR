@@ -13,7 +13,6 @@ using json = nlohmann::json;
 
 namespace game {
 namespace {
-
 uint32_t u32(const json& j, const char* key, uint32_t fallback) {
     auto it = j.find(key);
     return (it != j.end() && it->is_number()) ? it->get<uint32_t>() : fallback;
@@ -43,11 +42,9 @@ std::vector<uint32_t> u32Array(const json& j, const char* key) {
     }
     return out;
 }
-
-}  // namespace
+}
 
 bool loadPlayerState(Player& player) {
-    // A session that just ended may still have its save queued.
     files::flush();
     const std::string& path = core::Config::get().paths.playerFile;
     bool ok = false;
@@ -106,7 +103,6 @@ bool loadPlayerState(Player& player) {
                     if ((*slots)[s].is_number()) squad.slots[s] = (*slots)[s].get<uint32_t>();
                 }
             }
-            // Slots on disk may predate the packing rule, or have been hand edited.
             squad.compact();
             squad.favourite = entry.value("favourite", false);
             squad.leaderAvatarId = u32(entry, "leader", 0);
@@ -158,7 +154,6 @@ bool loadPlayerState(Player& player) {
         }
     }
 
-    // The three-node floors: what the team editor last held, and how far each got.
     if (auto tierce = j.find("tierce"); tierce != j.end() && tierce->is_array()) {
         for (const json& entry : *tierce) {
             uint32_t id = entry.is_object() ? u32(entry, "id", 0) : 0;
@@ -245,6 +240,13 @@ bool loadPlayerState(Player& player) {
     }
 
     player.setPamSkin(u32(j, "pam_skin", player.pamSkin()));
+    if (auto skins = j.find("avatar_skins"); skins != j.end() && skins->is_array()) {
+        for (const json& entry : *skins) {
+            uint32_t avatar = entry.is_object() ? u32(entry, "avatar", 0) : 0;
+            uint32_t skin = entry.is_object() ? u32(entry, "skin", 0) : 0;
+            if (avatar != 0 && skin != 0) player.avatarSkins()[avatar] = skin;
+        }
+    }
     player.setMusic(u32(j, "music", player.music()));
     if (auto bought = j.find("goods_purchases"); bought != j.end() && bought->is_array()) {
         for (const json& entry : *bought) {
@@ -269,8 +271,6 @@ std::string playerStateJson(const Player& player) {
                           {"favourite", squad.favourite}});
     }
 
-    // Runs are not saved, so neither is standing in an arena: a save taken mid-run keeps
-    // the spot the run was started from, which is where the next login has to land.
     SceneLocation location = player.location();
     Position position = player.position();
     if (player.tierce().active) {
@@ -384,6 +384,11 @@ std::string playerStateJson(const Player& player) {
     j["challenge_rewards_taken"] = taken;
 
     j["pam_skin"] = player.pamSkin();
+    json skins = json::array();
+    for (const auto& [avatar, skin] : player.avatarSkins()) {
+        skins.push_back({{"avatar", avatar}, {"skin", skin}});
+    }
+    j["avatar_skins"] = skins;
     j["music"] = player.music();
     json bought = json::array();
     for (const auto& [goods, purchase] : player.goodsPurchases()) {
@@ -403,5 +408,4 @@ bool savePlayerState(const Player& player) {
     }
     return true;
 }
-
-}  // namespace game
+}

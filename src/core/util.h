@@ -6,7 +6,6 @@
 #include <vector>
 
 namespace util {
-
 std::string base64Encode(std::string_view data);
 std::string base64Decode(std::string_view data);
 
@@ -31,9 +30,6 @@ bool writeFile(const std::string& path, std::string_view data);
 bool fileExists(const std::string& path);
 
 std::string executableDir();
-// Directory that holds `marker`, looked for in the working directory first and then
-// upwards from the executable. Empty when nothing has it.
 std::string findRootDir(const std::string& marker);
 bool setCurrentDir(const std::string& path);
-
-}  // namespace util
+}

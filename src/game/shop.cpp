@@ -11,8 +11,6 @@
 
 namespace game::shop {
 namespace {
-
-// 2100-01-01: a shelf that never closes.
 constexpr int64_t kForever = 4102444800;
 
 std::tm localTime(int64_t seconds) {
@@ -26,21 +24,17 @@ std::tm localTime(int64_t seconds) {
     return tm;
 }
 
-// Light cones, relics and characters live in the srtools build, which a purchase must not
-// rewrite, so only what the bag holds is sold.
 bool sellable(uint32_t itemId) {
     const data::ItemInfo* item = data::Tables::get().item(itemId);
     return item != nullptr &&
            (item->mainType == "Material" || item->mainType == "Usable" || item->mainType == "Virtual");
 }
-
-}  // namespace
+}
 
 int64_t periodOf(data::GoodsRefresh refresh, int64_t now) {
     if (refresh == data::GoodsRefresh::Never) return 0;
     std::tm tm = localTime(now);
     if (refresh == data::GoodsRefresh::Weekly) {
-        // Back to Monday; mktime carries the day across month and year ends.
         tm.tm_mday -= (tm.tm_wday + 6) % 7;
         tm.tm_hour = 12;
         tm.tm_isdst = -1;
@@ -121,8 +115,8 @@ proto::BuyGoodsScRsp buy(Player& player, const proto::BuyGoodsCsReq& req, int64_
     }
     if (!inventory::spend(player, price)) {
         for (const data::ItemStack& cost : price) {
-            logging::info("shop", "goods {} costs {} x item {}, {} held -- /give {} to buy it", goods->id,
-                          cost.num, cost.id, inventory::held(player, cost.id), cost.id);
+            logging::info("shop", "goods {} costs {} x item {}, {} held", goods->id,
+                          cost.num, cost.id, inventory::held(player, cost.id));
         }
         rsp.retcode = fail(proto::Retcode::RET_ITEM_NOT_ENOUGH);
         return rsp;
@@ -143,5 +137,4 @@ proto::BuyGoodsScRsp buy(Player& player, const proto::BuyGoodsCsReq& req, int64_
     changed.insert(changed.end(), items.begin(), items.end());
     return rsp;
 }
-
-}  // namespace game::shop
+}

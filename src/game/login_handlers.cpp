@@ -11,9 +11,6 @@
 
 namespace game {
 namespace {
-
-// Story chapters the client checks before it will let you walk around; anything
-// missing just stays locked.
 constexpr uint32_t kUnlockedContentPackages[] = {
     200001, 200002, 200003, 200004, 200005, 200006, 200007, 200008, 200009, 200010, 200011,
     200012, 150015, 150017, 150018, 150021, 150024, 150025, 150026, 150029, 150034, 150035,
@@ -27,8 +24,6 @@ void fillBasicInfo(proto::PlayerBasicInfo& info, const Player& player) {
 
 void onGetToken(net::Session& session, const proto::PlayerGetTokenCsReq& req) {
     uint32_t uid = core::Config::get().player.uid;
-    // Before the save is read: a session this login replaces saves its newest state on the
-    // way out, and cannot write a stale copy over this one's later.
     session.dropOtherLogins(uid);
     auto player = std::make_shared<Player>(uid);
     player->setMainCharacter(core::Config::get().gameplay.mainCharacter);
@@ -100,8 +95,6 @@ void onHeartBeat(net::Session& session, const proto::PlayerHeartBeatCsReq& req) 
 void onGetBasicInfo(net::Session& session, const proto::GetBasicInfoCsReq&) {
     Player* player = session.player();
     proto::GetBasicInfoScRsp rsp;
-    // PlayerSettingInfo carries sub-messages of its own, rearranged in 4.3, and the
-    // client reads them without a null check, so the whole tree goes out present.
     rsp.fill(3);
     rsp.retcode = 0;
     rsp.is_gender_set = true;
@@ -111,8 +104,6 @@ void onGetBasicInfo(net::Session& session, const proto::GetBasicInfoCsReq&) {
     session.send(cmd::GetBasicInfoScRsp, rsp);
 }
 
-// Every sub-message here has to be present: the client dereferences them without a
-// null check and throws inside its own PlayerModule if one is missing.
 void onGetPlayerBoardData(net::Session& session, const proto::GetPlayerBoardDataCsReq&) {
     Player* player = session.player();
     if (player == nullptr) return;
@@ -133,7 +124,6 @@ void onGetPlayerBoardData(net::Session& session, const proto::GetPlayerBoardData
         entry.pos = pos++;
         display.display_avatar_list.push_back(entry);
     }
-    // Every icon the roster can show, so the profile screen is not empty.
     for (uint32_t baseId : Roster::baseAvatarIds()) {
         proto::HeadIconData icon;
         icon.id = 200000 + baseId;
@@ -191,8 +181,7 @@ void onSetHeadIcon(net::Session& session, const proto::SetHeadIconCsReq& req) {
     rsp.current_head_icon_id = req.id;
     session.send(cmd::SetHeadIconScRsp, rsp);
 }
-
-}  // namespace
+}
 
 void registerLoginHandlers() {
     net::on<proto::PlayerGetTokenCsReq>(cmd::PlayerGetTokenCsReq, onGetToken);
@@ -211,5 +200,4 @@ void registerLoginHandlers() {
     net::Handlers::get().muteLog(cmd::SceneEntityMoveCsReq);
     net::Handlers::get().muteLog(cmd::SceneEntityMoveScRsp);
 }
-
-}  // namespace game
+}

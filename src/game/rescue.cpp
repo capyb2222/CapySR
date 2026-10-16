@@ -14,7 +14,6 @@
 
 namespace game {
 namespace rescue {
-
 std::string unstick(net::Session& session, uint32_t entryId) {
     Player* player = session.player();
     if (player == nullptr) return "not logged in";
@@ -25,8 +24,6 @@ std::string unstick(net::Session& session, uint32_t entryId) {
         did += what;
     };
 
-    // A fight the client is still showing but the server has forgotten is the most
-    // common way to end up looking at nothing.
     if (player->battle().active) {
         player->battle().active = false;
         player->battle().monsterEntityIds.clear();
@@ -34,7 +31,6 @@ std::string unstick(net::Session& session, uint32_t entryId) {
     }
     session.sendEmpty(cmd::QuitBattleScNotify);
 
-    // A challenge already knows how to put the player back where they came from.
     if (player->challenge().active && entryId == 0) {
         challenge::leave(session, *player);
         note("left the challenge");
@@ -94,9 +90,6 @@ std::string relocate(uint32_t entryId) {
 
     Player player(core::Config::get().player.uid);
     player.load();
-    // scene::load only re-anchors when the floor changes, and the saved spot may already
-    // be on this one. Clearing the floor forces the entrance anchor -- keeping old
-    // coordinates, or worse (0, 0, 0), drops the player outside the geometry.
     player.location().floorId = 0;
     proto::SceneInfo scene;
     if (!scene::load(player, entryId, 0, true, scene)) {
@@ -104,9 +97,8 @@ std::string relocate(uint32_t entryId) {
     }
     player.saveNow();
 
-    logging::info("rescue", "no client connected; the save now starts at entry {}", entryId);
+    logging::info("rescue", "no client connected, start set to entry {}", entryId);
     return "saved spot moved to entry " + std::to_string(entryId);
 }
-
-}  // namespace rescue
-}  // namespace game
+}
+}

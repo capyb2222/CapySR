@@ -7,18 +7,14 @@
 
 #ifdef _WIN32
 #include <windows.h>
-// windows.h has to come first.
 #include <dbghelp.h>
 #endif
 
 namespace crash {
 namespace {
-
 #ifdef _WIN32
 std::wstring g_directory;
 
-// The process is in an unknown state here, so this touches nothing shared: no logger, no
-// locks, no allocation past the path.
 void writeDump(EXCEPTION_POINTERS* info) {
     SYSTEMTIME t;
     GetLocalTime(&t);
@@ -50,8 +46,7 @@ LONG WINAPI onUnhandled(EXCEPTION_POINTERS* info) {
     std::abort();
 }
 #endif
-
-}  // namespace
+}
 
 void install(const std::string& directory) {
 #ifdef _WIN32
@@ -61,12 +56,10 @@ void install(const std::string& directory) {
     SetUnhandledExceptionFilter(onUnhandled);
     std::set_terminate(onTerminate);
 #ifdef _MSC_VER
-    // The dump says what happened; the abort() dialog would only hold the window open.
     _set_abort_behavior(0, _WRITE_ABORT_MSG | _CALL_REPORTFAULT);
 #endif
 #else
     (void)directory;
 #endif
 }
-
-}  // namespace crash
+}

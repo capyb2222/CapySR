@@ -14,8 +14,6 @@
 
 namespace game {
 namespace {
-
-// Warp currency, kept topped up: pulls only show results and never spend it.
 constexpr uint32_t kStockedMaterials[] = {101, 102};
 constexpr uint32_t kStockedAmount = 999999;
 
@@ -34,7 +32,6 @@ bool stocked(uint32_t tid) {
 
 int64_t now() { return static_cast<int64_t>(util::nowSec()); }
 
-// The local date as yyyymmdd, which the daily stamina purchases count against.
 int64_t localDate(int64_t seconds) {
     std::time_t t = static_cast<std::time_t>(seconds);
     std::tm tm{};
@@ -75,7 +72,6 @@ void onGetBag(net::Session& session, const proto::GetBagCsReq&) {
     session.send(cmd::GetBagScRsp, rsp);
 }
 
-// Stellar Jade for stamina, at StaminaSaleConfig's price for today's purchase number.
 void onExchangeStamina(net::Session& session, const proto::ExchangeStaminaCsReq&) {
     Player* player = playerOf(session, "ExchangeStamina");
     if (player == nullptr) return;
@@ -118,7 +114,6 @@ void onExchangeStamina(net::Session& session, const proto::ExchangeStaminaCsReq&
     session.send(cmd::ExchangeStaminaScRsp, rsp);
 }
 
-// Moves banked reserve stamina into stamina.
 void onReserveStaminaExchange(net::Session& session, const proto::ReserveStaminaExchangeCsReq& req) {
     Player* player = playerOf(session, "ReserveStaminaExchange");
     if (player == nullptr) return;
@@ -139,8 +134,7 @@ void onReserveStaminaExchange(net::Session& session, const proto::ReserveStamina
     }
     session.send(cmd::ReserveStaminaExchangeScRsp, rsp);
 }
-
-}  // namespace
+}
 
 void registerInventoryHandlers() {
     net::on<proto::GetBagCsReq>(cmd::GetBagCsReq, onGetBag);
@@ -148,5 +142,4 @@ void registerInventoryHandlers() {
     net::on<proto::ReserveStaminaExchangeCsReq>(cmd::ReserveStaminaExchangeCsReq,
                                                 onReserveStaminaExchange);
 }
-
-}  // namespace game
+}

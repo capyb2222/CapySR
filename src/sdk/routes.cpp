@@ -16,7 +16,6 @@ using json = nlohmann::json;
 
 namespace sdk {
 namespace {
-
 std::mutex versionMutex;
 std::string lastVersion;
 
@@ -81,31 +80,22 @@ std::string gatewayBody(const std::string& version) {
         gate.ex_resource_url = urls.exResourceUrl;
         gate.lua_url = urls.luaUrl;
         gate.ifix_url = urls.ifixUrl;
-        // As the official gateway does. Without the lua revision the client keeps running
-        // its base-package Lua even with the hotfix downloaded.
         gate.lua_version = urls.luaVersion;
         gate.i_fix_patch_revision = urls.ifixVersion;
-        // Misnamed like 552: the official gateway sends the Windows asset url here as well,
-        // and without it the client never ran its full update (asb, audio, lua).
         gate.asset_bundle_url_android = urls.assetBundleUrl;
         if (!urls.empty()) {
             logging::info("dispatch", "hotfix for {}: {}", version, urls.exResourceUrl);
         }
     }
-    // Leaving these off keeps a packaged client from re-downloading design data it
-    // already ships, which is what hangs the loading bar when the CDN is unreachable.
     gate.enable_design_data_bundle_version_update = cfg.hotfix.enableDesignDataUpdate;
     gate.enable_video_bundle_version_update = cfg.hotfix.enableVideoUpdate;
-    // The rest of the official reply's switches, bar the watermark (1660) and the
-    // packet-encryption key (1569).
     gate.network_diagnostic = true;
     gate.event_tracking_open = true;
     gate.android_middle_package_enable = true;
     gate.close_redeem_code = true;
     return util::base64Encode(gate.serialize());
 }
-
-}  // namespace
+}
 
 std::string lastClientVersion() {
     std::lock_guard<std::mutex> lock(versionMutex);
@@ -128,7 +118,6 @@ void registerRoutes(http::Server& server) {
         res.text(gatewayBody(version));
     });
 
-    // ---- account / sdk ----
     auto shieldLogin = [](const http::Request&, http::Response& res) {
         ok(res, json{{"account", accountBlock("1337", "capysr-token")},
                      {"device_grant_required", false},
@@ -238,8 +227,6 @@ void registerRoutes(http::Server& server) {
         ok(res, json{{"code", 200}, {"msg", "ok"}, {"ext_list", json::array()}});
     });
 
-    // ---- srtools ----
-    // The login SDK throws in its callback on the generic stub, which has no data list.
     server.any("/data_abtest_api/config/experiment/list", [](const http::Request&, http::Response& res) {
         json experiment{{"code", 1000},
                         {"type", 2},
@@ -262,11 +249,9 @@ void registerRoutes(http::Server& server) {
         }
     });
 
-    // Everything else the sdk pokes at is happy with a bare success.
     server.fallback([](const http::Request& req, http::Response& res) {
         logging::debug("http", "stubbed {} {}", req.method, req.path);
         ok(res, json::object());
     });
 }
-
-}  // namespace sdk
+}

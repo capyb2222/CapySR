@@ -13,10 +13,6 @@ using json = nlohmann::json;
 
 namespace data {
 namespace {
-
-// Dumps disagree on shape: production dumps are a bare array of rows, the beta extracts
-// wrap it in a single-key object, and older dumps use id -> row maps. A row is the
-// first object that holds a scalar of its own; anything above that is a container.
 bool looksLikeRow(const json& j) {
     if (!j.is_object()) return false;
     for (const auto& entry : j.items()) {
@@ -39,7 +35,6 @@ void collectRows(const json& j, std::vector<const json*>& out) {
     for (const auto& entry : j.items()) collectRows(entry.value(), out);
 }
 
-// Scalars are sometimes flat and sometimes boxed as {"Value": n}.
 double numberOf(const json& j) {
     if (j.is_number()) return j.get<double>();
     if (j.is_object()) {
@@ -78,7 +73,6 @@ std::vector<uint32_t> u32List(const json& j, const char* key) {
     return out;
 }
 
-// "CombatPowerAvatarRarityType5", "CombatPowerLightconeRarity4": the stars are the last digit.
 uint32_t rarityOf(const json& row) {
     auto it = row.find("Rarity");
     if (it == row.end()) return 0;
@@ -89,8 +83,6 @@ uint32_t rarityOf(const json& row) {
     return (last >= '1' && last <= '9') ? static_cast<uint32_t>(last - '0') : 0;
 }
 
-// ".../AvatarGacha_1102.prefab" -> 1102. The Sub* prefabs belong to a grouped pool and
-// give 0.
 uint32_t featuredFromPrefab(const std::string& path, std::string_view stem) {
     size_t slash = path.find_last_of('/');
     std::string_view file(path);
@@ -116,7 +108,6 @@ uint32_t itemRarity(const std::string& name) {
     return 0;
 }
 
-// RelicConfig.Type in slot order, which is also the last digit of a relic's id.
 uint32_t relicTypeFromName(const std::string& name) {
     static const char* const kSlots[] = {"HEAD", "HAND", "BODY", "FOOT", "NECK", "OBJECT"};
     for (uint32_t i = 0; i < 6; ++i) {
@@ -125,7 +116,6 @@ uint32_t relicTypeFromName(const std::string& name) {
     return 0;
 }
 
-// AvatarSkillTreeConfig.AnchorType is "Point07"; the client wants the number.
 uint32_t anchorNumber(const std::string& anchor) {
     size_t i = 0;
     while (i < anchor.size() && (anchor[i] < '0' || anchor[i] > '9')) ++i;
@@ -133,8 +123,6 @@ uint32_t anchorNumber(const std::string& anchor) {
     return static_cast<uint32_t>(std::strtoul(anchor.c_str() + i, nullptr, 10));
 }
 
-// Seasons are numbered 1xxx (Memory of Chaos), 2xxx (Pure Fiction), 3xxx (Apocalyptic
-// Shadow); the early Memory seasons are 100..999.
 ChallengeKind kindOfGroup(uint32_t groupId, ChallengeKind fallback) {
     switch (groupId / 1000) {
         case 0:
@@ -145,8 +133,6 @@ ChallengeKind kindOfGroup(uint32_t groupId, ChallengeKind fallback) {
     }
 }
 
-// StageConfig.MonsterList is [{"Monster0":id,...}] in production dumps and [[id,...]]
-// in the beta extracts. Either way, one entry per wave.
 std::vector<std::vector<uint32_t>> readWaves(const json& row) {
     std::vector<std::vector<uint32_t>> waves;
     auto it = row.find("MonsterList");
@@ -184,11 +170,9 @@ bool readTable(const std::string& dir, const char* name, json& doc) {
     }
     return true;
 }
-
-}  // namespace
+}
 
 uint32_t attackBuffForElement(const std::string& damageType) {
-    // 1000111..1000117, in the order the client numbers its element entry buffs.
     static const char* kOrder[] = {"Physical", "Fire",    "Ice",       "Thunder",
                                    "Wind",     "Quantum", "Imaginary"};
     for (uint32_t i = 0; i < 7; ++i) {
@@ -305,8 +289,6 @@ const EntranceInfo* Tables::entrance(uint32_t id) const {
 const CocoonInfo* Tables::cocoon(uint32_t id, uint32_t worldLevel) const {
     auto it = cocoons_.find(id * 100 + worldLevel);
     if (it != cocoons_.end()) return &it->second;
-    // Not every calyx is defined at every world level; fall back to the highest one
-    // that is, then to the world-level-less row.
     for (uint32_t level = worldLevel; level > 0; --level) {
         auto alt = cocoons_.find(id * 100 + level);
         if (alt != cocoons_.end()) return &alt->second;
@@ -316,15 +298,13 @@ const CocoonInfo* Tables::cocoon(uint32_t id, uint32_t worldLevel) const {
 }
 
 namespace {
-
 template <class T>
 const T* findById(const std::vector<T>& sorted, uint32_t id) {
     auto it = std::lower_bound(sorted.begin(), sorted.end(), id,
                                [](const T& row, uint32_t key) { return row.id < key; });
     return (it == sorted.end() || it->id != id) ? nullptr : &*it;
 }
-
-}  // namespace
+}
 
 const ChallengeInfo* Tables::challenge(uint32_t id) const { return findById(challenges_, id); }
 
@@ -410,7 +390,6 @@ uint32_t Tables::stageForEvent(uint32_t eventId, uint32_t worldLevel) const {
     uint64_t base = static_cast<uint64_t>(eventId) * 10;
     auto it = planeEvents_.find(base + worldLevel);
     if (it != planeEvents_.end()) return it->second;
-    // Not every event is defined at every world level; take the closest one below.
     for (uint32_t level = 6; level > 0; --level) {
         auto alt = planeEvents_.find(base + level);
         if (alt != planeEvents_.end()) return alt->second;
@@ -432,7 +411,6 @@ uint32_t Tables::farmElementStage(uint32_t idOrStage, uint32_t worldLevel) const
 }
 
 bool Tables::load(const std::vector<std::string>& sources) {
-    // Rows are merged, never replaced, so loading twice would only double the counts.
     if (loaded_) return true;
 
     uint64_t started = util::nowMs();
@@ -445,8 +423,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
         std::vector<const json*> rows;
         bool any = false;
 
-        // Rows stay owned by `doc`, so every loop below has to finish before the
-        // next table replaces it.
         auto table = [&](const char* name) -> const std::vector<const json*>& {
             rows.clear();
             doc = json();
@@ -465,7 +441,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
             info.maxPromotion = u32(*row, "MaxPromotion", 6);
             info.maxRank = u32(*row, "MaxRank", 6);
             info.rarity = rarityOf(*row);
-            // SPNeed is in whole points; SpBarInfo counts hundredths.
             uint32_t spNeed = u32(*row, "SPNeed");
             info.spNeed = spNeed != 0 ? spNeed * 100 : 10000;
             info.attackBuffId = attackBuffForElement(info.damageType);
@@ -514,7 +489,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
             uint32_t pointId = u32(*row, "PointID");
             if (avatarId == 0 || pointId == 0) continue;
             auto& points = skillTrees_[avatarId];
-            // The table holds one row per level; keep the first and its table max.
             bool seen = std::any_of(points.begin(), points.end(), [&](const SkillTreePoint& p) {
                 return p.pointId == pointId;
             });
@@ -673,9 +647,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
         for (const json* row : table("ShopConfig.json")) {
             uint32_t id = u32(*row, "ShopID");
             if (id == 0 || shops_.count(id) != 0) continue;
-            // A shelf the tables call closed, and the real-money recharge pages, are
-            // skipped: the client throws reading a shop id its own tables lack, and the
-            // paid shelves are exactly the ones that rotate out between patches.
             if (row->contains("IsOpen") && !boolOf(*row, "IsOpen")) continue;
             if (str(*row, "ShopBar").find("Recharge") != std::string::npos) continue;
             ShopInfo shop;
@@ -688,17 +659,12 @@ bool Tables::load(const std::vector<std::string>& sources) {
             uint32_t id = u32(*row, "GoodsID");
             uint32_t itemId = u32(*row, "ItemID");
             if (id == 0 || itemId == 0 || goods_.count(id) != 0) continue;
-            // Same reason: limited-time and activity stock is rotated every patch, so a
-            // client on a different one has no row for it and its shop module throws
-            // ("商品配表读取失败, ShopGoodsID: ...") part way through building the shelf.
             if (boolOf(*row, "IsLimitedTimePurchase") || u32(*row, "ActivityModuleID") != 0) continue;
             GoodsInfo goods;
             goods.id = id;
             goods.shopId = u32(*row, "ShopID");
             goods.itemId = itemId;
             goods.itemCount = u32(*row, "ItemCount", 1);
-            // Read side by side rather than through u32List, which drops zeroes and would
-            // pair a currency with the wrong price.
             auto currencies = row->find("CurrencyList");
             auto prices = row->find("CurrencyCostList");
             if (currencies != row->end() && prices != row->end() && currencies->is_array() &&
@@ -709,8 +675,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
                     if (currency != 0) goods.cost.push_back({currency, price});
                 }
             }
-            // Paid with Oneiric Shards: a real-money bundle. Nothing here can sell one,
-            // and they rotate with the store, so they go too.
             if (std::any_of(goods.cost.begin(), goods.cost.end(),
                             [](const ItemStack& cost) { return cost.id == 3; })) {
                 continue;
@@ -729,6 +693,12 @@ bool Tables::load(const std::vector<std::string>& sources) {
             if (id != 0 && std::find(pamSkins_.begin(), pamSkins_.end(), id) == pamSkins_.end()) {
                 pamSkins_.push_back(id);
             }
+        }
+
+        for (const json* row : table("AvatarSkin.json")) {
+            uint32_t id = u32(*row, "ID");
+            uint32_t avatarId = u32(*row, "AvatarID");
+            if (id != 0 && avatarId != 0) avatarSkins_.emplace(id, avatarId);
         }
 
         for (const json* row : table("BackGroundMusic.json")) {
@@ -767,7 +737,7 @@ bool Tables::load(const std::vector<std::string>& sources) {
             if (name == "ReserveStamina_Auto_Recover_Interval") staminaRules_.reserveRecoverSeconds = n;
         }
 
-        std::vector<std::pair<uint32_t, uint32_t>> sales;  // purchase number -> jade
+        std::vector<std::pair<uint32_t, uint32_t>> sales;
         for (const json* row : table("StaminaSaleConfig.json")) {
             uint32_t times = u32(*row, "Times");
             auto price = row->find("Price");
@@ -784,8 +754,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
             std::string type = str(*row, "GachaTypeID");
             if (!type.empty()) upChances.emplace(type, u32(*row, "UpPropability"));
         }
-        // The client throws on a pool its own table lacks, and the beta table is a six-row
-        // stub, so here the last source with the table wins instead of the first.
         const std::vector<const json*>& gachaRows = table("GachaBasicInfo.json");
         if (!gachaRows.empty()) {
             gachaPools_.clear();
@@ -831,7 +799,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
             standardGacha_.ceilingAvatars = u32List(*row, "CeilingItemList");
         }
 
-        // Id-only tables; the first source to list an id wins, as everywhere else.
         auto ids = [&](const char* file, const char* key, std::vector<uint32_t>& into) {
             for (const json* row : table(file)) {
                 uint32_t id = u32(*row, key);
@@ -839,8 +806,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
                 if (std::find(into.begin(), into.end(), id) == into.end()) into.push_back(id);
             }
         };
-        // The client logs "can't find MainMissionRow" for a mission its own table lacks, and
-        // the beta table is the client's, so the last source with this table wins.
         const std::vector<const json*>& missionRows = table("MainMission.json");
         if (!missionRows.empty()) mainMissions_.clear();
         for (const json* row : missionRows) {
@@ -854,9 +819,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
         ids("TutorialGuideGroup.json", "GroupID", tutorialGuides_);
         ids("QuestData.json", "QuestID", quests_);
 
-        // Memory of Chaos, Pure Fiction and Apocalyptic Shadow, in that order. Each
-        // mode keeps its floors, its seasons and its reward line in its own table but
-        // the client reads all three from one response.
         auto challengeFloors = [&](const char* file, ChallengeKind kind) {
             for (const json* row : table(file)) {
                 uint32_t id = u32(*row, "ID");
@@ -864,8 +826,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
                 ChallengeInfo info;
                 info.id = id;
                 info.groupId = u32(*row, "GroupID");
-                // The beta dumps put all three modes in ChallengeMazeConfig; the season
-                // number says which one a floor belongs to.
                 info.kind = kindOfGroup(info.groupId, kind);
                 info.floor = u32(*row, "Floor");
                 info.stageNum = u32(*row, "StageNum", 1);
@@ -874,9 +834,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
                 info.mazeBuffId = u32(*row, "MazeBuffID");
                 info.roundLimit = u32(*row, "ChallengeCountDown");
                 info.targetIds = u32List(*row, "ChallengeTargetID");
-                // Two halves, each its own scene group and its own set of monsters.
-                // ConfigList names the placeholder in the dump, NpcMonsterIDList what
-                // really stands there and EventIDList the fight it starts.
                 for (uint32_t half = 0; half < 2; ++half) {
                     std::string suffix = std::to_string(half + 1);
                     ChallengeStage& stage = info.stages[half];
@@ -899,8 +856,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
         challengeFloors("ChallengeStoryMazeConfig.json", ChallengeKind::Story);
         challengeFloors("ChallengeBossMazeConfig.json", ChallengeKind::Boss);
 
-        // The third node, beta-only so far. GNOOAGPBNLD is the floor-wide cycle limit;
-        // only the Memory rows carry one.
         for (const json* row : table("ChallengeMazeTierceConfig.json")) {
             uint32_t id = u32(*row, "ID");
             if (id == 0 || challengeTierces_.count(id) != 0) continue;
@@ -924,7 +879,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
             if (info.preChallengeId != 0) challengeTierces_.emplace(id, std::move(info));
         }
 
-        // Pure Fiction keeps its turn limit and its score targets one table over.
         for (const json* row : table("ChallengeStoryMazeExtra.json")) {
             uint32_t id = u32(*row, "ID");
             if (id == 0) continue;
@@ -960,7 +914,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
         challengeTargets("ChallengeStoryTargetConfig.json");
         challengeTargets("ChallengeBossTargetConfig.json");
 
-        // GroupID here is the reward line's own id, not a season's.
         auto challengeRewards = [&](const char* file) {
             for (const json* row : table(file)) {
                 uint32_t line = u32(*row, "GroupID");
@@ -976,10 +929,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
         challengeRewards("ChallengeStoryRewardLine.json");
         challengeRewards("ChallengeBossRewardLine.json");
 
-        // Anomaly Arbitration. Only the beta dump places the fights -- production rows
-        // have no arena columns -- so a later source fills what an earlier one left
-        // empty rather than losing the row to it. The last entry of each list is the
-        // encounter itself.
         for (const json* row : table("ChallengePeakConfig.json")) {
             uint32_t id = u32(*row, "ID");
             if (id == 0) continue;
@@ -1064,8 +1013,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
         }
     }
 
-    // Merged across sources like every other table -- stable_sort so the earlier source
-    // still wins the id, and the client gets the floors in order.
     auto sortById = [](auto& rows) {
         std::stable_sort(rows.begin(), rows.end(),
                          [](const auto& a, const auto& b) { return a.id < b.id; });
@@ -1075,8 +1022,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
     };
     sortById(challenges_);
     sortById(challengeGroups_);
-    // A season the group tables don't have yet (the beta dumps carry floors only) takes
-    // the reward line of the newest season of its mode; every season of a mode shares one.
     std::vector<ChallengeGroupInfo> added;
     for (const ChallengeInfo& floor : challenges_) {
         if (floor.groupId == 0 || findById(challengeGroups_, floor.groupId) != nullptr) continue;
@@ -1097,11 +1042,9 @@ bool Tables::load(const std::vector<std::string>& sources) {
     sortById(peakGroups_);
     sortById(gachaPools_);
 
-    // The defaults are GachaTypeBasicInfo's own numbers, for when the table is missing.
     if (auto it = upChances.find("AvatarUp"); it != upChances.end()) avatarUpChance_ = it->second;
     if (auto it = upChances.find("WeaponUp"); it != upChances.end()) weaponUpChance_ = it->second;
     for (GachaPool& pool : gachaPools_) pool.upChance = gachaUpChance(pool.type);
-    // A featured 5* the tables do not have cannot be drawn.
     std::erase_if(gachaPools_, [&](const GachaPool& pool) {
         if (pool.type == GachaType::AvatarUp) {
             const AvatarInfo* info = avatar(pool.featured);
@@ -1114,7 +1057,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
         return false;
     });
 
-    // Each fight learns its season, and plants its one monster over the arena's marker.
     for (const PeakGroupInfo& group : peakGroups_) {
         for (uint32_t id : group.mobIds) {
             if (auto it = peaks_.find(id); it != peaks_.end()) it->second.groupId = group.id;
@@ -1128,8 +1070,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
         }
     }
 
-    // Pure Fiction floors the extra table doesn't reach yet borrow the newest season's
-    // extras for the same floor number; they have been identical every season so far.
     std::unordered_map<uint32_t, const ChallengeExtra*> byFloor;
     for (const ChallengeInfo& floor : challenges_) {
         auto extra = challengeExtras_.find(floor.id);
@@ -1153,7 +1093,7 @@ bool Tables::load(const std::vector<std::string>& sources) {
 
     loaded_ = !avatars_.empty() && !stages_.empty();
     if (!loaded_) {
-        logging::warn("data", "no game tables loaded -- check paths.data_sources in config.json");
+        logging::warn("data", "no game tables loaded");
         return false;
     }
     logging::info("data",
@@ -1172,7 +1112,6 @@ bool Tables::load(const std::vector<std::string>& sources) {
                   mainMissions_.size(), tutorials_.size(), tutorialGuides_.size(),
                   quests_.size());
 
-    // Shelves list their goods; done once every source has had its say.
     for (auto& [shopId, shop] : shops_) shop.goods.clear();
     for (const auto& [goodsId, goods] : goods_) {
         if (auto shop = shops_.find(goods.shopId); shop != shops_.end()) shop->second.goods.push_back(goodsId);
@@ -1211,5 +1150,4 @@ const std::vector<MessageGroupInfo>* Tables::messageGroups(uint32_t contactId) c
     auto it = messageGroups_.find(contactId);
     return it == messageGroups_.end() ? nullptr : &it->second;
 }
-
-}  // namespace data
+}

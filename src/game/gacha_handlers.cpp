@@ -17,12 +17,9 @@
 
 namespace game {
 namespace {
-
-constexpr int64_t kLimitedEndTime = 4102416000;  // 2100-01-01
-// Character pools carry this in item_detail_list.
+constexpr int64_t kLimitedEndTime = 4102416000;
 constexpr uint32_t kAvatarPoolDetail = 11;
 
-// Always claimed: nothing is granted, so the 300-pull pick has nothing to pay out.
 proto::GachaCeiling standardCeiling(const Player* player) {
     const data::StandardGacha& standard = data::Tables::get().standardGacha();
     proto::GachaCeiling ceiling;
@@ -74,7 +71,7 @@ void onDoGacha(net::Session& session, const proto::DoGachaCsReq& req) {
     } else {
         GachaItemPools items = gachaItemPools(tables);
         if (!items.complete()) {
-            logging::warn("game", "warp {} has an empty item pool, check the tables", pool->id);
+            logging::warn("game", "warp {} has an empty item pool", pool->id);
             rsp.retcode = fail(proto::Retcode::RET_GACHA_NOT_SUPPORT);
         } else {
             uint32_t featured = core::Config::get().gameplay.standardWarpFeatured;
@@ -122,15 +119,13 @@ void onExchangeGachaCeiling(net::Session& session, const proto::ExchangeGachaCei
     session.send(cmd::ExchangeGachaCeilingScRsp, rsp);
 }
 
-// A lost 50/50 always draws from the standard seven, so a custom pick is refused.
 void onSetGachaDecideItem(net::Session& session, const proto::SetGachaDecideItemCsReq&) {
     proto::SetGachaDecideItemScRsp rsp;
     rsp.retcode = fail(proto::Retcode::RET_GACHA_NOT_SUPPORT);
     rsp.NBLOJLDLBEB.emplace();
     session.send(cmd::SetGachaDecideItemScRsp, rsp);
 }
-
-}  // namespace
+}
 
 void registerGachaHandlers() {
     net::on<proto::GetGachaInfoCsReq>(cmd::GetGachaInfoCsReq, onGetGachaInfo);
@@ -139,5 +134,4 @@ void registerGachaHandlers() {
     net::on<proto::ExchangeGachaCeilingCsReq>(cmd::ExchangeGachaCeilingCsReq, onExchangeGachaCeiling);
     net::on<proto::SetGachaDecideItemCsReq>(cmd::SetGachaDecideItemCsReq, onSetGachaDecideItem);
 }
-
-}  // namespace game
+}

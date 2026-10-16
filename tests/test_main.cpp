@@ -1,4 +1,3 @@
-// Small assert-based tests; the wire codec is hand written so it gets the most cover.
 #include <cstdio>
 #include <string>
 #include <string_view>
@@ -14,14 +13,11 @@
 #include "tests/harness.h"
 
 namespace {
-
 int g_failures = 0;
 int g_checks = 0;
-
-}  // namespace
+}
 
 namespace testing {
-
 void check(bool ok, const char* what) {
     ++g_checks;
     if (!ok) {
@@ -32,11 +28,9 @@ void check(bool ok, const char* what) {
 
 int failures() { return g_failures; }
 int checks() { return g_checks; }
-
-}  // namespace testing
+}
 
 namespace {
-
 using testing::check;
 
 void testVarint() {
@@ -108,7 +102,6 @@ void testMessageRoundTrip() {
     check(back.basic_info->level == 70, "level survives");
     check(back.basic_info->hcoin == 999999, "hcoin survives");
 
-    // proto3 skips default values, so an all-default message is zero bytes.
     proto::PlayerLoginFinishScRsp empty;
     check(empty.serialize().empty(), "defaults are not encoded");
 }
@@ -167,14 +160,10 @@ void testCmdIds() {
 }
 
 void testLineupCmdIds() {
-    // The two replies are easy to swap: answering a join on the replace id leaves the
-    // party UI waiting forever. 4.6.51 has them at 771 and 715.
     check(cmd::JoinLineupScRsp == 771, "JoinLineupScRsp is 771");
     check(cmd::ReplaceLineupScRsp == 715, "ReplaceLineupScRsp is 715");
     check(cmd::name(771) == "JoinLineupScRsp", "771 names itself");
     check(cmd::name(715) == "ReplaceLineupScRsp", "715 names itself");
-    // The generic fallback derives the response name from the request name, so
-    // ReplaceLineupCsReq now resolves even without a handler.
     check(cmd::id("ReplaceLineupScRsp") == 715, "the reverse lookup agrees");
     check(cmd::id("JoinLineupScRsp") == 771, "and for the join");
 }
@@ -185,18 +174,12 @@ void testIdleTimeout() {
     check(!net::isIdle(61000, 1000, kTimeout), "exactly the timeout is not idle yet");
     check(net::isIdle(61001, 1000, kTimeout), "past the timeout is idle");
 
-    // The updater thread captures `now` and then walks the session list, so the receive
-    // thread can move `last` past it. Subtracting first underflows to ~1.8e19 and drops
-    // every live session mid-login, which is what "disconnected (idle timeout)" 156 ms
-    // into a session turned out to be.
     check(!net::isIdle(1000, 1001, kTimeout), "activity newer than now is not idle");
     check(!net::isIdle(0, 1, kTimeout), "and it cannot underflow at zero");
     check(!net::isIdle(1000, 0xFFFFFFFFFFFFFFFFull, kTimeout), "nor at the top of the range");
 }
 
 void testFillPresence() {
-    // An absent sub-message and a present-but-empty one are different on the wire, and
-    // the client throws on the former. fill() is what makes the difference.
     proto::GetCurBattleInfoScRsp bare;
     check(bare.serialize().empty(), "an unfilled response is zero bytes");
     check(!bare.battle_info, "and its sub-message is absent");
@@ -213,12 +196,10 @@ void testFillPresence() {
     check(static_cast<bool>(back.battle_info), "and the sub-message survives as present");
     check(back.battle_info->battle_id == 0, "still carrying nothing");
 
-    // Depth is honoured, so filling cannot walk a recursive type forever.
     proto::GetCurBattleInfoScRsp zero;
     zero.fill(0);
     check(!zero.battle_info, "depth 0 fills nothing");
 
-    // One level down: SceneBattleInfo's own sub-messages appear only at depth 2.
     proto::GetCurBattleInfoScRsp deep;
     deep.fill(2);
     check(deep.battle_info && static_cast<bool>(deep.battle_info->battle_action_event_id),
@@ -228,14 +209,12 @@ void testFillPresence() {
     check(shallow.battle_info && !shallow.battle_info->battle_action_event_id,
           "depth 1 stops at the first");
 
-    // The one that was disconnecting the session.
     proto::GetRogueHandbookDataScRsp handbook;
     handbook.fill(2);
     check(!handbook.serialize().empty(), "the rogue handbook reply is not empty");
 }
 
 void testLargeMessage() {
-    // Exercises the length back-patch for payloads over 127 bytes.
     proto::PlayerLoginScRsp rsp;
     rsp.basic_info.emplace().nickname = std::string(5000, 'x');
     std::string bytes = rsp.serialize();
@@ -245,8 +224,6 @@ void testLargeMessage() {
 }
 
 void testAgainstProtoc() {
-    // Bytes produced by google protobuf for BattleBuff; covers packed repeated and a
-    // string->float map, the two shapes the generator is most likely to get wrong.
     static const char kBytes[] =
         "\x08\xb0\x85\x3d\x10\x01\x18\xff\xff\xff\xff\x0f\x20\xff\xff\xff\xff\x0f\x2a\x05\x00"
         "\x01\x02\xac\x02\x32\x0c\x0a\x05\x52\x61\x74\x69\x6f\x15\x00\x00\x00\x3f\x32\x11\x0a"
@@ -265,7 +242,6 @@ void testAgainstProtoc() {
     check(buff.dynamic_values["SkillIndex"] == 1.0f, "protoc map value");
     check(buff.dynamic_values["Ratio"] == 0.5f, "protoc map second value");
 
-    // Re-encoding must produce the same wire bytes (map order is sorted either way).
     std::string again = buff.serialize();
     check(again.size() == size, "re-encoded size matches protoc");
     check(again == std::string(kBytes, size), "re-encoded bytes match protoc");
@@ -319,7 +295,6 @@ void testSafeWrite() {
     check(util::readFile(path, &ok) == "second, and longer" && ok, "with the new content whole");
     check(!util::fileExists(path + ".tmp"), "leaving no temp file behind");
 
-    // Queued writes: the newest one for a path wins, and flush waits for it to land.
     const std::string queued = "build/test-queued-write.json";
     files::writeLater(queued, "older");
     files::writeLater(queued, "newest");
@@ -328,8 +303,7 @@ void testSafeWrite() {
     files::flush();
     check(true, "flushing an empty queue returns");
 }
-
-}  // namespace
+}
 
 int main() {
     testVarint();

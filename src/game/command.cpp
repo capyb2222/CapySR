@@ -16,7 +16,6 @@
 
 namespace game::command {
 namespace {
-
 using Args = std::vector<std::string_view>;
 using Reply = std::vector<std::string>;
 
@@ -32,7 +31,6 @@ Args split(std::string_view line) {
     return out;
 }
 
-// Parses a whole number, or nothing at all: a command must not act on a half-read id.
 bool number(std::string_view text, uint32_t& out) {
     if (text.empty()) return false;
     uint32_t value = 0;
@@ -115,7 +113,6 @@ Reply onWhere(net::Session&, Player& player, const Args&) {
                 std::to_string(pos.z / 1000)};
 }
 
-// The chat box goes with the rest of the UI, so hiding always comes back on its own.
 constexpr uint32_t kHideUiDefaultSec = 30;
 constexpr uint32_t kHideUiMaxSec = 600;
 
@@ -145,15 +142,14 @@ struct Command {
 const Command kCommands[] = {
     {{"help", "", "this list"}, onHelp},
     {{"give", "<item id> [count]", "put items in the bag"}, onGive},
-    {{"refill", "", "Trailblaze Power back to full"}, onRefill},
-    {{"unstuck", "", "end whatever the client is waiting on and redraw the scene"}, onUnstuck},
+    {{"refill", "", "refill Trailblaze Power"}, onRefill},
+    {{"unstuck", "", "unstick the client"}, onUnstuck},
     {{"tp", "<entrance id>", "move to an entrance"}, onTp},
-    {{"where", "", "uid, world level and where you are standing"}, onWhere},
-    {{"hideui", "[seconds]", "hide the UI for a while (30s by default) to take screenshots"}, onHideUi},
+    {{"where", "", "show your position"}, onWhere},
+    {{"hideui", "[seconds]", "hide the UI (default 30s)"}, onHideUi},
     {{"showui", "", "bring the UI back early"}, onShowUi},
 };
-
-}  // namespace
+}
 
 const std::vector<Entry>& list() {
     static const std::vector<Entry> entries = [] {
@@ -181,5 +177,4 @@ std::vector<std::string> run(net::Session& session, std::string_view line) {
     }
     return {"no command /" + std::string(name) + ", type /help for the list"};
 }
-
-}  // namespace game::command
+}

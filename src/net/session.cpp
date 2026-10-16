@@ -15,11 +15,9 @@
 
 namespace net {
 namespace {
-
 constexpr uint64_t kIdleTimeoutMs = 60000;
 constexpr uint64_t kEmptyReplyQuietMs = 1000;
-
-}  // namespace
+}
 
 Session::Session(Gateway& gateway, uint32_t conv, uint32_t token, UdpAddress remote)
     : gateway_(gateway), conv_(conv), token_(token), remote_(remote) {
@@ -94,24 +92,20 @@ void Session::dispatch(const Packet& packet) {
         return;
     }
 
-    // Unhandled request: answer with an empty response of the matching name so the
-    // client's pending request completes instead of hanging.
     std::string name = cmd::name(packet.cmdId);
     size_t pos = name.find("CsReq");
     if (pos == std::string::npos) {
         if (logIt) logging::debug("net", "ignored {}", name);
         return;
     }
-    // An explicit mapping wins: some responses were never named after their request.
     uint16_t rspId = handlers.aliasFor(packet.cmdId);
     if (rspId == 0) rspId = cmd::id(name.substr(0, pos) + "ScRsp");
     if (rspId == 0) {
-        logging::warn("net", "{} has no response id -- the client will wait on it", name);
+        logging::warn("net", "{} has no response id", name);
         return;
     }
     if (!handlers.isEmptyReply(packet.cmdId)) {
         logging::trace("net", "{} is unimplemented, replying empty", name);
-        // A login fires dozens of these; they go out as one line once they stop.
         if (logging::enabled(logging::Level::Debug)) {
             ++emptyReplyCount_;
             if (std::find(emptyReplies_.begin(), emptyReplies_.end(), name) == emptyReplies_.end()) {
@@ -129,7 +123,7 @@ void Session::sendRaw(uint16_t cmdId, std::string_view body) {
 
     std::string packet = encodePacket(cmdId, {}, body);
     if (packet.size() > kMaxKcpMessage) {
-        logging::error("net", "dropping {} ({} bytes): over the {} byte kcp message limit",
+        logging::error("net", "dropping {} ({} bytes): over {} bytes",
                    cmd::name(cmdId), packet.size(), kMaxKcpMessage);
         return;
     }
@@ -149,11 +143,6 @@ void Session::dropOtherLogins(uint32_t uid) { gateway_.dropOthers(*this, uid); }
 
 void Session::flushOutbound() {
     if (!kcp_) return;
-    // ikcp_flush stamps every segment from kcp->current, and only ikcp_update ever
-    // sets it. Flushing on its own leaves current at 0 for a brand new session, so the
-    // first update stamps the whole backlog as long overdue, retransmits it and
-    // computes a nonsense rtt from ts == 0 -- which shows up as the client dropping the
-    // session at an unpredictable point. Update first, then flush for immediacy.
     ikcp_update(kcp_, static_cast<uint32_t>(util::nowMs()));
     ikcp_flush(kcp_);
 }
@@ -197,7 +186,7 @@ void Session::flushEmptyReplies() {
     if (emptyReplies_.size() > kNamed) {
         names += std::format(" and {} more", emptyReplies_.size() - kNamed);
     }
-    logging::debug("net", "{} unimplemented request{} answered empty ({}); log level trace names each",
+    logging::debug("net", "{} unimplemented request{} answered empty ({})",
                    emptyReplyCount_, emptyReplyCount_ == 1 ? "" : "s", names);
     emptyReplies_.clear();
     emptyReplyCount_ = 0;
@@ -212,9 +201,6 @@ void Session::close() {
     if (state_ == SessionState::Closed) return;
     state_ = SessionState::Closed;
     if (emptyReplyCount_ != 0) flushEmptyReplies();
-    // The periodic save is throttled, so the last few seconds of walking would be
-    // lost without this.
     if (player_) player_->saveNow();
 }
-
-}  // namespace net
+}

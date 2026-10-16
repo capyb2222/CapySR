@@ -16,19 +16,13 @@
 
 namespace game {
 namespace {
-
-// World 100 is the Express interior, which the client only accepts as 501.
 uint32_t fixWorldId(uint32_t worldId) { return worldId == 100 ? 501u : worldId; }
 
-// A floor's saved values as the client should see them. The Currency Wars console is a
-// client-side group behind flags its intro mission raises; that mission is reported
-// finished, so the flags go out raised too.
 std::map<std::string, int32_t> savedValuesOf(const data::ResFloor& floor) {
     std::map<std::string, int32_t> values = floor.savedValues;
     auto console = values.find("FSV_370GridFight");
     if (console != values.end() && data::GridFight::get().loaded()) {
         console->second = 2;
-        // The beta's floor defines this one too and logs an error when it is absent.
         values.emplace("FSV_470GridFight", 0);
     }
     return values;
@@ -48,8 +42,7 @@ proto::MotionInfo motionOf(const data::ResVector& pos, const data::ResVector& ro
     out.rot.emplace() = toVector(rot);
     return out;
 }
-
-}  // namespace
+}
 
 void SceneState::reset() {
     entities_.clear();
@@ -93,13 +86,11 @@ proto::MotionInfo toMotion(const Position& position) {
     pos.x = position.x;
     pos.y = position.y;
     pos.z = position.z;
-    // Only the yaw matters; the client ignores pitch and roll for the party.
     out.rot.emplace().y = position.rotY;
     return out;
 }
 
 namespace scene {
-
 proto::LineupInfo lineupInfo(const Player& player, uint32_t index) {
     const LineupBook& book = player.lineups();
     const Squad& squad = book.squad(index);
@@ -169,8 +160,6 @@ proto::SceneEntityGroupInfo actorGroup(Player& player, const Position& at,
         info.motion = motion;
         auto& actor = info.actor.emplace();
         actor.avatar_type = proto::AvatarType::AvatarType_AvatarFormalType;
-        // The base id, not the path: the client picks the model from the
-        // cur_multi_path_avatar_type it already got with GetAvatarData.
         actor.base_avatar_id = avatarId;
         actor.uid = player.uid();
         group.entity_list.push_back(std::move(info));
@@ -183,21 +172,16 @@ bool load(Player& player, uint32_t entryId, uint32_t teleportId, bool commit,
           proto::SceneInfo& out, const ChallengeArena* arena) {
     const data::ResFloor* floor = data::SceneRes::get().byEntry(entryId);
     if (floor == nullptr) {
-        logging::warn("scene", "entry {} is not in the scene dump", entryId);
+        logging::warn("scene", "entry {} not found", entryId);
         return false;
     }
 
-    // Entering a scene lands on an anchor; only re-reading the one you are standing in
-    // keeps your coordinates. The teleport the client named wins, then the
-    // entrance's own anchor, then any pad on the floor.
     Position spawn = player.position();
     const data::ResTeleport* anchor = teleportId != 0 ? floor->teleport(teleportId) : nullptr;
     if (teleportId != 0 && anchor == nullptr) {
-        logging::warn("scene", "entry {} has no teleport {}, landing on its entrance", entryId,
+        logging::warn("scene", "entry {} has no teleport {}", entryId,
                       teleportId);
     }
-    // A request to go somewhere always moves the player, even on this floor: the guide's
-    // Go buttons name an entrance of the map you may already be in.
     if (anchor == nullptr &&
         (commit || teleportId != 0 || floor->floorId != player.location().floorId)) {
         const data::EntranceInfo* entrance = data::Tables::get().entrance(entryId);
@@ -225,7 +209,6 @@ bool load(Player& player, uint32_t entryId, uint32_t teleportId, bool commit,
     scene.game_mode_type = floor->planeType;
     scene.world_id = fixWorldId(floor->worldId);
     scene.lighten_section_list = floor->sections;
-    // An arena team is led from its first slot.
     bool arenaTeam = arena != nullptr && arena->party != nullptr;
     scene.leader_entity_id =
         arenaTeam ? 1 : player.lineups().leaderSlot(player.lineups().curIndex()) + 1;
@@ -234,7 +217,6 @@ bool load(Player& player, uint32_t entryId, uint32_t teleportId, bool commit,
 
     auto& missions = scene.scene_mission_info.emplace();
 
-    // The registry is rebuilt from scratch: ids from the old scene are meaningless.
     SceneState& state = player.sceneState();
     state.reset();
 
@@ -267,10 +249,7 @@ bool load(Player& player, uint32_t entryId, uint32_t teleportId, bool commit,
         }
 
         for (const data::ResNpc& npc : group.npcs) {
-            // Nobody is standing around in an arena.
             if (arena != nullptr) break;
-            // A party member also standing around as an npc would show up twice, and
-            // the same npc id is often placed in several groups of one floor.
             if (std::find(party.begin(), party.end(), npc.npcId) != party.end()) continue;
             if (std::find(loadedNpcs.begin(), loadedNpcs.end(), npc.npcId) != loadedNpcs.end()) {
                 continue;
@@ -295,8 +274,6 @@ bool load(Player& player, uint32_t entryId, uint32_t teleportId, bool commit,
         }
 
         for (const data::ResMonster& monster : group.monsters) {
-            // In an arena the dump's monster is only a marker: the maze config decides
-            // which of them are there at all, and what each one really is.
             const data::ChallengeMonster* planted = nullptr;
             if (arena != nullptr) {
                 if (group.groupId != arena->mazeGroupId || arena->monsters == nullptr) continue;
@@ -313,7 +290,6 @@ bool load(Player& player, uint32_t entryId, uint32_t teleportId, bool commit,
             entity.kind = EntityKind::Monster;
             entity.configId = planted != nullptr ? planted->npcMonsterId : monster.monsterId;
             entity.eventId = planted != nullptr ? planted->eventId : monster.eventId;
-            // Challenge events are not in PlaneEvent, so the event id is the stage id.
             entity.stageId = planted != nullptr ? planted->eventId : 0;
             state.add(entity);
 
@@ -333,7 +309,6 @@ bool load(Player& player, uint32_t entryId, uint32_t teleportId, bool commit,
         const core::GameplayConfig& gameplay = core::Config::get().gameplay;
         for (uint32_t mission : group.finishedMainMissions) {
             if (gameplay.missionSkipped(mission)) continue;
-            // The dump comes from production data, which has missions this client does not.
             if (!data::Tables::get().knowsMainMission(mission)) continue;
             missions.finished_main_mission_id_list.push_back(mission);
         }
@@ -345,14 +320,10 @@ bool load(Player& player, uint32_t entryId, uint32_t teleportId, bool commit,
             missions.sub_mission_status_list.push_back(entry);
         }
 
-        // An empty group still costs the client a load, so skip the ones that hold
-        // nothing but anchors.
         if (groupInfo.entity_list.empty()) continue;
         scene.entity_group_list.push_back(std::move(groupInfo));
     }
 
-    // The party is group 0; its entity ids are slot + 1, which is what
-    // SceneCastSkill and leader_entity_id refer to.
     scene.entity_group_list.push_back(arenaTeam ? actorGroup(player, spawn, *arena->party)
                                                 : actorGroup(player, spawn));
 
@@ -364,7 +335,6 @@ proto::SceneMapInfo mapInfo(const Player& player, uint32_t floorId) {
     proto::SceneMapInfo info;
     info.floor_id = floorId;
     info.scene_identifier.emplace().floor_id = floorId;
-    // Chest counters the map screen expects; without them the legend is blank.
     for (proto::ChestType type : {proto::ChestType::MAP_INFO_CHEST_TYPE_NORMAL,
                                   proto::ChestType::MAP_INFO_CHEST_TYPE_CHALLENGE,
                                   proto::ChestType::MAP_INFO_CHEST_TYPE_PUZZLE}) {
@@ -400,6 +370,5 @@ proto::SceneMapInfo mapInfo(const Player& player, uint32_t floorId) {
     }
     return info;
 }
-
-}  // namespace scene
-}  // namespace game
+}
+}

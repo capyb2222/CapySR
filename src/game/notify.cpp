@@ -10,9 +10,7 @@
 
 namespace game {
 namespace notify {
-
 void lineupChanged(net::Session& session, Player& player) {
-    // Rebuild the actor entities: the party changed, so the models in the world did.
     player.sceneState().removeKind(EntityKind::Actor);
     proto::SceneEntityGroupInfo actors = scene::actorGroup(player, player.position());
 
@@ -72,8 +70,6 @@ void monstersRemoved(net::Session& session, Player& player,
 
     proto::SceneGroupRefreshScNotify refresh;
     refresh.floor_id = player.location().floorId;
-    // Grouped by the scene group each monster belonged to, which is how the client
-    // matches the delete against what it has loaded.
     std::vector<uint32_t> groups;
     for (uint32_t entityId : entityIds) {
         const SceneEntity* entity = player.sceneState().find(entityId);
@@ -85,8 +81,6 @@ void monstersRemoved(net::Session& session, Player& player,
     for (uint32_t groupId : groups) {
         auto& group = refresh.group_refresh_list.emplace_back();
         group.group_id = groupId;
-        // Deletes go out as type 3. LOADED sends the client down a legacy path that
-        // throws, leaving the monster alive on its side but gone from ours.
         group.refresh_type = proto::SceneGroupRefreshType::SCENE_GROUP_REFRESH_TYPE_AFIBFMAFNCC;
         for (uint32_t entityId : entityIds) {
             const SceneEntity* entity = player.sceneState().find(entityId);
@@ -101,6 +95,5 @@ void monstersRemoved(net::Session& session, Player& player,
     session.send(cmd::SceneGroupRefreshScNotify, refresh);
     for (uint32_t entityId : entityIds) player.sceneState().remove(entityId);
 }
-
-}  // namespace notify
-}  // namespace game
+}
+}

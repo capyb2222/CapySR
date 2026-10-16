@@ -11,7 +11,6 @@ using json = nlohmann::json;
 
 namespace core {
 namespace {
-
 template <class T>
 void pick(const json& j, const char* key, T& out) {
     auto it = j.find(key);
@@ -31,8 +30,7 @@ void readEndpoint(const json& j, const char* key, EndpointConfig& ep) {
     pick(*it, "port", ep.port);
     pick(*it, "public_host", ep.publicHost);
 }
-
-}  // namespace
+}
 
 Config& Config::get() {
     static Config instance;
@@ -43,8 +41,6 @@ bool Config::load(const std::string& path) {
     bool ok = false;
     std::string text = util::readFile(path, &ok);
     if (!ok) {
-        // Naming the directory it looked in is the difference between a one-line fix
-        // and an afternoon: every path below is relative to it.
         std::error_code ec;
         logging::warn("config", "{} not found under {}, using defaults", path,
                       std::filesystem::current_path(ec).string());
@@ -106,7 +102,6 @@ bool Config::load(const std::string& path) {
         pick(*it, "main_character", gameplay.mainCharacter);
         pick(*it, "march_type", gameplay.marchType);
         pick(*it, "skip_missions", gameplay.skipMissions);
-        // Each entry is a pool id, or {"id": pool, "featured": 5* id}.
         if (auto pools = it->find("limited_warp_pools"); pools != it->end() && pools->is_array()) {
             gameplay.limitedWarpPools.clear();
             for (const json& entry : *pools) {
@@ -128,5 +123,4 @@ bool Config::load(const std::string& path) {
     }
     return true;
 }
-
-}  // namespace core
+}

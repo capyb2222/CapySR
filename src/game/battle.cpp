@@ -11,7 +11,6 @@
 
 namespace game {
 namespace {
-
 constexpr uint32_t kAllWaves = 0xFFFFFFFFu;
 constexpr uint32_t kNoOwner = 0xFFFFFFFFu;
 constexpr uint32_t kAmbushBuffId = 1000102;
@@ -19,10 +18,8 @@ constexpr uint32_t kIgnoreWeaknessBuffId = 1000119;
 constexpr uint32_t kLeaderCheckBuffId = 1000121;
 constexpr uint32_t kInvasionAttackBuffBase = 3034000;
 constexpr uint32_t kInvasionSupportBuffBase = 3034010;
-// A relic to hang the srtools stat overrides on when an avatar wears none.
 constexpr uint32_t kPlaceholderRelicId = 61011;
 
-// These are cast by whoever is leading, not by the avatar that brought them.
 bool ownedByLeader(uint32_t buffId) {
     return buffId == 141202 || buffId == 141403 || buffId == kLeaderCheckBuffId;
 }
@@ -42,7 +39,6 @@ void addWave(proto::SceneBattleInfo& info, uint32_t stageId,
     proto::SceneMonsterWave wave;
     wave.battle_wave_id = static_cast<uint32_t>(info.monster_wave_list.size()) + 1;
     wave.battle_stage_id = stageId;
-    // Left empty for a real stage: the client reads the level off StageConfig itself.
     auto& param = wave.monster_param.emplace();
     param.level = level;
     for (uint32_t id : monsterIds) {
@@ -58,13 +54,9 @@ bool useSrToolsBattle(const BattleConfig& config, bool allowOverride) {
     const std::string& source = core::Config::get().gameplay.battleSource;
     if (source == "stage") return false;
     if (source == "srtools") return true;
-    return allowOverride;  // "auto": the calyx only
+    return allowOverride;
 }
 
-// Battle types that need a win condition of their own, or the client hangs on the
-// last turn with nothing to settle. `targets` is Pure Fiction's per-wave score targets
-// when the caller knows them (a real floor does, a srtools build does not), and
-// `progress` is the score already banked in the first half.
 void addBattleTargets(proto::SceneBattleInfo& info, const std::string& battleType,
                       const std::vector<uint32_t>& targets, uint32_t progress) {
     auto target = [&](uint32_t key, uint32_t id) {
@@ -85,8 +77,6 @@ void addBattleTargets(proto::SceneBattleInfo& info, const std::string& battleTyp
     } else if (battleType == "AS") {
         target(1, 90005);
     } else if (battleType == "AA") {
-        // Every slot present; the fight's own targets go in the fifth, each with the
-        // ceiling it is judged against.
         for (uint32_t key = 1; key <= 4; ++key) info.battle_target_info[key];
         for (uint32_t id : targets) {
             const data::BattleTargetInfo* config = data::Tables::get().battleTarget(id);
@@ -125,11 +115,9 @@ void applyCustomStats(proto::SceneBattleInfo& info, const std::vector<SubAffix>&
         }
     }
 }
-
-}  // namespace
+}
 
 namespace battle {
-
 proto::SceneBattleInfo create(Player& player, const BattleRequest& request) {
     const data::Tables& tables = data::Tables::get();
     Roster roster = player.roster();
@@ -141,10 +129,8 @@ proto::SceneBattleInfo create(Player& player, const BattleRequest& request) {
     info.world_level = player.worldLevel();
     info.logic_random_seed = util::randomU32();
 
-    // ---- who is fighting ------------------------------------------------------
     std::vector<uint32_t> party = book.curMembers();
     if (!request.party.empty()) {
-        // A challenge brings its own team, and it is not the one on the overworld.
         party = request.party;
     } else if (!config.customLineup.empty()) {
         party.clear();
@@ -174,12 +160,10 @@ proto::SceneBattleInfo create(Player& player, const BattleRequest& request) {
         if (ownedByLeader(buff.id)) buff.owner_index = leaderIndex;
     }
 
-    // ---- what they are fighting ----------------------------------------------
     bool srtools = useSrToolsBattle(config, request.allowSrToolsOverride);
     if (srtools) {
         info.stage_id = config.stageId;
         info.rounds_limit = config.cycleCount;
-        // A calyx sweep buys several runs, one fight each, so the build's waves repeat.
         for (uint32_t run = 0; run < std::max(1u, request.wave); ++run) {
             for (const std::vector<BattleMonster>& wave : config.waves) {
                 std::vector<uint32_t> ids;
@@ -207,7 +191,6 @@ proto::SceneBattleInfo create(Player& player, const BattleRequest& request) {
             bar.max_sp = 10000;
         }
     } else if (!request.stageIds.empty()) {
-        // A named stage, or several of them for a multi-run calyx.
         info.stage_id = request.stageIds.front();
         for (uint32_t stageId : request.stageIds) {
             const data::StageInfo* stage = tables.stage(stageId);
@@ -218,13 +201,9 @@ proto::SceneBattleInfo create(Player& player, const BattleRequest& request) {
             for (const std::vector<uint32_t>& wave : stage->waves) addWave(info, stageId, wave, 0);
         }
     } else {
-        // Overworld: each monster's PlaneEvent names its stage at this world level,
-        // and every monster the swing connected with chains on as further waves.
         for (uint32_t entityId : request.monsterEntityIds) {
             const SceneEntity* entity = player.sceneState().find(entityId);
             if (entity == nullptr || entity->kind != EntityKind::Monster) continue;
-            // A challenge monster carries its stage outright; an overworld one has to
-            // go through PlaneEvent at the player's world level.
             uint32_t monsterStage =
                 entity->stageId != 0 ? entity->stageId
                                      : tables.stageForEvent(entity->eventId, player.worldLevel());
@@ -236,13 +215,11 @@ proto::SceneBattleInfo create(Player& player, const BattleRequest& request) {
                     addWave(info, monsterStage, wave, 0);
                 }
             } else {
-                // No stage for this event: fight the model that is standing there.
                 addWave(info, monsterStage, {entity->configId}, 0);
             }
         }
     }
 
-    // ---- what the floor itself brings ----------------------------------------
     if (request.roundsLimit != 0) info.rounds_limit = request.roundsLimit;
     for (uint32_t buffId : {request.mazeBuffId, request.stageBuffId}) {
         if (buffId != 0) info.buff_list.push_back(makeBuff(buffId, 1, kNoOwner));
@@ -250,8 +227,6 @@ proto::SceneBattleInfo create(Player& player, const BattleRequest& request) {
     for (uint32_t buffId : request.floorBuffIds) {
         if (buffId != 0) info.buff_list.push_back(makeBuff(buffId, 1, kNoOwner));
     }
-    // Voracity Corrosion: the stage's invasion comes as an attack and a support buff,
-    // both held by the leader.
     if (uint32_t invasion = tables.stageInvasion(info.stage_id)) {
         for (uint32_t base : {kInvasionAttackBuffBase, kInvasionSupportBuffBase}) {
             proto::BattleBuff buff = makeBuff(base + invasion, 1, leaderIndex);
@@ -264,7 +239,6 @@ proto::SceneBattleInfo create(Player& player, const BattleRequest& request) {
         addBattleTargets(info, request.battleType, request.battleTargetIds, request.scoreSoFar);
     }
 
-    // ---- entry buffs ----------------------------------------------------------
     uint32_t casterAvatar = roster.resolvePath(party[leaderIndex]);
     const data::AvatarInfo* casterInfo = tables.avatar(casterAvatar);
     bool ignoresWeakness = false;
@@ -274,12 +248,10 @@ proto::SceneBattleInfo create(Player& player, const BattleRequest& request) {
     }
     if (casterInfo != nullptr && casterInfo->attackBuffId != 0 && !ignoresWeakness) {
         proto::BattleBuff buff = makeBuff(casterInfo->attackBuffId, 1, leaderIndex);
-        // skill_index 0 is a basic attack, 1 a technique; the buff counts from one.
         buff.dynamic_values["SkillIndex"] = static_cast<float>(request.skillIndex + 1);
         info.buff_list.push_back(std::move(buff));
     }
     if (request.attackedByEntityId != 0) {
-        // Ambushed: only the first wave starts at a disadvantage.
         proto::BattleBuff buff = makeBuff(kAmbushBuffId, 1, kNoOwner);
         buff.wave_flag = 1;
         info.buff_list.push_back(std::move(buff));
@@ -302,7 +274,6 @@ proto::SceneBattleInfo create(Player& player, const BattleRequest& request) {
     context.cocoonId = request.cocoonId;
     context.wave = request.wave;
     context.monsterEntityIds = request.monsterEntityIds;
-    // A srtools build fighting in the calyx's place is not a farming run.
     context.staminaCost = srtools ? 0 : request.staminaCost;
     context.mappingInfoId = srtools ? 0 : request.mappingInfoId;
     context.worldLevel = request.worldLevel != 0 ? request.worldLevel : player.worldLevel();
@@ -317,6 +288,5 @@ bool srToolsTakesOver(const Player& player, const BattleRequest& request) {
     Roster roster = player.roster();
     return useSrToolsBattle(roster.data().battle, request.allowSrToolsOverride);
 }
-
-}  // namespace battle
-}  // namespace game
+}
+}

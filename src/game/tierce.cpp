@@ -15,7 +15,6 @@
 
 namespace game {
 namespace {
-
 constexpr uint32_t kNodes = 3;
 
 const data::ChallengeTierceInfo* configOf(const Player& player) {
@@ -24,7 +23,6 @@ const data::ChallengeTierceInfo* configOf(const Player& player) {
     return data::Tables::get().challengeTierce(run.tierceId);
 }
 
-// The floor a tierce row extends; everything but the third node comes from it.
 const data::ChallengeInfo* floorOf(const data::ChallengeTierceInfo& config) {
     return data::Tables::get().challenge(config.preChallengeId);
 }
@@ -52,8 +50,6 @@ uint32_t entranceOf(const data::ChallengeTierceInfo& config, const data::Challen
     return floor.mapEntranceId;
 }
 
-// Memory of Chaos spends one pool of cycles across all three nodes; the other two keep
-// the floor's own per-node limit.
 bool poolsCycles(const data::ChallengeInfo& floor) {
     return floor.kind == data::ChallengeKind::Memory;
 }
@@ -70,8 +66,6 @@ std::string battleTypeOf(const data::ChallengeInfo& floor) {
     return {};
 }
 
-// Which of the floor's star targets the run has met, as a flat list of target ids --
-// this mode reports the targets themselves rather than a bitmask.
 std::vector<uint32_t> finishedTargets(const Player& player) {
     const data::ChallengeTierceInfo* config = configOf(player);
     if (config == nullptr) return {};
@@ -107,12 +101,11 @@ bool enterArena(Player& player, proto::SceneInfo& out) {
 
     uint32_t entryId = entranceOf(*config, *floor, player.tierce().stage);
     ChallengeArena storage;
-    // Every node starts at its entrance, not wherever the last one ended.
     SceneLocation before = player.location();
     player.location().floorId = 0;
     if (scene::load(player, entryId, 0, true, out, tierce::arena(player, storage))) return true;
     player.location() = before;
-    logging::warn("tierce", "floor {} node {} names entrance {}, which is not in the dump",
+    logging::warn("tierce", "floor {} node {}: entrance {} not found",
                   config->id, player.tierce().stage + 1, entryId);
     return false;
 }
@@ -127,7 +120,6 @@ proto::ChallengeTierceStageData stageData(const TierceRun& run, uint32_t stage) 
     return data;
 }
 
-// One node cleared, or the whole floor. The client redraws the node list off these.
 void syncStage(net::Session& session, const Player& player, uint32_t stage) {
     const TierceRun& run = player.tierce();
     proto::ChallengeTierceSyncNotify notify;
@@ -163,7 +155,6 @@ void syncMedal(net::Session& session, uint32_t groupId) {
     session.send(cmd::ChallengeTierceSyncNotify, notify);
 }
 
-// Folds the run into what the floor's history shows from now on.
 void record(Player& player) {
     const TierceRun& run = player.tierce();
     TierceProgress& progress = player.tierceHistory()[run.tierceId];
@@ -188,8 +179,6 @@ void record(Player& player) {
     }
 }
 
-// The per-node teams a start request carries, or the ones the floor remembers when it
-// sends none.
 void adoptLineups(Player& player, uint32_t tierceId,
                   const std::vector<proto::ChallengeTierceStageLineupInfo>& stages) {
     TierceRun& run = player.tierce();
@@ -210,11 +199,9 @@ void adoptLineups(Player& player, uint32_t tierceId,
         run.party[stage] = std::move(party);
     }
 }
-
-}  // namespace
+}
 
 namespace tierce {
-
 proto::GetChallengeTierceDataScRsp history(const Player& player) {
     const data::Tables& tables = data::Tables::get();
 
@@ -230,7 +217,6 @@ proto::GetChallengeTierceDataScRsp history(const Player& player) {
 
         proto::ChallengeTierceData data;
         data.challenge_id = config->id;
-        // Unlocking floors is GetChallenge's job; this only says what has been played.
         data.is_passed = progress != nullptr && progress->passed;
         if (progress != nullptr) data.finished_target_list = progress->targets;
         auto& summary = data.record.emplace();
@@ -315,7 +301,6 @@ uint32_t start(Player& player, uint32_t tierceId, bool single, uint32_t stageInd
     run.singleStage = single;
     run.stage = single ? stageIndex : 0;
     run.roundsLeft = poolsCycles(*floor) ? config->roundLimit : floor->roundLimit;
-    // A retry keeps the spot the first attempt left from.
     run.origin = saved.active ? saved.origin : player.location();
     run.originPos = saved.active ? saved.originPos : player.position();
 
@@ -330,8 +315,6 @@ uint32_t start(Player& player, uint32_t tierceId, bool single, uint32_t stageInd
         return fail(proto::Retcode::RET_CHALLENGE_NOT_EXIST);
     }
 
-    // Both cannot be going at once, and the older packet's run is what the client would
-    // otherwise still think it is in.
     player.challenge() = ChallengeRun{};
     record(player);
     player.saveNow();
@@ -406,7 +389,6 @@ bool restart(net::Session& session, Player& player, proto::SceneInfo& out) {
     TierceRun& run = player.tierce();
     if (!run.active) return false;
 
-    // The node is fought again from scratch; what it already banked is dropped.
     run.endStatus[run.stage] = 0;
     run.scores[run.stage] = 0;
     const data::ChallengeTierceInfo* config = configOf(player);
@@ -436,12 +418,9 @@ bool battleFinished(net::Session& session, Player& player,
     TierceRun& run = player.tierce();
     uint32_t stage = std::min(run.stage, kNodes - 1);
 
-    // Backing out of a node is not losing the floor; the client stays put.
     if (req.end_status == proto::BattleEndStatus::BATTLE_END_QUIT) return true;
 
     if (req.stt) {
-        // Pure Fiction and Apocalyptic Shadow report a running total, so this node's
-        // share is whatever is above what the earlier ones banked.
         uint32_t total = req.stt->challenge_score;
         uint32_t before = run.totalScore() - run.scores[stage];
         run.scores[stage] = total > before ? total - before : 0;
@@ -467,14 +446,11 @@ bool battleFinished(net::Session& session, Player& player,
         return true;
     }
 
-    // Monsters still standing means this node is not over.
     for (const SceneEntity& entity : player.sceneState().entities()) {
         if (entity.kind == EntityKind::Monster) return true;
     }
 
     run.endStatus[stage] = static_cast<uint32_t>(proto::BattleEndStatus::BATTLE_END_WIN);
-    // Replaying one node ends there; walking the floor ends after the third, and only
-    // the third clears the floor either way.
     bool last = run.singleStage || stage + 1 >= kNodes;
     if (stage + 1 >= kNodes) run.passed = true;
     record(player);
@@ -487,7 +463,6 @@ bool battleFinished(net::Session& session, Player& player,
         syncFloor(session, player);
         if (run.passed) syncMedal(session, floor->groupId);
     } else {
-        // The client asks for the next node itself once it has read this.
         syncStage(session, player, stage);
     }
     return true;
@@ -503,6 +478,5 @@ void leave(net::Session& session, Player& player) {
     run = TierceRun{};
     challenge::putBack(session, player, entryId, at);
 }
-
-}  // namespace tierce
-}  // namespace game
+}
+}

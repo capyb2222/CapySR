@@ -14,8 +14,6 @@
 
 namespace game {
 namespace {
-
-// Star Rail's retcode for "that scene does not exist".
 constexpr uint32_t kRetcodeSceneNotFound = 2605;
 
 Player* playerOf(net::Session& session, const char* what) {
@@ -30,8 +28,6 @@ void onGetCurSceneInfo(net::Session& session, const proto::GetCurSceneInfoCsReq&
 
     proto::GetCurSceneInfoScRsp rsp;
     proto::SceneInfo info;
-    // Rebuilding a challenge arena without its filter would repopulate the floor with
-    // every monster the dump has in it.
     ChallengeArena storage;
     const ChallengeArena* arena = challenge::arena(*player, storage);
     if (arena == nullptr) arena = tierce::arena(*player, storage);
@@ -39,7 +35,6 @@ void onGetCurSceneInfo(net::Session& session, const proto::GetCurSceneInfoCsReq&
     if (scene::load(*player, player->location().entryId, 0, false, info, arena)) {
         rsp.scene = std::move(info);
     } else {
-        // Still answer with the bare location, or the client waits forever.
         auto& fallback = rsp.scene.emplace();
         fallback.entry_id = player->location().entryId;
         fallback.plane_id = player->location().planeId;
@@ -65,7 +60,6 @@ void onEnterScene(net::Session& session, const proto::EnterSceneCsReq& req) {
     }
     player->saveNow();
 
-    // The scene arrives as a notify; the response only acknowledges the request.
     proto::EnterSceneByServerScNotify notify;
     notify.scene = info;
     notify.lineup = scene::lineupInfo(*player);
@@ -83,7 +77,6 @@ void onSceneEntityMove(net::Session& session, const proto::SceneEntityMoveCsReq&
     if (player == nullptr) return;
 
     for (const proto::EntityMotion& motion : req.entity_motion_list) {
-        // Entity 0 is the party as a whole; the individual actors follow it.
         if (motion.entity_id != 0 && motion.entity_id > kSquadSlots) continue;
         if (!motion.motion) continue;
         if (motion.motion->pos) {
@@ -172,12 +165,9 @@ void onInteractProp(net::Session& session, const proto::InteractPropCsReq& req) 
 
     SceneEntity* prop = player->sceneState().find(req.prop_entity_id);
     if (prop != nullptr && prop->kind == EntityKind::Prop) {
-        // interact_id can be a token-sized value; the config id is in interact_id2
-        // when the client sends both.
         uint32_t interactId =
             req.interact_id2 != 0 ? req.interact_id2 : static_cast<uint32_t>(req.interact_id);
         const data::InteractInfo* action = data::Tables::get().interact(interactId);
-        // InteractConfig only fires from the state it names.
         if (action != nullptr && (action->anySource || action->srcState == prop->state)) {
             prop->state = action->targetState;
         }
@@ -186,11 +176,7 @@ void onInteractProp(net::Session& session, const proto::InteractPropCsReq& req) 
     session.send(cmd::InteractPropScRsp, rsp);
 }
 
-// A Stagnant Shadow in the overworld. The fight itself then comes through
-// SceneCastSkill like any other.
 void onActiveFarmElement(net::Session& session, const proto::ActiveFarmElementCsReq& req) {
-    // Remembered so the fight with it costs and pays like a shadow run, and so winning
-    // leaves it standing.
     if (Player* player = session.player()) {
         player->farmElement() = {req.entity_id, req.HECCOBFBJFI, req.world_level};
         logging::debug("scene", "farm element entity {} activated: element {} at world level {}",
@@ -214,7 +200,6 @@ void onDeactivateFarmElement(net::Session& session,
     session.send(cmd::DeactivateFarmElementScRsp, rsp);
 }
 
-// Sent right after entering a floor; the prop it names is echoed back.
 void onChangePropTimelineInfo(net::Session& session,
                               const proto::ChangePropTimelineInfoCsReq& req) {
     proto::ChangePropTimelineInfoScRsp rsp;
@@ -222,8 +207,7 @@ void onChangePropTimelineInfo(net::Session& session,
     rsp.prop_entity_id = req.prop_entity_id;
     session.send(cmd::ChangePropTimelineInfoScRsp, rsp);
 }
-
-}  // namespace
+}
 
 void registerSceneHandlers() {
     net::on<proto::GetCurSceneInfoCsReq>(cmd::GetCurSceneInfoCsReq, onGetCurSceneInfo);
@@ -241,5 +225,4 @@ void registerSceneHandlers() {
     net::on<proto::ChangePropTimelineInfoCsReq>(cmd::ChangePropTimelineInfoCsReq,
                                                 onChangePropTimelineInfo);
 }
-
-}  // namespace game
+}

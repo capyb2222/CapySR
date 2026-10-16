@@ -1,10 +1,3 @@
-// Anomaly Arbitration.
-//
-// The overview is one GetChallengePeakData: every season, its three knights and its
-// boss, with the last team used on each. Starting a fight answers with a bare retcode --
-// the arena has to go out first, as EnterSceneByServerScNotify, or the client is left
-// on a black screen. The result is a settle notify off the battle result, and a season
-// is sent again after anything that changes it.
 #include <utility>
 #include <vector>
 
@@ -19,7 +12,6 @@
 
 namespace game {
 namespace {
-
 Player* playerOf(net::Session& session, const char* what) {
     Player* player = session.player();
     if (player == nullptr) logging::warn("game", "{} before login", what);
@@ -34,7 +26,6 @@ std::vector<uint32_t> nonZero(const std::vector<uint32_t>& ids) {
     return out;
 }
 
-// The arena, then the team fighting in it, then the season with that team in its slot.
 void pushArena(net::Session& session, Player& player, proto::SceneInfo& scene) {
     proto::SyncLineupNotify sync;
     sync.lineup = peak::lineup(player);
@@ -91,7 +82,6 @@ void onSetChallengePeakBossHardMode(net::Session& session,
     Player* player = playerOf(session, "SetChallengePeakBossHardMode");
     if (player == nullptr) return;
 
-    // Kept per season and across restarts: the toggle is set before the boss starts.
     std::set<uint32_t>& hard = player->peakProgress().hardGroups;
     if (req.is_hard_mode) {
         hard.insert(req.peak_group_id);
@@ -123,7 +113,6 @@ void onReStartChallengePeak(net::Session& session, const proto::ReStartChallenge
     Player* player = playerOf(session, "ReStartChallengePeak");
     if (player == nullptr) return;
 
-    // The result screen's retry: the same fight, team and buff, from the entrance.
     proto::ReStartChallengePeakScRsp rsp;
     const PeakRun& run = player->peak();
     if (!run.active) {
@@ -148,7 +137,6 @@ void onLeaveChallengePeak(net::Session& session, const proto::LeaveChallengePeak
     rsp.retcode = 0;
     session.send(cmd::LeaveChallengePeakScRsp, rsp);
 
-    // Back on the overview, which refills its team slots from the season.
     if (wasRunning) peak::pushGroup(session, *player, groupId);
 }
 
@@ -162,15 +150,12 @@ void onConfirmChallengePeakSettle(net::Session& session,
 
 void onTakeChallengePeakReward(net::Session& session,
                                const proto::TakeChallengePeakRewardCsReq& req) {
-    // A cleared season already reports every reward as taken, but the request still has
-    // to complete or the screen hangs.
     proto::TakeChallengePeakRewardScRsp rsp;
     rsp.retcode = 0;
     rsp.peak_group_id = req.peak_group_id;
     session.send(cmd::TakeChallengePeakRewardScRsp, rsp);
 }
-
-}  // namespace
+}
 
 void registerPeakHandlers() {
     net::on<proto::GetChallengePeakDataCsReq>(cmd::GetChallengePeakDataCsReq,
@@ -189,5 +174,4 @@ void registerPeakHandlers() {
     net::on<proto::TakeChallengePeakRewardCsReq>(cmd::TakeChallengePeakRewardCsReq,
                                                  onTakeChallengePeakReward);
 }
-
-}  // namespace game
+}

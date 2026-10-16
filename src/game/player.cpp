@@ -11,18 +11,11 @@
 
 namespace game {
 namespace {
-
 constexpr uint64_t kSaveIntervalMs = 2000;
 
-// MazePlane's Challenge type, as the scene dump numbers it, and the Express floor to
-// fall back to.
 constexpr uint32_t kChallengePlaneType = 4;
 constexpr uint32_t kStartEntry = 1000002;
 
-// A run that never got to finish -- a server restart mid-floor, a crash -- leaves the
-// saved spot inside a challenge arena with nothing left to rebuild it from. The client
-// then gets a floor with no ground and no party under it: a black screen it can only
-// look around in. Start on the Express instead.
 void leaveStrandedArena(Player& player) {
     const data::SceneRes& res = data::SceneRes::get();
     const data::ResFloor* floor = res.byEntry(player.location().entryId);
@@ -30,7 +23,7 @@ void leaveStrandedArena(Player& player) {
 
     const data::ResFloor* start = res.byEntry(kStartEntry);
     if (start == nullptr) return;
-    logging::info("player", "uid {} was saved inside arena {}; starting at {} instead",
+    logging::info("player", "uid {}: left arena {} for {}",
                   player.uid(), player.location().entryId, kStartEntry);
     player.location().entryId = kStartEntry;
     player.location().planeId = start->planeId;
@@ -38,8 +31,6 @@ void leaveStrandedArena(Player& player) {
     player.position() = Position{};
 }
 
-// The last saved spot can be mid-jump or mid-fall, and coming back to it leaves the
-// player hanging in the air. Logging in lands on the floor's nearest anchor instead.
 void landOnAnchor(Player& player) {
     const data::ResFloor* floor = data::SceneRes::get().byEntry(player.location().entryId);
     if (floor == nullptr) return;
@@ -65,7 +56,6 @@ void landOnAnchor(Player& player) {
     at.rotY = nearest->rot.y;
 }
 
-// A squad that at least exists, so a fresh account is not stranded with no party.
 void seedDefaultSquad(LineupBook& book) {
     if (book.cur().count() != 0) return;
     const std::vector<uint32_t>& ids = Roster::baseAvatarIds();
@@ -81,8 +71,7 @@ void seedDefaultSquad(LineupBook& book) {
         book.join(book.curIndex(), slot++, id);
     }
 }
-
-}  // namespace
+}
 
 Player::Player(uint32_t uid) : uid_(uid) {
     const auto& defaults = core::Config::get().player;
@@ -98,7 +87,6 @@ Player::Player(uint32_t uid) : uid_(uid) {
 }
 
 uint32_t Player::gender() const {
-    // The Trailblazer's path id carries the gender: odd is the boy model.
     if (const data::MultiPathInfo* info = data::Tables::get().multiPath(mainCharacter_)) {
         if (info->gender == "GENDER_MAN") return 1;
         if (info->gender == "GENDER_WOMAN") return 2;
@@ -107,7 +95,7 @@ uint32_t Player::gender() const {
 }
 
 Roster Player::roster() const {
-    return Roster(SrTools::instance().data(), mainCharacter_, marchType_);
+    return Roster(SrTools::instance().data(), mainCharacter_, marchType_, avatarSkins_);
 }
 
 void Player::load() {
@@ -126,8 +114,6 @@ void Player::save() {
 
 void Player::saveNow() {
     lastSaveMs_ = util::nowMs();
-    // Built here, where the state is consistent; written off the packet thread.
     files::writeLater(core::Config::get().paths.playerFile, playerStateJson(*this));
 }
-
-}  // namespace game
+}

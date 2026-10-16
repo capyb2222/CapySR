@@ -15,9 +15,6 @@
 
 namespace game {
 namespace {
-
-// The client fires these at login and is happy with an empty reply; listing them
-// keeps them out of the "unimplemented" log noise.
 constexpr uint16_t kEmptyReplies[] = {
     cmd::GetUpdatedArchiveDataCsReq,
     cmd::ContentPackageGetDataCsReq,
@@ -51,10 +48,6 @@ constexpr uint16_t kEmptyReplies[] = {
     cmd::GetFriendAssistListCsReq,
 };
 
-// Requests whose response the dump never named after them; without these the
-// automatic empty reply has nothing to send and the client waits forever.
-// The request and its response were named off different stems, so swapping CsReq for
-// ScRsp cannot find them, and the client retries each of them until answered.
 constexpr std::pair<uint16_t, uint16_t> kResponseAliases[] = {
     {cmd::UpdateServerPrefsCsReq, cmd::UpdateServerPrefsDataScRsp},
     {cmd::GetMatchPlayDataCsReq, cmd::MultiplayerGetMatchPlayDataScRsp},
@@ -64,7 +57,6 @@ constexpr std::pair<uint16_t, uint16_t> kResponseAliases[] = {
     {cmd::PlayerReturnInfoQueryCsReq, cmd::PlayerReturnInfoQueryScRsp},
 };
 
-// The client compares this against what it asked for, so it has to be echoed.
 void onSyncClientResVersion(net::Session& session, const proto::SyncClientResVersionCsReq& req) {
     proto::SyncClientResVersionScRsp rsp;
     rsp.retcode = 0;
@@ -72,7 +64,6 @@ void onSyncClientResVersion(net::Session& session, const proto::SyncClientResVer
     session.send(cmd::SyncClientResVersionScRsp, rsp);
 }
 
-// Activities reported as scheduled: module id, panel and window.
 struct ScheduledActivity {
     uint32_t activityId;
     uint32_t panelId;
@@ -96,8 +87,6 @@ void onGetActivityScheduleConfig(net::Session& session,
         data.end_time = activity.end;
         rsp.schedule_data.push_back(data);
     }
-    // Only with its tables: a scheduled Currency Wars whose data request goes unanswered
-    // makes the red dot check throw inside GridFightActivityData.
     const data::GridFight& gridFight = data::GridFight::get();
     if (gridFight.loaded() && gridFight.activityModuleId() != 0) {
         proto::ActivityScheduleData data;
@@ -110,14 +99,10 @@ void onGetActivityScheduleConfig(net::Session& session,
     session.send(cmd::GetActivityScheduleConfigScRsp, rsp);
 }
 
-// A "CapySR" tag on the client's version label, with the client version after it: Lua in
-// ClientDownloadDataScNotify that rewrites the VersionText object. The native watermark
-// (gateway field 1660) stays off, it prints account data.
 constexpr std::string_view kWatermarkText = "CapySR";
-constexpr uint32_t kWatermarkFrom = 0xD08C4F;  // caramel
-constexpr uint32_t kWatermarkTo = 0xF6DDA0;    // sand
+constexpr uint32_t kWatermarkFrom = 0xD08C4F;
+constexpr uint32_t kWatermarkTo = 0xF6DDA0;
 
-// Caramel to sand across `text`, one colour tag per character.
 std::string gradient(std::string_view text) {
     std::string rich;
     size_t n = text.size();
@@ -138,8 +123,6 @@ std::string gradient(std::string_view text) {
     return rich;
 }
 
-// The version comes off a query string, so only what a version is made of gets into
-// the Lua.
 std::string cleanVersion(std::string_view version) {
     std::string clean;
     for (char c : version) {
@@ -151,7 +134,6 @@ std::string cleanVersion(std::string_view version) {
 }
 
 std::string watermarkLua(std::string_view version) {
-    // Name and version drawn alike, side by side.
     std::string rich = gradient(kWatermarkText);
     std::string clean = cleanVersion(version);
     if (!clean.empty()) rich += " " + gradient("|") + " " + gradient(clean);
@@ -176,11 +158,9 @@ void onSetClientPaused(net::Session& session, const proto::SetClientPausedCsReq&
     rsp.retcode = 0;
     rsp.paused = req.paused;
     session.send(cmd::SetClientPausedScRsp, rsp);
-    // The label is on screen while paused, so it is redrawn on every toggle.
     sendWatermark(session);
 }
-
-}  // namespace
+}
 
 void registerMiscHandlers() {
     for (uint16_t cmdId : kEmptyReplies) net::Handlers::get().addEmpty(cmdId);
@@ -214,5 +194,4 @@ void registerAllHandlers() {
     logging::info("game", "{} packet handlers registered, {} answered empty",
               net::Handlers::get().count(), net::Handlers::get().emptyCount());
 }
-
-}  // namespace game
+}

@@ -10,9 +10,6 @@
 
 namespace files {
 namespace {
-
-// A function-local static, so pending writes land and the thread is joined on exit even
-// when nobody calls flush().
 class Writer {
 public:
     ~Writer() {
@@ -69,11 +66,9 @@ Writer& writer() {
     static Writer instance;
     return instance;
 }
-
-}  // namespace
+}
 
 void writeLater(std::string path, std::string data) { writer().queue(std::move(path), std::move(data)); }
 
 void flush() { writer().flush(); }
-
-}  // namespace files
+}

@@ -1,14 +1,4 @@
 #!/usr/bin/env python3
-"""Builds resources/Anchor.json, where each map entrance puts the player, from the game's level data.
-
-The rule is the client's: the entrance's own StartGroupID/StartAnchorID when it names one, otherwise
-the floor's start group (GroupInstanceList[StartGroupIndex]) and StartAnchorID, otherwise the first
-anchor on the floor. When the data cannot give the anchor the entrance names (its floor or group is
-missing), the entry the old file had is kept, and only without one does the fallback stand.
-
-Run it again after updating the data, e.g.
-    py tools/gen_anchors.py --data <StarRailData> --excel resources/excel-4.6.51 --out resources/Anchor.json
-"""
 import argparse
 import json
 import os
@@ -74,7 +64,6 @@ class Level:
         return []
 
     def start(self, entrance):
-        """(anchor, exact): exact is False when the anchor is a fallback for one the data lacks"""
         info = self.floor(entrance.get("PlaneID"), entrance.get("FloorID"))
         if info is None:
             return None, False

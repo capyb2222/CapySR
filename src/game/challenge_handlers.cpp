@@ -1,14 +1,3 @@
-// Memory of Chaos, Pure Fiction and Apocalyptic Shadow.
-//
-// The history goes out as a full clear: star is a bitmask over the floor's
-// ChallengeTargetID entries, and the client locks a floor whose predecessor has none, so
-// an empty GetChallengeScRsp leaves every mode showing floor 1 and nothing else. A
-// season's star rewards are claimable once earned and pay out into the inventory.
-//
-// Running a floor is the rest of this file. The client sends both teams with the start
-// request, so there is no separate lineup to edit: the run holds them, the arena is the
-// floor with everything but the maze config's own monsters switched off, and each node's
-// battle stage comes from the monster's event id rather than from PlaneEvent.
 #include "core/logger.h"
 #include "data/excel.h"
 #include "game/challenge.h"
@@ -23,15 +12,12 @@
 
 namespace game {
 namespace {
-
 Player* playerOf(net::Session& session, const char* what) {
     Player* player = session.player();
     if (player == nullptr) logging::warn("game", "{} before login", what);
     return player;
 }
 
-// 4.3 moved the two teams from the packed uint32 lists into AvatarIdentifier lists; the
-// client still fills whichever it was built against, so read both.
 std::vector<uint32_t> teamOf(const std::vector<proto::AvatarIdentifier>& identifiers,
                              const std::vector<uint32_t>& packed) {
     std::vector<uint32_t> team;
@@ -76,7 +62,6 @@ void onStartChallenge(net::Session& session, const proto::StartChallengeCsReq& r
     run.stage = 1;
     run.status = proto::ChallengeStatus::CHALLENGE_DOING;
     run.roundsLeft = config->roundLimit;
-    // Pure Fiction and Apocalyptic Shadow let the player pick a buff per half.
     if (req.stage_info) {
         if (req.stage_info->story_info) {
             run.buffs[0] = req.stage_info->story_info->buff_one;
@@ -86,7 +71,6 @@ void onStartChallenge(net::Session& session, const proto::StartChallengeCsReq& r
             run.buffs[1] = req.stage_info->boss_info->buff_two;
         }
     }
-    // Where to put the player back when the run ends.
     run.origin = player->location();
     run.originPos = player->position();
 
@@ -95,7 +79,7 @@ void onStartChallenge(net::Session& session, const proto::StartChallengeCsReq& r
 
     proto::SceneInfo scene;
     if (!challenge::enterArena(*player, scene)) {
-        logging::warn("challenge", "floor {} names map entrance {}, which is not in the dump",
+        logging::warn("challenge", "floor {}: entrance {} not found",
                       config->id, config->mapEntranceId);
         player->challenge() = saved;
         rsp.retcode = fail(proto::Retcode::RET_CHALLENGE_NOT_EXIST);
@@ -110,8 +94,6 @@ void onStartChallenge(net::Session& session, const proto::StartChallengeCsReq& r
     swap.extra_lineup_type = proto::ExtraLineupType::ExtraLineupType_LineupChallenge;
     session.send(cmd::ChallengeLineupNotify, swap);
 
-    // The response carries the run and both teams; the scene follows as a notify, which
-    // is the only order Apocalyptic Shadow accepts.
     rsp.retcode = 0;
     rsp.cur_challenge = challenge::current(*player);
     rsp.stage_info.emplace();
@@ -158,7 +140,6 @@ void onRestartChallengePhase(net::Session& session, const proto::RestartChalleng
     Player* player = playerOf(session, "RestartChallengePhase");
     if (player == nullptr) return;
 
-    // Retrying a node puts the arena back exactly as it was entered, monsters included.
     proto::RestartChallengePhaseScRsp rsp;
     proto::SceneInfo scene;
     if (player->challenge().active && challenge::enterArena(*player, scene)) {
@@ -200,8 +181,7 @@ void onTakeChallengeReward(net::Session& session, const proto::TakeChallengeRewa
     }
     session.send(cmd::TakeChallengeRewardScRsp, rsp);
 }
-
-}  // namespace
+}
 
 void registerChallengeHandlers() {
     net::on<proto::GetChallengeCsReq>(cmd::GetChallengeCsReq, onGetChallenge);
@@ -216,5 +196,4 @@ void registerChallengeHandlers() {
                                                      onGetChallengeGroupStatistics);
     net::on<proto::TakeChallengeRewardCsReq>(cmd::TakeChallengeRewardCsReq, onTakeChallengeReward);
 }
-
-}  // namespace game
+}

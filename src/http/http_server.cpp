@@ -10,7 +10,6 @@
 
 namespace http {
 namespace {
-
 constexpr size_t kMaxHeader = 16 * 1024;
 constexpr size_t kMaxBody = 16 * 1024 * 1024;
 
@@ -47,8 +46,7 @@ bool isCapture(const std::string& seg) {
 std::string captureName(const std::string& seg) {
     return seg[0] == ':' ? seg.substr(1) : seg.substr(1, seg.size() - 2);
 }
-
-}  // namespace
+}
 
 std::string urlDecode(std::string_view s) {
     std::string out;
@@ -111,8 +109,6 @@ void Server::stop() {
     listener_ = net::kInvalidSocket;
     if (thread_.joinable()) thread_.join();
 
-    // Wake the connections blocked in a read and wait them out, so none outlives the
-    // server it points into.
     std::unique_lock lock(connectionsMutex_);
     for (uintptr_t socket : connections_) net::shutdownSocket(socket);
     if (!connectionsDone_.wait_for(lock, std::chrono::seconds(5),
@@ -145,7 +141,6 @@ void Server::acceptLoop() {
             } catch (...) {
                 logging::error("http", "connection crashed");
             }
-            // Closed under the lock, so stop() never shuts down a handle already reused.
             std::lock_guard lock(connectionsMutex_);
             connections_.erase(client);
             net::closeSocket(client);
@@ -278,16 +273,13 @@ bool Server::dispatch(Request& req, Response& res) {
         return true;
     }
 
-    // A 405 is correct HTTP and useless here: the client's SDK treats it as a hard
-    // failure and throws, so a known path with an unexpected verb falls through to
-    // the catch-all rather than breaking login.
     if (pathSeen && !fallback_) {
         res.status = 405;
         res.body = "method not allowed";
         return true;
     }
     if (pathSeen) {
-        logging::debug("http", "{} {} has no handler for that verb, stubbing", req.method,
+        logging::debug("http", "{} {}: no handler", req.method,
                        req.path);
     }
     if (fallback_) {
@@ -296,5 +288,4 @@ bool Server::dispatch(Request& req, Response& res) {
     }
     return false;
 }
-
-}  // namespace http
+}

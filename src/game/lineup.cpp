@@ -6,12 +6,8 @@
 
 namespace game {
 namespace {
-
-// Static because the +3 lives in ConfigAdventureAbility rather than ExcelOutput:
-// Phainon and Himeko Nova both declare AdvModifyMaxMazeMP.
 constexpr uint32_t kMpCapRaisers[] = {1408, 1510};
-
-}  // namespace
+}
 
 bool raisesMazeMpCap(uint32_t avatarId) {
     uint32_t base = data::Tables::get().baseAvatarId(avatarId);
@@ -81,7 +77,6 @@ void LineupBook::setLeaderSlot(uint32_t index, uint32_t slot) {
     if (slot < kSquadSlots && s.slots[slot] != 0) s.leaderAvatarId = s.slots[slot];
 }
 
-// Keeps the members packed and the leader pointing at someone who is still present.
 void LineupBook::settle(Squad& squad) {
     squad.compact();
     if (!squad.contains(squad.leaderAvatarId)) squad.leaderAvatarId = squad.slots[0];
@@ -92,14 +87,11 @@ bool LineupBook::join(uint32_t index, uint32_t slot, uint32_t avatarId) {
     if (avatarId == 0 || index >= kSquadCount) return false;
     Squad& s = squad(index);
 
-    // Rebuild the order with the avatar inserted once, so a join that moves an
-    // existing member cannot duplicate or drop anyone.
     std::vector<uint32_t> order;
     for (uint32_t id : s.slots) {
         if (id != 0 && id != avatarId) order.push_back(id);
     }
     if (order.size() >= kSquadSlots) return false;
-    // Members stay packed, so a slot past the end lands at the end.
     size_t target = std::min<size_t>(slot, order.size());
     order.insert(order.begin() + static_cast<long>(target), avatarId);
 
@@ -114,7 +106,6 @@ bool LineupBook::quit(uint32_t index, uint32_t avatarId) {
     Squad& s = squad(index);
     uint32_t slot = s.slotOf(avatarId);
     if (slot >= kSquadSlots) return false;
-    // The client refuses an empty party, so the last member cannot leave.
     if (s.count() <= 1) return false;
     s.slots[slot] = 0;
     settle(s);
@@ -157,5 +148,4 @@ uint32_t LineupBook::maxMp() const {
 void LineupBook::setMp(uint32_t value) { mp_ = std::min(value, maxMp()); }
 
 void LineupBook::clampMp() { mp_ = std::min(mp_, maxMp()); }
-
-}  // namespace game
+}

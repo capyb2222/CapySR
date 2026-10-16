@@ -1,5 +1,4 @@
 #pragma once
-// protobuf wire format runtime for the generated message structs
 
 #include <cstdint>
 #include <cstring>
@@ -8,9 +7,6 @@
 #include <utility>
 
 namespace pb {
-
-// Heap-boxed optional. Message fields use it so recursive types work and
-// "has" presence is just a null check.
 template <class T>
 class Opt {
 public:
@@ -123,7 +119,6 @@ public:
         b_.append(s.data(), s.size());
     }
 
-    // Writes the submessage in place, then back-patches its length prefix.
     template <class T>
     void writeMessage(const T& m) {
         size_t at = b_.size();
@@ -301,7 +296,7 @@ public:
             case 5:
                 return advance(4);
             default:
-                return false;  // groups are not used by this protocol
+                return false;
         }
     }
 
@@ -330,5 +325,4 @@ private:
     const uint8_t* p_ = nullptr;
     const uint8_t* end_ = nullptr;
 };
-
-}  // namespace pb
+}

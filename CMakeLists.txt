@@ -23,7 +23,6 @@ endif()
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
 find_program(PROTOC_EXECUTABLE protoc REQUIRED)
 
-# ---------------------------------------------------------------- codegen ----
 set(PROTO_DIR ${CMAKE_SOURCE_DIR}/proto)
 set(PROTO_GEN_DIR ${CMAKE_SOURCE_DIR}/src/proto/gen)
 set(PROTO_SHARDS 8)
@@ -57,7 +56,6 @@ add_custom_command(
     COMMENT "Generating command ids"
     VERBATIM)
 
-# ------------------------------------------------------------ third party ----
 add_library(ikcp STATIC third_party/ikcp/ikcp.c)
 target_include_directories(ikcp PUBLIC third_party/ikcp)
 if(MSVC)
@@ -66,7 +64,6 @@ else()
     target_compile_options(ikcp PRIVATE -w)
 endif()
 
-# ----------------------------------------------------------------- server ----
 file(GLOB_RECURSE CAPYSR_SOURCES CONFIGURE_DEPENDS
     ${CMAKE_SOURCE_DIR}/src/core/*.cpp
     ${CMAKE_SOURCE_DIR}/src/data/*.cpp
@@ -76,8 +73,6 @@ file(GLOB_RECURSE CAPYSR_SOURCES CONFIGURE_DEPENDS
     ${CMAKE_SOURCE_DIR}/src/sdk/*.cpp)
 list(REMOVE_ITEM CAPYSR_SOURCES ${CMAKE_SOURCE_DIR}/src/net/cmd_ids.cpp)
 
-# The generated headers are included by anything that touches the protocol, so every
-# target has to wait for codegen -- not just the one that lists it as a source.
 add_custom_target(capysr_codegen DEPENDS ${PROTO_GEN_SOURCES} ${CMDID_GEN_SOURCES})
 
 add_library(capysr_core STATIC
@@ -103,7 +98,6 @@ add_executable(capysr src/main.cpp)
 add_dependencies(capysr capysr_codegen)
 target_link_libraries(capysr PRIVATE capysr_core)
 
-# ------------------------------------------------------------------ tests ----
 file(GLOB TEST_SOURCES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/tests/*.cpp)
 if(TEST_SOURCES)
     add_executable(capysr_tests ${TEST_SOURCES})

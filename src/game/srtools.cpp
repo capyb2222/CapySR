@@ -11,7 +11,6 @@ using json = nlohmann::json;
 
 namespace game {
 namespace {
-
 uint32_t u32(const json& j, const char* key, uint32_t fallback = 0) {
     auto it = j.find(key);
     if (it == j.end() || !it->is_number()) return fallback;
@@ -130,7 +129,6 @@ std::shared_ptr<SrToolsData> parse(const std::string& text, std::string& error) 
         error = std::string("malformed json: ") + e.what();
         return nullptr;
     }
-    // srtools posts {"data": {...}}; a file on disk is the bare object.
     if (auto wrapper = j.find("data"); wrapper != j.end() && wrapper->is_object()) j = *wrapper;
     if (!j.is_object()) {
         error = "expected a json object";
@@ -172,8 +170,6 @@ std::shared_ptr<SrToolsData> parse(const std::string& text, std::string& error) 
         if (it->is_object()) data->battleJson = it->dump();
     }
 
-    // Anything we do not model (srtools' own "key", the loadout presets) rides along
-    // untouched so an equip change cannot throw it away.
     json extras = json::object();
     for (const auto& [key, value] : j.items()) {
         if (key == "avatars" || key == "lightcones" || key == "relics" ||
@@ -243,8 +239,7 @@ json toJson(const SrToolsData& data) {
     if (!data.battleJson.empty()) out["battle_config"] = json::parse(data.battleJson);
     return out;
 }
-
-}  // namespace
+}
 
 SrTools& SrTools::instance() {
     static SrTools tools;
@@ -276,7 +271,6 @@ void SrTools::mutate(const std::function<void(SrToolsData&)>& edit, bool persist
 
 bool SrTools::writeToDisk(const SrToolsData& data) const {
     try {
-        // Queued: edits come in on the packet thread, and the file is only read at startup.
         files::writeLater(core::Config::get().paths.srtoolsFile, toJson(data).dump(2));
         return true;
     } catch (const std::exception& e) {
@@ -290,7 +284,7 @@ bool SrTools::loadFromDisk() {
     bool ok = false;
     std::string text = util::readFile(path, &ok);
     if (!ok) {
-        logging::warn("srtools", "{} not found -- upload a build from srtools.neonteam.dev", path);
+        logging::warn("srtools", "{} not found", path);
         return false;
     }
     std::string error;
@@ -314,7 +308,6 @@ std::string SrTools::upload(const std::string& body) {
     try {
         json j = json::parse(body, nullptr, true, true);
         if (auto wrapper = j.find("data"); wrapper != j.end() && wrapper->is_object()) j = *wrapper;
-        // An edit still queued must not land on top of the build replacing it.
         files::flush();
         if (!util::writeFile(path, j.dump(2))) return "could not write " + path;
     } catch (const std::exception& e) {
@@ -326,5 +319,4 @@ std::string SrTools::upload(const std::string& body) {
     set(std::move(parsed));
     return "OK";
 }
-
-}  // namespace game
+}
