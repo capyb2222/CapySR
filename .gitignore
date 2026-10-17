@@ -10,3 +10,4 @@ src/net/cmd_ids.cpp
 .idea/
 *.user
 tools/
+tests/

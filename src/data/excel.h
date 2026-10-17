@@ -270,6 +270,8 @@ struct TechniqueBuff {
 struct TechniqueInfo {
     std::vector<TechniqueBuff> cast;
     std::vector<uint32_t> attackClears;
+    bool startsBattle = true;
+    std::vector<TechniqueBuff> onHit;
 };
 
 uint32_t planeTypeFromName(const std::string& name);

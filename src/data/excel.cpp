@@ -353,14 +353,21 @@ bool Tables::loadTechniques(const std::string& path) {
     for (const auto& [key, entry] : list->items()) {
         uint32_t avatarId = static_cast<uint32_t>(std::strtoul(key.c_str(), nullptr, 10));
         if (avatarId == 0 || !entry.is_object()) continue;
+        auto buffsOf = [&](const char* name) {
+            std::vector<TechniqueBuff> buffs;
+            for (const json& buff : entry.value(name, json::array())) {
+                TechniqueBuff added;
+                added.id = buff.value("id", 0u);
+                added.lifeTime = buff.value("life", -1.0f);
+                if (added.id != 0) buffs.push_back(added);
+            }
+            return buffs;
+        };
         TechniqueInfo info;
-        for (const json& buff : entry.value("cast", json::array())) {
-            TechniqueBuff cast;
-            cast.id = buff.value("id", 0u);
-            cast.lifeTime = buff.value("life", -1.0f);
-            if (cast.id != 0) info.cast.push_back(cast);
-        }
+        info.cast = buffsOf("cast");
+        info.onHit = buffsOf("on_hit");
         info.attackClears = entry.value("attack_clears", std::vector<uint32_t>{});
+        info.startsBattle = !entry.value("no_battle", false);
         techniques_.emplace(avatarId, std::move(info));
     }
     logging::info("data", "{} technique(s) from {}", techniques_.size(), path);

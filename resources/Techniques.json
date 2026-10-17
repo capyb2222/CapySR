@@ -61,6 +61,17 @@
     }
    ]
   },
+  "1108": {
+   "attack_clears": [],
+   "cast": [],
+   "no_battle": true,
+   "on_hit": [
+    {
+     "id": 110801,
+     "life": -1
+    }
+   ]
+  },
   "1110": {
    "attack_clears": [],
    "cast": [
@@ -160,6 +171,17 @@
     }
    ]
   },
+  "1217": {
+   "attack_clears": [],
+   "cast": [],
+   "no_battle": true,
+   "on_hit": [
+    {
+     "id": 121701,
+     "life": -1
+    }
+   ]
+  },
   "1220": {
    "attack_clears": [
     122001,
@@ -219,6 +241,28 @@
     }
    ]
   },
+  "1225": {
+   "attack_clears": [],
+   "cast": [],
+   "no_battle": true,
+   "on_hit": [
+    {
+     "id": 122501,
+     "life": -1
+    }
+   ]
+  },
+  "1302": {
+   "attack_clears": [],
+   "cast": [],
+   "no_battle": true,
+   "on_hit": [
+    {
+     "id": 130201,
+     "life": -1
+    }
+   ]
+  },
   "1303": {
    "attack_clears": [],
    "cast": [
@@ -236,6 +280,12 @@
      "life": -1
     }
    ]
+  },
+  "1305": {
+   "attack_clears": [],
+   "cast": [],
+   "no_battle": true,
+   "on_hit": []
   },
   "1306": {
    "attack_clears": [],
@@ -273,11 +323,28 @@
     }
    ]
   },
+  "1312": {
+   "attack_clears": [],
+   "cast": [],
+   "no_battle": true,
+   "on_hit": []
+  },
   "1313": {
    "attack_clears": [],
    "cast": [
     {
      "id": 131301,
+     "life": -1
+    }
+   ]
+  },
+  "1314": {
+   "attack_clears": [],
+   "cast": [],
+   "no_battle": true,
+   "on_hit": [
+    {
+     "id": 131401,
      "life": -1
     }
    ]
@@ -300,6 +367,12 @@
     }
    ]
   },
+  "1321": {
+   "attack_clears": [],
+   "cast": [],
+   "no_battle": true,
+   "on_hit": []
+  },
   "1401": {
    "attack_clears": [],
    "cast": [
@@ -314,6 +387,28 @@
    "cast": [
     {
      "id": 140301,
+     "life": -1
+    }
+   ]
+  },
+  "1404": {
+   "attack_clears": [],
+   "cast": [],
+   "no_battle": true,
+   "on_hit": [
+    {
+     "id": 140401,
+     "life": -1
+    }
+   ]
+  },
+  "1405": {
+   "attack_clears": [],
+   "cast": [],
+   "no_battle": true,
+   "on_hit": [
+    {
+     "id": 140501,
      "life": -1
     }
    ]
@@ -361,6 +456,13 @@
      "id": 141402,
      "life": -1
     }
+   ],
+   "no_battle": true,
+   "on_hit": [
+    {
+     "id": 141401,
+     "life": -1
+    }
    ]
   },
   "1415": {
@@ -369,6 +471,17 @@
     {
      "id": 141501,
      "life": 30
+    }
+   ]
+  },
+  "1501": {
+   "attack_clears": [],
+   "cast": [],
+   "no_battle": true,
+   "on_hit": [
+    {
+     "id": 150101,
+     "life": -1
     }
    ]
   },
@@ -386,6 +499,17 @@
    "cast": [
     {
      "id": 150301,
+     "life": -1
+    }
+   ]
+  },
+  "1504": {
+   "attack_clears": [],
+   "cast": [],
+   "no_battle": true,
+   "on_hit": [
+    {
+     "id": 150401,
      "life": -1
     }
    ]

@@ -48,28 +48,38 @@ bool isMinion(uint32_t monsterId) {
     return rank != nullptr && rank->starts_with("Minion");
 }
 
-void castTechnique(net::Session& session, Player& player, const SceneEntity& caster) {
-    uint32_t pathId = player.roster().resolvePath(caster.avatarId);
-    const data::TechniqueInfo* technique = data::Tables::get().technique(pathId);
-    if (technique == nullptr) return;
+const data::TechniqueInfo* techniqueOf(const Player& player, const SceneEntity* caster) {
+    if (caster == nullptr) return nullptr;
+    return data::Tables::get().technique(player.roster().resolvePath(caster->avatarId));
+}
 
-    std::vector<SceneBuff> added;
-    for (const data::TechniqueBuff& cast : technique->cast) {
+void addBuffs(Player& player, std::vector<SceneBuff>& added, uint32_t entityId, uint32_t ownerAvatarId,
+              const std::vector<data::TechniqueBuff>& buffs) {
+    for (const data::TechniqueBuff& source : buffs) {
         SceneBuff buff;
-        buff.entityId = caster.entityId;
-        buff.buffId = cast.id;
-        buff.ownerAvatarId = caster.avatarId;
-        buff.lifeTime = cast.lifeTime;
+        buff.entityId = entityId;
+        buff.buffId = source.id;
+        buff.ownerAvatarId = ownerAvatarId;
+        buff.lifeTime = source.lifeTime;
         buff.addedMs = util::nowMs();
         player.sceneState().addBuff(buff);
         added.push_back(buff);
     }
+}
+
+void castTechnique(net::Session& session, Player& player, const SceneEntity& caster,
+                   const std::vector<uint32_t>& monsters = {}) {
+    const data::TechniqueInfo* technique = techniqueOf(player, &caster);
+    if (technique == nullptr) return;
+
+    std::vector<SceneBuff> added;
+    addBuffs(player, added, caster.entityId, caster.avatarId, technique->cast);
+    for (uint32_t monster : monsters) addBuffs(player, added, monster, caster.avatarId, technique->onHit);
     notify::buffsAdded(session, added);
 }
 
 void swingAttack(net::Session& session, Player& player, const SceneEntity& caster) {
-    uint32_t pathId = player.roster().resolvePath(caster.avatarId);
-    const data::TechniqueInfo* technique = data::Tables::get().technique(pathId);
+    const data::TechniqueInfo* technique = techniqueOf(player, &caster);
     if (technique == nullptr) return;
 
     std::vector<SceneBuff> cleared;
@@ -168,6 +178,14 @@ void onSceneCastSkill(net::Session& session, const proto::SceneCastSkillCsReq& r
     if (monsters.empty()) {
         if (caster != nullptr && req.skill_index == kTechnique) castTechnique(session, *player, *caster);
         if (caster != nullptr && req.skill_index == kBasicAttack) swingAttack(session, *player, *caster);
+        session.send(cmd::SceneCastSkillScRsp, rsp);
+        return;
+    }
+
+    const data::TechniqueInfo* technique = techniqueOf(*player, caster);
+    if (req.skill_index == kTechnique && technique != nullptr && !technique->startsBattle) {
+        castTechnique(session, *player, *caster, monsters);
+        reportMonsters(rsp, monsters, proto::MonsterBattleType::MONSTER_BATTLE_TYPE_NO_BATTLE);
         session.send(cmd::SceneCastSkillScRsp, rsp);
         return;
     }
