@@ -3386,7 +3386,7 @@ message BattleAvatar {
 	uint32 GDIMKFNECOK = 17;
 	repeated AvatarSkillTree CHEFGGPEJKL = 18;
 	uint32 enhanced_id = 19;
-	repeated uint32 FJBNNKFEFIH = 20;
+	repeated uint32 ex_rank_id_list = 20;
 }
 message BattleMonsterParam {
 	uint32 hard_level_group = 1;
@@ -3747,7 +3747,7 @@ message HDKEPPDIDIH {
 	uint32 CNGEOGOMPOP = 8;
 	uint32 wave = 9;
 	uint32 enhanced_id = 10;
-	repeated uint32 FJBNNKFEFIH = 11;
+	repeated uint32 ex_rank_id_list = 11;
 }
 message GHCDMMNHNHO {
 	uint32 avatar_id = 1;
@@ -6026,7 +6026,7 @@ message AvatarPathData {
 	uint32 unk_enhanced_id = 5;
 	uint64 unlock_time = 6;
 	uint32 path_equipment_id = 7;
-	repeated uint32 FJBNNKFEFIH = 8;
+	repeated uint32 ex_rank_id_list = 8;
 	uint32 rank = 10;
 	uint32 dressed_skin_id = 11;
 }

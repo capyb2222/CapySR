@@ -314,6 +314,7 @@ public:
 
     const std::vector<uint32_t>& pamSkins() const { return pamSkins_; }
     const std::map<uint32_t, uint32_t>& avatarSkins() const { return avatarSkins_; }
+    const std::vector<uint32_t>* exRanks(uint32_t avatarId) const;
     const std::vector<MusicInfo>& music() const { return music_; }
     const MusicInfo* musicTrack(uint32_t id) const;
     const std::vector<RelicSetPiece>& relicSetPieces() const { return relicSetPieces_; }
@@ -385,6 +386,7 @@ private:
     std::unordered_map<uint32_t, GoodsInfo> goods_;
     std::vector<uint32_t> pamSkins_;
     std::map<uint32_t, uint32_t> avatarSkins_;
+    std::unordered_map<uint32_t, std::vector<uint32_t>> exRanks_;
     std::vector<MusicInfo> music_;
     std::vector<RelicSetPiece> relicSetPieces_;
     std::unordered_map<uint32_t, std::vector<MessageGroupInfo>> messageGroups_;

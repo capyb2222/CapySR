@@ -11,6 +11,13 @@ namespace {
 constexpr uint64_t kFirstMetTimestamp = 1712924677;
 
 uint32_t relicSlot(uint32_t relicId) { return relicId % 10; }
+
+std::vector<uint32_t> exRanksOf(uint32_t avatarId) {
+    const data::Tables& tables = data::Tables::get();
+    const std::vector<uint32_t>* ranks = tables.exRanks(avatarId);
+    if (ranks == nullptr) ranks = tables.exRanks(tables.baseAvatarId(avatarId));
+    return ranks != nullptr ? *ranks : std::vector<uint32_t>{};
+}
 }
 
 uint32_t relicUniqueId(uint32_t internalUid) { return internalUid + 1; }
@@ -120,6 +127,7 @@ proto::AvatarPathData Roster::toPathData(const Avatar& avatar) const {
     out.avatar_id = avatar.avatarId;
     out.rank = avatar.rank;
     out.unk_enhanced_id = avatar.enhancedId;
+    out.ex_rank_id_list = exRanksOf(avatar.avatarId);
     out.dressed_skin_id = skinOf(avatar.avatarId);
     if (const Lightcone* lc = lightconeOf(avatar.avatarId)) {
         out.path_equipment_id = equipmentUniqueId(lc->internalUid);
@@ -207,6 +215,7 @@ proto::BattleAvatar Roster::toBattleAvatar(uint32_t baseId, uint32_t index,
     out.promotion = src != nullptr ? src->promotion : (info != nullptr ? info->maxPromotion : 6);
     out.rank = src != nullptr ? src->rank : (info != nullptr ? info->maxRank : 6);
     out.enhanced_id = src != nullptr ? src->enhancedId : 0;
+    out.ex_rank_id_list = exRanksOf(pathId);
 
     auto& bar = out.sp_bar.emplace();
     if (src != nullptr) {

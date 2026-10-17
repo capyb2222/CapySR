@@ -701,6 +701,14 @@ bool Tables::load(const std::vector<std::string>& sources) {
             if (id != 0 && avatarId != 0) avatarSkins_.emplace(id, avatarId);
         }
 
+        for (const json* row : table("AvatarExRankConfig.json")) {
+            uint32_t id = u32(*row, "ExRankID");
+            uint32_t avatarId = u32(*row, "AvatarID");
+            if (id == 0 || avatarId == 0) continue;
+            std::vector<uint32_t>& ranks = exRanks_[avatarId];
+            if (std::find(ranks.begin(), ranks.end(), id) == ranks.end()) ranks.push_back(id);
+        }
+
         for (const json* row : table("BackGroundMusic.json")) {
             uint32_t id = u32(*row, "ID");
             if (id == 0 || musicTrack(id) != nullptr) continue;
@@ -1137,6 +1145,11 @@ std::vector<const ShopInfo*> Tables::shopsOfType(uint32_t type) const {
     }
     std::sort(out.begin(), out.end(), [](const ShopInfo* a, const ShopInfo* b) { return a->id < b->id; });
     return out;
+}
+
+const std::vector<uint32_t>* Tables::exRanks(uint32_t avatarId) const {
+    auto it = exRanks_.find(avatarId);
+    return it == exRanks_.end() ? nullptr : &it->second;
 }
 
 const MusicInfo* Tables::musicTrack(uint32_t id) const {
