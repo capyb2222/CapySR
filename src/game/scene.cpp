@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <map>
 #include <string>
+#include <utility>
 
 #include "core/config.h"
 #include "core/logger.h"
@@ -46,6 +47,7 @@ proto::MotionInfo motionOf(const data::ResVector& pos, const data::ResVector& ro
 
 void SceneState::reset() {
     entities_.clear();
+    buffs_.clear();
     propCursor_ = kPropEntityIdBase;
     npcCursor_ = kNpcEntityIdBase;
     monsterCursor_ = kMonsterEntityIdBase;
@@ -54,17 +56,27 @@ void SceneState::reset() {
 void SceneState::add(const SceneEntity& entity) { entities_.push_back(entity); }
 
 void SceneState::remove(uint32_t entityId) {
-    entities_.erase(std::remove_if(entities_.begin(), entities_.end(),
-                                   [&](const SceneEntity& e) { return e.entityId == entityId; }),
-                    entities_.end());
+    std::erase_if(entities_, [&](const SceneEntity& e) { return e.entityId == entityId; });
+    std::erase_if(buffs_, [&](const SceneBuff& b) { return b.entityId == entityId; });
 }
 
 void SceneState::removeKind(EntityKind kind) {
-    entities_.erase(
-        std::remove_if(entities_.begin(), entities_.end(),
-                       [&](const SceneEntity& e) { return e.kind == kind; }),
-        entities_.end());
+    std::erase_if(entities_, [&](const SceneEntity& e) { return e.kind == kind; });
+    std::erase_if(buffs_, [&](const SceneBuff& b) { return find(b.entityId) == nullptr; });
 }
+
+void SceneState::addBuff(const SceneBuff& buff) {
+    removeBuff(buff.entityId, buff.buffId);
+    buffs_.push_back(buff);
+}
+
+bool SceneState::removeBuff(uint32_t entityId, uint32_t buffId) {
+    return std::erase_if(buffs_, [&](const SceneBuff& b) {
+               return b.entityId == entityId && b.buffId == buffId;
+           }) != 0;
+}
+
+std::vector<SceneBuff> SceneState::takeBuffs() { return std::exchange(buffs_, {}); }
 
 const SceneEntity* SceneState::find(uint32_t entityId) const {
     for (const SceneEntity& entity : entities_) {
@@ -121,6 +133,13 @@ proto::LineupInfo activeLineup(const Player& player) {
     if (player.challenge().active) return challenge::lineup(player, player.challenge().stage);
     if (player.peak().active) return peak::lineup(player);
     return lineupInfo(player);
+}
+
+uint32_t activeLeader(const Player& player) {
+    if (player.tierce().active) return player.tierce().leader;
+    if (player.challenge().active) return player.challenge().leader;
+    if (player.peak().active) return player.peak().leader;
+    return player.lineups().leaderSlot(player.lineups().curIndex());
 }
 
 void setActiveLeader(Player& player, uint32_t slot) {
@@ -210,8 +229,7 @@ bool load(Player& player, uint32_t entryId, uint32_t teleportId, bool commit,
     scene.world_id = fixWorldId(floor->worldId);
     scene.lighten_section_list = floor->sections;
     bool arenaTeam = arena != nullptr && arena->party != nullptr;
-    scene.leader_entity_id =
-        arenaTeam ? 1 : player.lineups().leaderSlot(player.lineups().curIndex()) + 1;
+    scene.leader_entity_id = activeLeader(player) + 1;
     scene.scene_identifier.emplace().floor_id = floor->floorId;
     for (const auto& [name, value] : savedValuesOf(*floor)) scene.floor_saved_data[name] = value;
 
@@ -219,6 +237,7 @@ bool load(Player& player, uint32_t entryId, uint32_t teleportId, bool commit,
 
     SceneState& state = player.sceneState();
     state.reset();
+    if (commit) state.setSpawn(spawn);
 
     std::vector<uint32_t> loadedNpcs;
     std::vector<uint32_t> party = player.lineups().curMembers();

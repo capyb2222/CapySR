@@ -156,6 +156,7 @@ SceneCastSkillCsReq
 SceneCastSkillScRsp
 SceneCastSkillCostMpCsReq
 SceneCastSkillCostMpScRsp
+SyncEntityBuffChangeListScNotify
 StartCocoonStageCsReq
 StartCocoonStageScRsp
 QuickStartCocoonStageCsReq
@@ -195,6 +196,7 @@ TakeChallengeRewardCsReq
 TakeChallengeRewardScRsp
 ChallengeLineupNotify
 ChallengeSettleNotify
+ChallengeBossPhaseSettleNotify
 
 GetChallengeTierceDataCsReq
 GetChallengeTierceDataScRsp

@@ -19,21 +19,24 @@
 
 namespace game {
 namespace {
-Player* playerOf(net::Session& session, const char* what) {
-    Player* player = session.player();
-    if (player == nullptr) logging::warn("game", "{} before login", what);
-    return player;
-}
-
+constexpr uint32_t kBasicAttack = 0;
+constexpr uint32_t kTechnique = 1;
 constexpr uint32_t kFodderKillers[] = {1308, 1408, 1506, 1510};
 
-bool clearsFodder(const Player& player, uint32_t skillIndex, uint32_t casterEntityId) {
-    if (skillIndex == 0 || casterEntityId == 0) return false;
-    if (player.challenge().active || player.peak().active || player.tierce().active) return false;
-    std::vector<uint32_t> party = player.lineups().curMembers();
-    if (casterEntityId > party.size()) return false;
-    uint32_t avatarId = party[casterEntityId - 1];
-    return std::find(std::begin(kFodderKillers), std::end(kFodderKillers), avatarId) !=
+int64_t now() { return static_cast<int64_t>(util::nowSec()); }
+
+const SceneEntity* actorOf(const Player& player, uint32_t entityId) {
+    const SceneEntity* entity = player.sceneState().find(entityId);
+    return entity != nullptr && entity->kind == EntityKind::Actor ? entity : nullptr;
+}
+
+bool inChallenge(const Player& player) {
+    return player.challenge().active || player.peak().active || player.tierce().active;
+}
+
+bool clearsFodder(const Player& player, uint32_t skillIndex, const SceneEntity* caster) {
+    if (skillIndex != kTechnique || caster == nullptr || inChallenge(player)) return false;
+    return std::find(std::begin(kFodderKillers), std::end(kFodderKillers), caster->avatarId) !=
            std::end(kFodderKillers);
 }
 
@@ -42,35 +45,107 @@ bool isMinion(uint32_t monsterId) {
     const data::MonsterInfo* monster = tables.monster(monsterId);
     if (monster == nullptr) return false;
     const std::string* rank = tables.monsterRank(monster->templateId);
-    return rank != nullptr && rank->rfind("Minion", 0) == 0;
+    return rank != nullptr && rank->starts_with("Minion");
 }
 
-void applyChallenge(const Player& player, BattleRequest& request) {
-    const ChallengeRun& run = player.challenge();
-    if (!run.active) return;
-    const data::ChallengeInfo* config = data::Tables::get().challenge(run.challengeId);
-    if (config == nullptr) return;
+void castTechnique(net::Session& session, Player& player, const SceneEntity& caster) {
+    uint32_t pathId = player.roster().resolvePath(caster.avatarId);
+    const data::TechniqueInfo* technique = data::Tables::get().technique(pathId);
+    if (technique == nullptr) return;
 
-    uint32_t half = run.stage > 1 ? 1u : 0u;
-    request.party = run.party[half];
-    request.mazeBuffId = config->mazeBuffId;
-    request.stageBuffId = run.buffs[half];
-    request.roundsLimit = run.roundsLeft;
-    request.scoreSoFar = run.totalScore();
-    request.battleTargetIds = config->battleTargetIds;
-    switch (config->kind) {
-        case data::ChallengeKind::Story:
-            request.battleType = "PF";
-            break;
-        case data::ChallengeKind::Boss:
-            request.battleType = "AS";
-            break;
-        case data::ChallengeKind::Memory:
-            break;
+    std::vector<SceneBuff> added;
+    for (const data::TechniqueBuff& cast : technique->cast) {
+        SceneBuff buff;
+        buff.entityId = caster.entityId;
+        buff.buffId = cast.id;
+        buff.ownerAvatarId = caster.avatarId;
+        buff.lifeTime = cast.lifeTime;
+        buff.addedMs = util::nowMs();
+        player.sceneState().addBuff(buff);
+        added.push_back(buff);
+    }
+    notify::buffsAdded(session, added);
+}
+
+void swingAttack(net::Session& session, Player& player, const SceneEntity& caster) {
+    uint32_t pathId = player.roster().resolvePath(caster.avatarId);
+    const data::TechniqueInfo* technique = data::Tables::get().technique(pathId);
+    if (technique == nullptr) return;
+
+    std::vector<SceneBuff> cleared;
+    for (uint32_t buffId : technique->attackClears) {
+        if (player.sceneState().removeBuff(caster.entityId, buffId)) {
+            cleared.push_back({.entityId = caster.entityId, .buffId = buffId});
+        }
+    }
+    notify::buffsRemoved(session, cleared);
+}
+
+void consumeSceneBuffs(net::Session& session, Player& player) {
+    notify::buffsRemoved(session, player.sceneState().takeBuffs());
+}
+
+std::vector<uint32_t> struckMonsters(const Player& player, const proto::SceneCastSkillCsReq& req,
+                                     uint32_t ambusher) {
+    std::vector<uint32_t> monsters;
+    auto collect = [&](uint32_t id) {
+        const SceneEntity* entity = player.sceneState().find(id);
+        if (entity == nullptr || entity->kind != EntityKind::Monster) return;
+        if (std::find(monsters.begin(), monsters.end(), id) == monsters.end()) monsters.push_back(id);
+    };
+    if (ambusher != 0) collect(ambusher);
+    for (uint32_t id : req.hit_target_entity_id_list) collect(id);
+    for (uint32_t id : req.assist_monster_entity_id_list) collect(id);
+    for (const proto::AssistMonsterEntityInfo& info : req.assist_monster_entity_info) {
+        for (uint32_t id : info.entity_id_list) collect(id);
+    }
+    return monsters;
+}
+
+void reportMonsters(proto::SceneCastSkillScRsp& rsp, const std::vector<uint32_t>& entityIds,
+                    proto::MonsterBattleType type) {
+    for (uint32_t id : entityIds) {
+        proto::HitMonsterBattleInfo hit;
+        hit.target_monster_entity_id = id;
+        hit.monster_battle_type = type;
+        rsp.monster_battle_info.push_back(hit);
     }
 }
 
-void applyFarmElement(Player& player, BattleRequest& request);
+bool affordable(Player& player, const BattleRequest& request) {
+    if (request.staminaCost == 0 || battle::srToolsTakesOver(player, request)) return true;
+    inventory::refreshStamina(player, now());
+    return player.stamina() >= request.staminaCost;
+}
+
+void applyFarmElement(Player& player, BattleRequest& request) {
+    const FarmElementActivation& active = player.farmElement();
+    const std::vector<uint32_t>& ids = request.monsterEntityIds;
+    if (active.entityId == 0 || std::find(ids.begin(), ids.end(), active.entityId) == ids.end()) return;
+
+    const data::Tables& tables = data::Tables::get();
+    uint32_t worldLevel = active.worldLevel != 0 ? active.worldLevel : player.worldLevel();
+    const data::FarmElementInfo* element =
+        tables.farmElement(tables.farmElementStage(active.elementId, worldLevel));
+    if (element == nullptr) {
+        logging::warn("battle", "activated farm element {} names no shadow at world level {}",
+                      active.elementId, worldLevel);
+        return;
+    }
+    request.staminaCost = element->staminaCost;
+    request.mappingInfoId = element->mappingInfoId;
+    request.worldLevel = element->worldLevel != 0 ? element->worldLevel : worldLevel;
+    if (!affordable(player, request)) {
+        logging::info("battle", "not enough stamina for shadow {}", element->id);
+        request.staminaCost = 0;
+        request.mappingInfoId = 0;
+    }
+}
+
+proto::SceneBattleInfo startBattle(net::Session& session, Player& player, const BattleRequest& request) {
+    consumeSceneBuffs(session, player);
+    return battle::create(player, request);
+}
 
 void onSceneCastSkill(net::Session& session, const proto::SceneCastSkillCsReq& req) {
     Player* player = playerOf(session, "SceneCastSkill");
@@ -80,27 +155,10 @@ void onSceneCastSkill(net::Session& session, const proto::SceneCastSkillCsReq& r
     rsp.retcode = 0;
     rsp.cast_entity_id = req.cast_entity_id;
 
-    uint32_t caster = 0;
-    uint32_t ambusher = 0;
-    if (const SceneEntity* attacker = player->sceneState().find(req.attacked_by_entity_id)) {
-        if (attacker->kind == EntityKind::Actor) caster = attacker->entityId;
-        if (attacker->kind == EntityKind::Monster) ambusher = attacker->entityId;
-    }
-
-    std::vector<uint32_t> monsters;
-    auto collect = [&](uint32_t id) {
-        const SceneEntity* entity = player->sceneState().find(id);
-        if (entity == nullptr || entity->kind != EntityKind::Monster) return;
-        if (std::find(monsters.begin(), monsters.end(), id) == monsters.end()) {
-            monsters.push_back(id);
-        }
-    };
-    if (ambusher != 0) collect(ambusher);
-    for (uint32_t id : req.hit_target_entity_id_list) collect(id);
-    for (uint32_t id : req.assist_monster_entity_id_list) collect(id);
-    for (const proto::AssistMonsterEntityInfo& info : req.assist_monster_entity_info) {
-        for (uint32_t id : info.entity_id_list) collect(id);
-    }
+    const SceneEntity* swinger = player->sceneState().find(req.attacked_by_entity_id);
+    const SceneEntity* caster = actorOf(*player, req.attacked_by_entity_id);
+    uint32_t ambusher = swinger != nullptr && swinger->kind == EntityKind::Monster ? swinger->entityId : 0;
+    std::vector<uint32_t> monsters = struckMonsters(*player, req, ambusher);
 
     logging::debug("battle", "cast {} by {} skill {} hit {} target(s), {} of them monsters",
                    req.cast_entity_id, req.attacked_by_entity_id, req.skill_index,
@@ -108,44 +166,36 @@ void onSceneCastSkill(net::Session& session, const proto::SceneCastSkillCsReq& r
                    monsters.size());
 
     if (monsters.empty()) {
+        if (caster != nullptr && req.skill_index == kTechnique) castTechnique(session, *player, *caster);
+        if (caster != nullptr && req.skill_index == kBasicAttack) swingAttack(session, *player, *caster);
         session.send(cmd::SceneCastSkillScRsp, rsp);
         return;
     }
 
-    auto report = [&](const std::vector<uint32_t>& ids, proto::MonsterBattleType type) {
-        for (uint32_t id : ids) {
-            proto::HitMonsterBattleInfo hit;
-            hit.target_monster_entity_id = id;
-            hit.monster_battle_type = type;
-            rsp.monster_battle_info.push_back(hit);
-        }
-    };
-
     if (clearsFodder(*player, req.skill_index, caster)) {
-        std::vector<uint32_t> killed;
-        for (uint32_t entityId : monsters) {
+        bool allMinions = std::all_of(monsters.begin(), monsters.end(), [&](uint32_t entityId) {
             const SceneEntity* entity = player->sceneState().find(entityId);
-            if (entity != nullptr && isMinion(entity->configId)) killed.push_back(entityId);
-        }
-        if (killed.size() == monsters.size()) {
-            report(killed, proto::MonsterBattleType::MONSTER_BATTLE_TYPE_DIRECT_DIE_SKIP_BATTLE);
-            notify::monstersRemoved(session, *player, killed);
+            return entity != nullptr && isMinion(entity->configId);
+        });
+        if (allMinions) {
+            reportMonsters(rsp, monsters, proto::MonsterBattleType::MONSTER_BATTLE_TYPE_DIRECT_DIE_SKIP_BATTLE);
+            notify::monstersRemoved(session, *player, monsters);
             session.send(cmd::SceneCastSkillScRsp, rsp);
             return;
         }
     }
 
     BattleRequest request;
-    request.casterEntityId = caster;
+    request.casterEntityId = caster != nullptr ? caster->entityId : 0;
     request.attackedByEntityId = ambusher;
     request.skillIndex = req.skill_index;
     request.monsterEntityIds = monsters;
-    applyChallenge(*player, request);
-    applyFarmElement(*player, request);
+    challenge::prepareBattle(*player, request);
     tierce::prepareBattle(*player, request);
     peak::prepareBattle(*player, request);
-    rsp.battle_info = battle::create(*player, request);
-    report(monsters, proto::MonsterBattleType::MONSTER_BATTLE_TYPE_TRIGGER_BATTLE);
+    applyFarmElement(*player, request);
+    rsp.battle_info = startBattle(session, *player, request);
+    reportMonsters(rsp, monsters, proto::MonsterBattleType::MONSTER_BATTLE_TYPE_TRIGGER_BATTLE);
     session.send(cmd::SceneCastSkillScRsp, rsp);
 }
 
@@ -167,7 +217,15 @@ void onSceneCastSkillCostMp(net::Session& session, const proto::SceneCastSkillCo
     session.send(cmd::SceneCastSkillCostMpScRsp, rsp);
 }
 
-int64_t now() { return static_cast<int64_t>(util::nowSec()); }
+void retreatToStart(net::Session& session, Player& player) {
+    const Position& start = player.sceneState().spawn();
+    player.position() = start;
+
+    proto::SceneEntityMoveScNotify move;
+    move.entry_id = player.location().entryId;
+    move.motion = toMotion(start);
+    session.send(cmd::SceneEntityMoveScNotify, move);
+}
 
 std::vector<uint32_t> defeated(const Player& player, const std::vector<uint32_t>& entityIds) {
     const data::Tables& tables = data::Tables::get();
@@ -206,12 +264,6 @@ BattleRequest cocoonRequest(uint32_t cocoonId, uint32_t wave, uint32_t worldLeve
     return request;
 }
 
-bool affordable(Player& player, const BattleRequest& request) {
-    if (request.staminaCost == 0 || battle::srToolsTakesOver(player, request)) return true;
-    inventory::refreshStamina(player, now());
-    return player.stamina() >= request.staminaCost;
-}
-
 std::vector<data::ItemStack> payOut(net::Session& session, Player& player, uint32_t mappingInfoId,
                                     uint32_t worldLevel, uint32_t runs, uint32_t cost) {
     std::vector<data::ItemStack> drops;
@@ -230,30 +282,6 @@ std::vector<data::ItemStack> payOut(net::Session& session, Player& player, uint3
     return drops;
 }
 
-void applyFarmElement(Player& player, BattleRequest& request) {
-    const FarmElementActivation& active = player.farmElement();
-    const std::vector<uint32_t>& ids = request.monsterEntityIds;
-    if (active.entityId == 0 || std::find(ids.begin(), ids.end(), active.entityId) == ids.end()) return;
-
-    const data::Tables& tables = data::Tables::get();
-    uint32_t worldLevel = active.worldLevel != 0 ? active.worldLevel : player.worldLevel();
-    const data::FarmElementInfo* element =
-        tables.farmElement(tables.farmElementStage(active.elementId, worldLevel));
-    if (element == nullptr) {
-        logging::warn("battle", "activated farm element {} names no shadow at world level {}",
-                      active.elementId, worldLevel);
-        return;
-    }
-    request.staminaCost = element->staminaCost;
-    request.mappingInfoId = element->mappingInfoId;
-    request.worldLevel = element->worldLevel != 0 ? element->worldLevel : worldLevel;
-    if (!affordable(player, request)) {
-        logging::info("battle", "not enough stamina for shadow {}", element->id);
-        request.staminaCost = 0;
-        request.mappingInfoId = 0;
-    }
-}
-
 void onStartCocoonStage(net::Session& session, const proto::StartCocoonStageCsReq& req) {
     Player* player = playerOf(session, "StartCocoonStage");
     if (player == nullptr) return;
@@ -267,7 +295,7 @@ void onStartCocoonStage(net::Session& session, const proto::StartCocoonStageCsRe
         rsp.retcode = fail(proto::Retcode::RET_LACK_STAMINA);
     } else {
         rsp.retcode = 0;
-        rsp.battle_info = battle::create(*player, request);
+        rsp.battle_info = startBattle(session, *player, request);
     }
     session.send(cmd::StartCocoonStageScRsp, rsp);
 }
@@ -287,7 +315,7 @@ void onQuickStartCocoonStage(net::Session& session,
     } else {
         rsp.retcode = 0;
         auto& info = rsp.battle_info.emplace();
-        info = battle::create(*player, request);
+        info = startBattle(session, *player, request);
         info.world_level = worldLevel;
     }
     session.send(cmd::QuickStartCocoonStageScRsp, rsp);
@@ -320,7 +348,7 @@ void onQuickStartFarmElement(net::Session& session,
     } else {
         rsp.retcode = 0;
         auto& info = rsp.battle_info.emplace();
-        info = battle::create(*player, request);
+        info = startBattle(session, *player, request);
         info.world_level = worldLevel;
     }
     session.send(cmd::QuickStartFarmElementScRsp, rsp);
@@ -336,7 +364,7 @@ void onSceneEnterStage(net::Session& session, const proto::SceneEnterStageCsReq&
 
     proto::SceneEnterStageScRsp rsp;
     rsp.retcode = 0;
-    rsp.battle_info = battle::create(*player, request);
+    rsp.battle_info = startBattle(session, *player, request);
     session.send(cmd::SceneEnterStageScRsp, rsp);
 }
 
@@ -395,7 +423,7 @@ void onReEnterLastElementStage(net::Session& session,
         rsp.retcode = fail(proto::Retcode::RET_LACK_STAMINA);
     } else {
         rsp.retcode = 0;
-        rsp.battle_info = battle::create(*player, request);
+        rsp.battle_info = startBattle(session, *player, request);
     }
     session.send(cmd::ReEnterLastElementStageScRsp, rsp);
 }
@@ -468,6 +496,9 @@ void onPveBattleResult(net::Session& session, const proto::PVEBattleResultCsReq&
     context.active = false;
     context.monsterEntityIds.clear();
 
+    if (req.end_status == proto::BattleEndStatus::BATTLE_END_QUIT && inChallenge(*player)) {
+        retreatToStart(session, *player);
+    }
     challenge::battleFinished(session, *player, req);
     tierce::battleFinished(session, *player, req);
     peak::battleFinished(session, *player, req);

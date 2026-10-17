@@ -11,12 +11,6 @@
 
 namespace game {
 namespace {
-Player* playerOf(net::Session& session, const char* what) {
-    Player* player = session.player();
-    if (player == nullptr) logging::warn("game", "{} before login", what);
-    return player;
-}
-
 void pushLineup(net::Session& session, const Player& player) {
     uint32_t stage = player.tierce().stage;
 

@@ -17,12 +17,6 @@ namespace {
 constexpr uint32_t kStockedMaterials[] = {101, 102};
 constexpr uint32_t kStockedAmount = 999999;
 
-Player* playerOf(net::Session& session, const char* what) {
-    Player* player = session.player();
-    if (player == nullptr) logging::warn("game", "{} before login", what);
-    return player;
-}
-
 bool stocked(uint32_t tid) {
     for (uint32_t id : kStockedMaterials) {
         if (id == tid) return true;

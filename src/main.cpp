@@ -51,6 +51,7 @@ int main(int argc, char** argv) {
     if (!root.empty()) logging::debug("capysr", "working directory: {}", root);
 
     data::Tables::get().load(config.paths.dataSources);
+    data::Tables::get().loadTechniques(config.paths.techniques);
     data::GridFight::get().load(config.paths.dataSources);
     data::SceneRes::get().load(config.paths.sceneRes);
     data::SceneRes::get().loadAnchors(config.paths.anchors);

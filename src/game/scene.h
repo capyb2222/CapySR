@@ -40,6 +40,15 @@ struct SceneEntity {
     uint32_t state = 0;
 };
 
+struct SceneBuff {
+    uint32_t entityId = 0;
+    uint32_t buffId = 0;
+    uint32_t level = 1;
+    uint32_t ownerAvatarId = 0;
+    float lifeTime = -1.0f;
+    uint64_t addedMs = 0;
+};
+
 class SceneState {
 public:
     void reset();
@@ -51,12 +60,22 @@ public:
     SceneEntity* find(uint32_t entityId);
     const std::vector<SceneEntity>& entities() const { return entities_; }
 
+    void addBuff(const SceneBuff& buff);
+    bool removeBuff(uint32_t entityId, uint32_t buffId);
+    std::vector<SceneBuff> takeBuffs();
+    const std::vector<SceneBuff>& buffs() const { return buffs_; }
+
+    const Position& spawn() const { return spawn_; }
+    void setSpawn(const Position& at) { spawn_ = at; }
+
     uint32_t nextPropEntityId() { return ++propCursor_; }
     uint32_t nextNpcEntityId() { return ++npcCursor_; }
     uint32_t nextMonsterEntityId() { return ++monsterCursor_; }
 
 private:
     std::vector<SceneEntity> entities_;
+    std::vector<SceneBuff> buffs_;
+    Position spawn_;
     uint32_t propCursor_ = kPropEntityIdBase;
     uint32_t npcCursor_ = kNpcEntityIdBase;
     uint32_t monsterCursor_ = kMonsterEntityIdBase;
@@ -77,6 +96,7 @@ bool load(Player& player, uint32_t entryId, uint32_t teleportId, bool commit,
 proto::LineupInfo lineupInfo(const Player& player, uint32_t index);
 proto::LineupInfo lineupInfo(const Player& player);
 proto::LineupInfo activeLineup(const Player& player);
+uint32_t activeLeader(const Player& player);
 void setActiveLeader(Player& player, uint32_t slot);
 proto::SceneMapInfo mapInfo(const Player& player, uint32_t floorId);
 

@@ -93,6 +93,7 @@ bool Config::load(const std::string& path) {
         pick(*it, "scene_res", paths.sceneRes);
         pick(*it, "anchors", paths.anchors);
         pick(*it, "sections", paths.sections);
+        pick(*it, "techniques", paths.techniques);
         pick(*it, "resources", paths.resources);
     }
     if (auto it = j.find("gameplay"); it != j.end() && it->is_object()) {

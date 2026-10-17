@@ -95,5 +95,36 @@ void monstersRemoved(net::Session& session, Player& player,
     session.send(cmd::SceneGroupRefreshScNotify, refresh);
     for (uint32_t entityId : entityIds) player.sceneState().remove(entityId);
 }
+
+void buffsAdded(net::Session& session, const std::vector<SceneBuff>& buffs) {
+    if (buffs.empty()) return;
+    proto::SyncEntityBuffChangeListScNotify notify;
+    for (const SceneBuff& buff : buffs) {
+        auto& change = notify.entity_buff_change_list.emplace_back();
+        change.entity_id = buff.entityId;
+        change.reason = proto::SceneEntityBuffChangeType::SCENE_ENTITY_BUFF_CHANGE_TYPE_ADD_MAZEBUFF;
+        auto& info = change.buff_change_info.emplace();
+        info.buff_id = buff.buffId;
+        info.level = buff.level;
+        info.base_avatar_id = buff.ownerAvatarId;
+        info.add_time_ms = buff.addedMs;
+        info.life_time = buff.lifeTime;
+        info.count = 1;
+        change.KKNBOACNCON_case = proto::EntityBuffChangeInfo::k_buff_change_info;
+    }
+    session.send(cmd::SyncEntityBuffChangeListScNotify, notify);
+}
+
+void buffsRemoved(net::Session& session, const std::vector<SceneBuff>& buffs) {
+    if (buffs.empty()) return;
+    proto::SyncEntityBuffChangeListScNotify notify;
+    for (const SceneBuff& buff : buffs) {
+        auto& change = notify.entity_buff_change_list.emplace_back();
+        change.entity_id = buff.entityId;
+        change.remove_buff_id = buff.buffId;
+        change.KKNBOACNCON_case = proto::EntityBuffChangeInfo::k_remove_buff_id;
+    }
+    session.send(cmd::SyncEntityBuffChangeListScNotify, notify);
+}
 }
 }

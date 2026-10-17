@@ -13,6 +13,7 @@ class Session;
 
 namespace game {
 class Player;
+struct BattleRequest;
 
 namespace challenge {
 proto::GetChallengeScRsp history(const Player* player = nullptr);
@@ -23,6 +24,7 @@ proto::TakeChallengeRewardScRsp takeRewards(Player& player, uint32_t groupId,
 proto::GetChallengeGroupStatisticsScRsp statistics(const Player& player, uint32_t groupId);
 
 proto::CurChallenge current(const Player& player);
+void prepareBattle(const Player& player, BattleRequest& request);
 proto::LineupInfo lineup(const Player& player, uint32_t stage);
 
 const ChallengeArena* arena(const Player& player, ChallengeArena& storage);

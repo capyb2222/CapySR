@@ -12,12 +12,6 @@
 
 namespace game {
 namespace {
-Player* playerOf(net::Session& session, const char* what) {
-    Player* player = session.player();
-    if (player == nullptr) logging::warn("game", "{} before login", what);
-    return player;
-}
-
 void onGetPamSkinData(net::Session& session, const proto::GetPamSkinDataCsReq&) {
     Player* player = playerOf(session, "GetPamSkinData");
     if (player == nullptr) return;

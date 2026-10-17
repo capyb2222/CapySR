@@ -172,6 +172,12 @@ void registerMiscHandlers() {
                                               onSyncClientResVersion);
 }
 
+Player* playerOf(net::Session& session, const char* what) {
+    Player* player = session.player();
+    if (player == nullptr) logging::warn("game", "{} before login", what);
+    return player;
+}
+
 void registerAllHandlers() {
     registerLoginHandlers();
     registerAvatarHandlers();

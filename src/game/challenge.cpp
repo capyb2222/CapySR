@@ -7,6 +7,7 @@
 #include "core/config.h"
 #include "core/logger.h"
 #include "data/excel.h"
+#include "game/battle.h"
 #include "game/inventory.h"
 #include "game/player.h"
 #include "net/cmd_ids.h"
@@ -147,11 +148,58 @@ proto::CurChallenge current(const Player& player) {
     cur.dead_avatar_num = run.deadAvatars;
     cur.score_id = run.score[0];
     cur.score_two = run.score[1];
-    if (config != nullptr && config->roundLimit >= run.roundsLeft) {
-        cur.round_count = config->roundLimit - run.roundsLeft;
+
+    std::vector<uint32_t> blessings;
+    for (uint32_t buffId : run.buffs) {
+        if (buffId != 0) blessings.push_back(buffId);
     }
-    cur.stage_info.emplace();
+    auto& stage = cur.stage_info.emplace();
+    if (config == nullptr) return cur;
+
+    switch (config->kind) {
+        case data::ChallengeKind::Memory:
+            cur.round_count = config->roundLimit > run.roundsLeft ? config->roundLimit - run.roundsLeft : 0;
+            break;
+        case data::ChallengeKind::Story:
+            cur.round_count = config->roundLimit;
+            stage.cur_story_buffs.emplace().buff_list = blessings;
+            stage.KKNBOACNCON_case = proto::ChallengeCurBuffInfo::k_cur_story_buffs;
+            break;
+        case data::ChallengeKind::Boss: {
+            cur.round_count = config->roundLimit;
+            auto& boss = stage.cur_boss_buffs.emplace();
+            boss.buff_list = blessings;
+            boss.challenge_boss_const = 1;
+            stage.KKNBOACNCON_case = proto::ChallengeCurBuffInfo::k_cur_boss_buffs;
+            break;
+        }
+    }
     return cur;
+}
+
+void prepareBattle(const Player& player, BattleRequest& request) {
+    const data::ChallengeInfo* config = configOf(player);
+    if (config == nullptr) return;
+    const ChallengeRun& run = player.challenge();
+
+    request.party = run.curParty();
+    request.mazeBuffId = config->mazeBuffId;
+    request.stageBuffId = run.buffs[half(run.stage)];
+    request.scoreSoFar = run.totalScore();
+    request.battleTargetIds = config->battleTargetIds;
+    switch (config->kind) {
+        case data::ChallengeKind::Memory:
+            request.roundsLimit = run.roundsLeft;
+            break;
+        case data::ChallengeKind::Story:
+            request.roundsLimit = config->roundLimit;
+            request.battleType = "PF";
+            break;
+        case data::ChallengeKind::Boss:
+            request.roundsLimit = config->roundLimit;
+            request.battleType = "AS";
+            break;
+    }
 }
 
 const ChallengeArena* arena(const Player& player, ChallengeArena& storage) {
@@ -356,6 +404,58 @@ void pushLineup(net::Session& session, const Player& player) {
     session.send(cmd::SyncLineupNotify, sync);
 }
 
+void scoreBattle(ChallengeRun& run, const data::ChallengeInfo& config,
+                 const proto::PVEBattleResultCsReq& req) {
+    if (!req.stt) return;
+    const auto& stt = *req.stt;
+    uint32_t& score = run.score[half(run.stage)];
+
+    switch (config.kind) {
+        case data::ChallengeKind::Memory:
+            for (const proto::AvatarBattleInfo& avatar : stt.battle_avatar_list) {
+                if (avatar.avatar_status && avatar.avatar_status->left_hp == 0) ++run.deadAvatars;
+            }
+            run.roundsLeft = run.roundsLeft > stt.round_cnt ? run.roundsLeft - stt.round_cnt : 1;
+            break;
+        case data::ChallengeKind::Story: {
+            uint32_t before = run.totalScore() - score;
+            score = stt.challenge_score > before ? stt.challenge_score - before : 0;
+            break;
+        }
+        case data::ChallengeKind::Boss: {
+            auto targets = stt.battle_target_info.find(1);
+            if (targets == stt.battle_target_info.end()) break;
+            score = 0;
+            for (const proto::BattleTarget& target : targets->second.battle_target_list) {
+                score += target.progress;
+            }
+            break;
+        }
+    }
+}
+
+void settleBossPhase(net::Session& session, const Player& player,
+                     const proto::PVEBattleResultCsReq& req, bool last) {
+    const ChallengeRun& run = player.challenge();
+    proto::ChallengeBossPhaseSettleNotify notify;
+    notify.challenge_id = run.challengeId;
+    notify.phase = run.stage;
+    notify.is_second_half = run.stage > 1;
+    notify.is_win = last;
+    notify.star = last ? stars(player) : 0;
+    notify.challenge_score = run.score[0];
+    notify.score_two = run.score[1];
+    notify.page_type = 1;
+    notify.is_reward = true;
+    if (req.stt) {
+        auto targets = req.stt->battle_target_info.find(1);
+        if (targets != req.stt->battle_target_info.end()) {
+            notify.battle_target_list = targets->second.battle_target_list;
+        }
+    }
+    session.send(cmd::ChallengeBossPhaseSettleNotify, notify);
+}
+
 void settle(net::Session& session, Player& player, bool win) {
     ChallengeRun& run = player.challenge();
     run.status = win ? proto::ChallengeStatus::CHALLENGE_FINISH
@@ -406,33 +506,26 @@ bool battleFinished(net::Session& session, Player& player,
     ChallengeRun& run = player.challenge();
     const data::ChallengeInfo* config = configOf(player);
     if (config == nullptr) return false;
+    if (req.end_status == proto::BattleEndStatus::BATTLE_END_QUIT) return true;
 
-    if (req.stt) {
-        uint32_t total = req.stt->challenge_score;
-        uint32_t before = run.totalScore();
-        run.score[half(run.stage)] = total > before ? total - before : 0;
-    }
-
-    if (req.end_status != proto::BattleEndStatus::BATTLE_END_WIN) {
-        if (req.end_status != proto::BattleEndStatus::BATTLE_END_QUIT) {
-            settle(session, player, false);
-        }
+    bool won = req.end_status == proto::BattleEndStatus::BATTLE_END_WIN;
+    bool timedOut = req.end_status == proto::BattleEndStatus::BATTLE_END_LOSE &&
+                    config->kind != data::ChallengeKind::Memory;
+    if (!won && !timedOut) {
+        settle(session, player, false);
         return true;
     }
 
-    if (req.stt) {
-        for (const proto::AvatarBattleInfo& avatar : req.stt->battle_avatar_list) {
-            if (avatar.avatar_status && avatar.avatar_status->left_hp == 0) ++run.deadAvatars;
+    scoreBattle(run, *config, req);
+    if (won) {
+        for (const SceneEntity& entity : player.sceneState().entities()) {
+            if (entity.kind == EntityKind::Monster) return true;
         }
-        run.roundsLeft = run.roundsLeft > req.stt->round_cnt ? run.roundsLeft - req.stt->round_cnt
-                                                             : 1;
     }
 
-    for (const SceneEntity& entity : player.sceneState().entities()) {
-        if (entity.kind == EntityKind::Monster) return true;
-    }
-
-    if (run.stage >= config->stageNum) {
+    bool last = run.stage >= config->stageNum;
+    if (config->kind == data::ChallengeKind::Boss) settleBossPhase(session, player, req, last);
+    if (last) {
         settle(session, player, true);
     } else if (config->kind != data::ChallengeKind::Boss) {
         advance(session, player);

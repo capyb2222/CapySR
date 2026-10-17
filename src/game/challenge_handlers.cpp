@@ -12,12 +12,6 @@
 
 namespace game {
 namespace {
-Player* playerOf(net::Session& session, const char* what) {
-    Player* player = session.player();
-    if (player == nullptr) logging::warn("game", "{} before login", what);
-    return player;
-}
-
 std::vector<uint32_t> teamOf(const std::vector<proto::AvatarIdentifier>& identifiers,
                              const std::vector<uint32_t>& packed) {
     std::vector<uint32_t> team;

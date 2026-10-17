@@ -7,6 +7,7 @@
 #include "core/util.h"
 #include "data/excel.h"
 #include "game/player.h"
+#include "game/scene.h"
 #include "game/srtools.h"
 
 namespace game {
@@ -39,14 +40,22 @@ void addWave(proto::SceneBattleInfo& info, uint32_t stageId,
     proto::SceneMonsterWave wave;
     wave.battle_wave_id = static_cast<uint32_t>(info.monster_wave_list.size()) + 1;
     wave.battle_stage_id = stageId;
-    auto& param = wave.monster_param.emplace();
-    param.level = level;
+    wave.monster_param.emplace().level = level;
     for (uint32_t id : monsterIds) {
         proto::SceneMonster monster;
         monster.monster_id = id;
         wave.monster_list.push_back(monster);
     }
     info.monster_wave_list.push_back(std::move(wave));
+}
+
+void addStageWaves(proto::SceneBattleInfo& info, uint32_t stageId) {
+    const data::StageInfo* stage = data::Tables::get().stage(stageId);
+    if (stage == nullptr) {
+        logging::warn("battle", "stage {} is not in the tables", stageId);
+        return;
+    }
+    for (const std::vector<uint32_t>& wave : stage->waves) addWave(info, stageId, wave, 0);
 }
 
 bool useSrToolsBattle(const BattleConfig& config, bool allowOverride) {
@@ -57,25 +66,84 @@ bool useSrToolsBattle(const BattleConfig& config, bool allowOverride) {
     return allowOverride;
 }
 
+std::vector<uint32_t> partyFor(const Player& player, const BattleRequest& request,
+                               const BattleConfig& config) {
+    if (!request.party.empty()) return request.party;
+    if (config.customLineup.empty()) return player.lineups().curMembers();
+    std::vector<uint32_t> party;
+    for (const auto& [slot, avatarId] : config.customLineup) {
+        if (avatarId != 0) party.push_back(avatarId);
+    }
+    return party;
+}
+
+void addSrToolsWaves(proto::SceneBattleInfo& info, const BattleConfig& config, uint32_t runs) {
+    info.stage_id = config.stageId;
+    info.rounds_limit = config.cycleCount;
+    for (uint32_t run = 0; run < runs; ++run) {
+        for (const std::vector<BattleMonster>& wave : config.waves) {
+            std::vector<uint32_t> ids;
+            uint32_t level = 1;
+            for (const BattleMonster& monster : wave) {
+                ids.insert(ids.end(), std::max(1u, monster.amount), monster.monsterId);
+                level = std::max(level, monster.level);
+            }
+            addWave(info, config.stageId, ids, level);
+        }
+    }
+    for (const BattleBuff& blessing : config.blessings) {
+        proto::BattleBuff buff = makeBuff(blessing.id, blessing.level, kNoOwner);
+        for (const auto& [key, value] : blessing.dynamicValues) buff.dynamic_values[key] = value;
+        info.buff_list.push_back(std::move(buff));
+    }
+    if (config.battleType == "SU" && config.pathResonanceId != 0) {
+        auto& event = info.battle_event.emplace_back();
+        event.battle_event_id = config.pathResonanceId;
+        auto& bar = event.status.emplace().sp_bar.emplace();
+        bar.cur_sp = 10000;
+        bar.max_sp = 10000;
+    }
+}
+
+void addMonsterWaves(proto::SceneBattleInfo& info, const Player& player,
+                     const std::vector<uint32_t>& entityIds) {
+    const data::Tables& tables = data::Tables::get();
+    for (uint32_t entityId : entityIds) {
+        const SceneEntity* entity = player.sceneState().find(entityId);
+        if (entity == nullptr || entity->kind != EntityKind::Monster) continue;
+        uint32_t stageId = entity->stageId != 0
+                               ? entity->stageId
+                               : tables.stageForEvent(entity->eventId, player.worldLevel());
+        if (info.stage_id == 0) info.stage_id = stageId;
+
+        const data::StageInfo* stage = tables.stage(stageId);
+        if (stage == nullptr || stage->waves.empty()) {
+            addWave(info, stageId, {entity->configId}, 0);
+            continue;
+        }
+        for (const std::vector<uint32_t>& wave : stage->waves) addWave(info, stageId, wave, 0);
+    }
+}
+
 void addBattleTargets(proto::SceneBattleInfo& info, const std::string& battleType,
                       const std::vector<uint32_t>& targets, uint32_t progress) {
-    auto target = [&](uint32_t key, uint32_t id) {
+    auto add = [&](uint32_t key, uint32_t id) {
         proto::BattleTarget entry;
         entry.id = id;
         entry.progress = progress;
         info.battle_target_info[key].battle_target_list.push_back(entry);
     };
     if (battleType == "PF") {
-        target(1, info.stage_id >= 30309011 ? 10003u : 10002u);
+        add(1, info.stage_id >= 30309011 ? 10003u : 10002u);
         for (uint32_t key = 2; key <= 4; ++key) info.battle_target_info[key];
         if (targets.empty()) {
-            target(5, 2001);
-            target(5, 2002);
-        } else {
-            for (uint32_t id : targets) target(5, id);
+            add(5, 2001);
+            add(5, 2002);
         }
+        for (uint32_t id : targets) add(5, id);
     } else if (battleType == "AS") {
-        target(1, 90005);
+        add(1, 90004);
+        add(1, 90005);
     } else if (battleType == "AA") {
         for (uint32_t key = 1; key <= 4; ++key) info.battle_target_info[key];
         for (uint32_t id : targets) {
@@ -85,6 +153,55 @@ void addBattleTargets(proto::SceneBattleInfo& info, const std::string& battleTyp
             entry.total_progress = config != nullptr ? config->param : 0;
             info.battle_target_info[5].battle_target_list.push_back(entry);
         }
+    }
+}
+
+void addEntryBuff(proto::SceneBattleInfo& info, const Roster& roster, const BattleRequest& request,
+                  uint32_t casterAvatarId, uint32_t casterIndex) {
+    if (request.attackedByEntityId != 0) {
+        proto::BattleBuff buff = makeBuff(kAmbushBuffId, 1, kNoOwner);
+        buff.wave_flag = 1;
+        info.buff_list.push_back(std::move(buff));
+        return;
+    }
+    if (request.casterEntityId == 0) return;
+
+    const data::AvatarInfo* caster = data::Tables::get().avatar(casterAvatarId);
+    if (caster == nullptr || caster->attackBuffId == 0) return;
+    if (const Avatar* source = roster.find(casterAvatarId)) {
+        const auto& techniques = source->techniques;
+        if (std::find(techniques.begin(), techniques.end(), kIgnoreWeaknessBuffId) != techniques.end()) return;
+    }
+    proto::BattleBuff buff = makeBuff(caster->attackBuffId, 1, casterIndex);
+    buff.dynamic_values["SkillIndex"] = static_cast<float>(request.skillIndex + 1);
+    info.buff_list.push_back(std::move(buff));
+}
+
+void addSharedBuffs(proto::SceneBattleInfo& info, const Player& player, const BattleRequest& request,
+                    uint32_t leaderIndex) {
+    if (request.roundsLimit != 0) info.rounds_limit = request.roundsLimit;
+    for (uint32_t buffId : {request.mazeBuffId, request.stageBuffId}) {
+        if (buffId != 0) info.buff_list.push_back(makeBuff(buffId, 1, kNoOwner));
+    }
+    for (uint32_t buffId : request.floorBuffIds) {
+        if (buffId != 0) info.buff_list.push_back(makeBuff(buffId, 1, kNoOwner));
+    }
+
+    const data::Tables& tables = data::Tables::get();
+    if (uint32_t invasion = tables.stageInvasion(info.stage_id)) {
+        for (uint32_t base : {kInvasionAttackBuffBase, kInvasionSupportBuffBase}) {
+            proto::BattleBuff buff = makeBuff(base + invasion, 1, leaderIndex);
+            buff.target_index_list.push_back(0);
+            buff.dynamic_values["SkillIndex"] = 1.0f;
+            info.buff_list.push_back(std::move(buff));
+        }
+    }
+
+    if (!player.globalBuffs()) return;
+    for (uint32_t buffId : tables.globalMazeBuffs()) {
+        bool present = std::any_of(info.buff_list.begin(), info.buff_list.end(),
+                                   [&](const proto::BattleBuff& b) { return b.id == buffId; });
+        if (!present) info.buff_list.push_back(makeBuff(buffId, 1, kNoOwner));
     }
 }
 
@@ -102,16 +219,12 @@ void applyCustomStats(proto::SceneBattleInfo& info, const std::vector<SubAffix>&
         for (const SubAffix& stat : stats) {
             auto it = std::find_if(relic.sub_affix_list.begin(), relic.sub_affix_list.end(),
                                    [&](const proto::RelicAffix& a) { return a.affix_id == stat.id; });
-            if (it != relic.sub_affix_list.end()) {
-                it->cnt = stat.count;
-                it->step = stat.step;
-            } else {
-                proto::RelicAffix affix;
-                affix.affix_id = stat.id;
-                affix.cnt = stat.count;
-                affix.step = stat.step;
-                relic.sub_affix_list.push_back(affix);
+            if (it == relic.sub_affix_list.end()) {
+                it = relic.sub_affix_list.emplace(relic.sub_affix_list.end());
+                it->affix_id = stat.id;
             }
+            it->cnt = stat.count;
+            it->step = stat.step;
         }
     }
 }
@@ -119,152 +232,49 @@ void applyCustomStats(proto::SceneBattleInfo& info, const std::vector<SubAffix>&
 
 namespace battle {
 proto::SceneBattleInfo create(Player& player, const BattleRequest& request) {
-    const data::Tables& tables = data::Tables::get();
     Roster roster = player.roster();
     const BattleConfig& config = roster.data().battle;
-    LineupBook& book = player.lineups();
 
     proto::SceneBattleInfo info;
     info.battle_id = player.nextBattleId();
     info.world_level = player.worldLevel();
     info.logic_random_seed = util::randomU32();
 
-    std::vector<uint32_t> party = book.curMembers();
-    if (!request.party.empty()) {
-        party = request.party;
-    } else if (!config.customLineup.empty()) {
-        party.clear();
-        for (const auto& [slot, avatarId] : config.customLineup) {
-            (void)slot;
-            if (avatarId != 0) party.push_back(avatarId);
-        }
-    }
+    std::vector<uint32_t> party = partyFor(player, request, config);
     if (party.empty()) {
         logging::warn("battle", "no party to fight with");
         return info;
     }
 
-    uint32_t leaderIndex = 0;
-    if (request.casterEntityId != 0 && request.casterEntityId <= party.size()) {
-        leaderIndex = request.casterEntityId - 1;
-    } else {
-        leaderIndex = std::min(book.leaderSlot(book.curIndex()),
-                               static_cast<uint32_t>(party.size() - 1));
-    }
+    uint32_t lastSlot = static_cast<uint32_t>(party.size() - 1);
+    uint32_t leaderIndex = std::min(scene::activeLeader(player), lastSlot);
+    uint32_t casterIndex = request.casterEntityId != 0 && request.casterEntityId <= party.size()
+                               ? request.casterEntityId - 1
+                               : leaderIndex;
 
     for (uint32_t index = 0; index < party.size(); ++index) {
-        info.battle_avatar_list.push_back(
-            roster.toBattleAvatar(party[index], index, info.buff_list));
+        info.battle_avatar_list.push_back(roster.toBattleAvatar(party[index], index, info.buff_list));
     }
     for (proto::BattleBuff& buff : info.buff_list) {
-        if (ownedByLeader(buff.id)) buff.owner_index = leaderIndex;
+        if (ownedByLeader(buff.id)) buff.owner_index = casterIndex;
     }
 
     bool srtools = useSrToolsBattle(config, request.allowSrToolsOverride);
     if (srtools) {
-        info.stage_id = config.stageId;
-        info.rounds_limit = config.cycleCount;
-        for (uint32_t run = 0; run < std::max(1u, request.wave); ++run) {
-            for (const std::vector<BattleMonster>& wave : config.waves) {
-                std::vector<uint32_t> ids;
-                uint32_t level = 1;
-                for (const BattleMonster& monster : wave) {
-                    for (uint32_t n = 0; n < std::max(1u, monster.amount); ++n) {
-                        ids.push_back(monster.monsterId);
-                    }
-                    level = std::max(level, monster.level);
-                }
-                addWave(info, config.stageId, ids, level);
-            }
-        }
-        for (const BattleBuff& blessing : config.blessings) {
-            proto::BattleBuff buff = makeBuff(blessing.id, blessing.level, kNoOwner);
-            for (const auto& [key, value] : blessing.dynamicValues) buff.dynamic_values[key] = value;
-            info.buff_list.push_back(std::move(buff));
-        }
+        addSrToolsWaves(info, config, std::max(1u, request.wave));
         addBattleTargets(info, config.battleType, {}, 0);
-        if (config.battleType == "SU" && config.pathResonanceId != 0) {
-            auto& event = info.battle_event.emplace_back();
-            event.battle_event_id = config.pathResonanceId;
-            auto& bar = event.status.emplace().sp_bar.emplace();
-            bar.cur_sp = 10000;
-            bar.max_sp = 10000;
-        }
     } else if (!request.stageIds.empty()) {
         info.stage_id = request.stageIds.front();
-        for (uint32_t stageId : request.stageIds) {
-            const data::StageInfo* stage = tables.stage(stageId);
-            if (stage == nullptr) {
-                logging::warn("battle", "stage {} is not in the tables", stageId);
-                continue;
-            }
-            for (const std::vector<uint32_t>& wave : stage->waves) addWave(info, stageId, wave, 0);
-        }
+        for (uint32_t stageId : request.stageIds) addStageWaves(info, stageId);
     } else {
-        for (uint32_t entityId : request.monsterEntityIds) {
-            const SceneEntity* entity = player.sceneState().find(entityId);
-            if (entity == nullptr || entity->kind != EntityKind::Monster) continue;
-            uint32_t monsterStage =
-                entity->stageId != 0 ? entity->stageId
-                                     : tables.stageForEvent(entity->eventId, player.worldLevel());
-            if (info.stage_id == 0) info.stage_id = monsterStage;
-
-            const data::StageInfo* stage = tables.stage(monsterStage);
-            if (stage != nullptr && !stage->waves.empty()) {
-                for (const std::vector<uint32_t>& wave : stage->waves) {
-                    addWave(info, monsterStage, wave, 0);
-                }
-            } else {
-                addWave(info, monsterStage, {entity->configId}, 0);
-            }
-        }
+        addMonsterWaves(info, player, request.monsterEntityIds);
     }
 
-    if (request.roundsLimit != 0) info.rounds_limit = request.roundsLimit;
-    for (uint32_t buffId : {request.mazeBuffId, request.stageBuffId}) {
-        if (buffId != 0) info.buff_list.push_back(makeBuff(buffId, 1, kNoOwner));
-    }
-    for (uint32_t buffId : request.floorBuffIds) {
-        if (buffId != 0) info.buff_list.push_back(makeBuff(buffId, 1, kNoOwner));
-    }
-    if (uint32_t invasion = tables.stageInvasion(info.stage_id)) {
-        for (uint32_t base : {kInvasionAttackBuffBase, kInvasionSupportBuffBase}) {
-            proto::BattleBuff buff = makeBuff(base + invasion, 1, leaderIndex);
-            buff.target_index_list.push_back(0);
-            buff.dynamic_values["SkillIndex"] = 1.0f;
-            info.buff_list.push_back(std::move(buff));
-        }
-    }
+    addSharedBuffs(info, player, request, casterIndex);
     if (!request.battleType.empty()) {
         addBattleTargets(info, request.battleType, request.battleTargetIds, request.scoreSoFar);
     }
-
-    uint32_t casterAvatar = roster.resolvePath(party[leaderIndex]);
-    const data::AvatarInfo* casterInfo = tables.avatar(casterAvatar);
-    bool ignoresWeakness = false;
-    if (const Avatar* src = roster.find(casterAvatar)) {
-        ignoresWeakness = std::find(src->techniques.begin(), src->techniques.end(),
-                                    kIgnoreWeaknessBuffId) != src->techniques.end();
-    }
-    if (casterInfo != nullptr && casterInfo->attackBuffId != 0 && !ignoresWeakness) {
-        proto::BattleBuff buff = makeBuff(casterInfo->attackBuffId, 1, leaderIndex);
-        buff.dynamic_values["SkillIndex"] = static_cast<float>(request.skillIndex + 1);
-        info.buff_list.push_back(std::move(buff));
-    }
-    if (request.attackedByEntityId != 0) {
-        proto::BattleBuff buff = makeBuff(kAmbushBuffId, 1, kNoOwner);
-        buff.wave_flag = 1;
-        info.buff_list.push_back(std::move(buff));
-    }
-
-    if (player.globalBuffs()) {
-        for (uint32_t buffId : tables.globalMazeBuffs()) {
-            bool already = std::any_of(info.buff_list.begin(), info.buff_list.end(),
-                                       [&](const proto::BattleBuff& b) { return b.id == buffId; });
-            if (!already) info.buff_list.push_back(makeBuff(buffId, 1, kNoOwner));
-        }
-    }
-
+    addEntryBuff(info, roster, request, roster.resolvePath(party[casterIndex]), casterIndex);
     applyCustomStats(info, config.customStats);
 
     BattleContext& context = player.battle();

@@ -53,27 +53,7 @@ proto::GridFightSystemInfo systemInfo() {
     return info;
 }
 
-std::string overrideRun() {
-    bool ok = false;
-    std::string bytes = util::readFile("data/cw_override.bin", &ok);
-    return ok ? bytes : std::string();
-}
-
-std::string lengthDelimited(uint32_t field, const std::string& body) {
-    pb::Writer w;
-    w.writeVarint(static_cast<uint64_t>(field) << 3 | 2);
-    w.writeVarint(body.size());
-    return w.take() + body;
-}
-
 void onGetData(net::Session& session, const proto::GridFightGetDataCsReq&) {
-    if (std::string run = overrideRun(); !run.empty() && session.player() != nullptr &&
-                                         grid_fight::find(session.player()->uid()) != nullptr) {
-        proto::GridFightGetDataScRsp base;
-        base.system_info.emplace() = systemInfo();
-        session.sendRaw(cmd::GridFightGetDataScRsp, base.serialize() + lengthDelimited(7, run));
-        return;
-    }
     proto::GridFightGetDataScRsp rsp;
     rsp.retcode = 0;
     rsp.system_info.emplace() = systemInfo();
@@ -91,10 +71,6 @@ void onStartGamePlay(net::Session& session, const proto::GridFightStartGamePlayC
         player != nullptr ? grid_fight::start(player->uid(), req.season, req.division_id,
                                               req.tutorial_progress_id, req.is_overlock)
                           : nullptr;
-    if (std::string bytes = overrideRun(); run != nullptr && !bytes.empty()) {
-        session.sendRaw(cmd::GridFightStartGamePlayScRsp, lengthDelimited(8, bytes));
-        return;
-    }
     if (run == nullptr) {
         rsp.retcode = fail(proto::Retcode::RET_FAIL);
     } else {

@@ -66,6 +66,18 @@ std::string battleTypeOf(const data::ChallengeInfo& floor) {
     return {};
 }
 
+uint32_t nodeScore(const data::ChallengeInfo& floor, const proto::BattleStatistics& stt,
+                   uint32_t scoredBefore) {
+    if (floor.kind == data::ChallengeKind::Boss) {
+        auto targets = stt.battle_target_info.find(1);
+        if (targets == stt.battle_target_info.end()) return 0;
+        uint32_t score = 0;
+        for (const proto::BattleTarget& target : targets->second.battle_target_list) score += target.progress;
+        return score;
+    }
+    return stt.challenge_score > scoredBefore ? stt.challenge_score - scoredBefore : 0;
+}
+
 std::vector<uint32_t> finishedTargets(const Player& player) {
     const data::ChallengeTierceInfo* config = configOf(player);
     if (config == nullptr) return {};
@@ -421,10 +433,7 @@ bool battleFinished(net::Session& session, Player& player,
     if (req.end_status == proto::BattleEndStatus::BATTLE_END_QUIT) return true;
 
     if (req.stt) {
-        uint32_t total = req.stt->challenge_score;
-        uint32_t before = run.totalScore() - run.scores[stage];
-        run.scores[stage] = total > before ? total - before : 0;
-
+        run.scores[stage] = nodeScore(*floor, *req.stt, run.totalScore() - run.scores[stage]);
         for (const proto::AvatarBattleInfo& avatar : req.stt->battle_avatar_list) {
             if (avatar.avatar_status && avatar.avatar_status->left_hp == 0) ++run.deaths[stage];
         }
@@ -436,8 +445,9 @@ bool battleFinished(net::Session& session, Player& player,
         }
     }
 
-    bool win = req.end_status == proto::BattleEndStatus::BATTLE_END_WIN;
-    if (!win) {
+    bool won = req.end_status == proto::BattleEndStatus::BATTLE_END_WIN;
+    bool timedOut = req.end_status == proto::BattleEndStatus::BATTLE_END_LOSE && !poolsCycles(*floor);
+    if (!won && !timedOut) {
         run.endStatus[stage] = static_cast<uint32_t>(proto::BattleEndStatus::BATTLE_END_LOSE);
         syncFloor(session, player);
         record(player);
@@ -446,8 +456,10 @@ bool battleFinished(net::Session& session, Player& player,
         return true;
     }
 
-    for (const SceneEntity& entity : player.sceneState().entities()) {
-        if (entity.kind == EntityKind::Monster) return true;
+    if (won) {
+        for (const SceneEntity& entity : player.sceneState().entities()) {
+            if (entity.kind == EntityKind::Monster) return true;
+        }
     }
 
     run.endStatus[stage] = static_cast<uint32_t>(proto::BattleEndStatus::BATTLE_END_WIN);

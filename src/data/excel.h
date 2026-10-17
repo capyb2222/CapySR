@@ -262,6 +262,16 @@ struct BattleTargetInfo {
     bool countsDeaths = false;
 };
 
+struct TechniqueBuff {
+    uint32_t id = 0;
+    float lifeTime = -1.0f;
+};
+
+struct TechniqueInfo {
+    std::vector<TechniqueBuff> cast;
+    std::vector<uint32_t> attackClears;
+};
+
 uint32_t planeTypeFromName(const std::string& name);
 
 uint32_t propStateFromName(const std::string& name);
@@ -279,6 +289,7 @@ public:
 
     bool load(const std::vector<std::string>& sources);
     bool loaded() const { return loaded_; }
+    bool loadTechniques(const std::string& path);
 
     const AvatarInfo* avatar(uint32_t id) const;
     const StageInfo* stage(uint32_t id) const;
@@ -329,6 +340,7 @@ public:
     bool battlePassReward(uint32_t itemId) const { return battlePassRewards_.count(itemId) != 0; }
 
     const std::vector<uint32_t>& globalMazeBuffs() const { return globalMazeBuffs_; }
+    const TechniqueInfo* technique(uint32_t avatarId) const;
 
     const std::vector<uint32_t>& mainMissions() const { return mainMissions_; }
     bool knowsMainMission(uint32_t id) const { return mainMissionIds_.count(id) != 0; }
@@ -397,6 +409,7 @@ private:
     std::unordered_map<uint32_t, LightconeInfo> lightcones_;
     std::unordered_set<uint32_t> battlePassRewards_;
     std::vector<uint32_t> globalMazeBuffs_;
+    std::unordered_map<uint32_t, TechniqueInfo> techniques_;
     std::vector<uint32_t> mainMissions_;
     std::unordered_set<uint32_t> mainMissionIds_;
     std::vector<uint32_t> tutorials_;

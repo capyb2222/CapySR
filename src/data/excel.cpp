@@ -330,6 +330,43 @@ const BattleTargetInfo* Tables::battleTarget(uint32_t id) const {
     return it == battleTargets_.end() ? nullptr : &it->second;
 }
 
+const TechniqueInfo* Tables::technique(uint32_t avatarId) const {
+    auto it = techniques_.find(avatarId);
+    return it == techniques_.end() ? nullptr : &it->second;
+}
+
+bool Tables::loadTechniques(const std::string& path) {
+    bool ok = false;
+    std::string text = util::readFile(path, &ok);
+    if (!ok) {
+        logging::warn("data", "{} not found", path);
+        return false;
+    }
+    json doc = json::parse(text, nullptr, false);
+    auto list = doc.is_object() ? doc.find("techniques") : doc.end();
+    if (list == doc.end() || !list->is_object()) {
+        logging::warn("data", "{} has no techniques", path);
+        return false;
+    }
+
+    techniques_.clear();
+    for (const auto& [key, entry] : list->items()) {
+        uint32_t avatarId = static_cast<uint32_t>(std::strtoul(key.c_str(), nullptr, 10));
+        if (avatarId == 0 || !entry.is_object()) continue;
+        TechniqueInfo info;
+        for (const json& buff : entry.value("cast", json::array())) {
+            TechniqueBuff cast;
+            cast.id = buff.value("id", 0u);
+            cast.lifeTime = buff.value("life", -1.0f);
+            if (cast.id != 0) info.cast.push_back(cast);
+        }
+        info.attackClears = entry.value("attack_clears", std::vector<uint32_t>{});
+        techniques_.emplace(avatarId, std::move(info));
+    }
+    logging::info("data", "{} technique(s) from {}", techniques_.size(), path);
+    return true;
+}
+
 const ChallengeGroupInfo* Tables::challengeGroup(uint32_t groupId) const {
     return findById(challengeGroups_, groupId);
 }

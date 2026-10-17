@@ -60,6 +60,7 @@
     "scene_res": "resources/res.json",
     "anchors": "resources/Anchor.json",
     "sections": "resources/Sections.json",
+    "techniques": "resources/Techniques.json",
     "resources": "resources"
   }
 }

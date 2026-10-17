@@ -16,12 +16,6 @@ namespace game {
 namespace {
 constexpr uint32_t kRetcodeSceneNotFound = 2605;
 
-Player* playerOf(net::Session& session, const char* what) {
-    Player* player = session.player();
-    if (player == nullptr) logging::warn("game", "{} before login", what);
-    return player;
-}
-
 void onGetCurSceneInfo(net::Session& session, const proto::GetCurSceneInfoCsReq&) {
     Player* player = playerOf(session, "GetCurSceneInfo");
     if (player == nullptr) return;

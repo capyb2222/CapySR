@@ -68,12 +68,11 @@ struct ChallengeRun {
     uint32_t score[2] = {0, 0};
     uint32_t buffs[2] = {0, 0};
     std::vector<uint32_t> party[2];
+    uint32_t leader = 0;
     SceneLocation origin;
     Position originPos;
 
     uint32_t totalScore() const { return score[0] + score[1]; }
-    uint32_t leader = 0;
-
     const std::vector<uint32_t>& curParty() const { return party[stage > 1 ? 1 : 0]; }
 };
 
@@ -104,12 +103,11 @@ struct TierceRun {
     uint32_t endStatus[3] = {0, 0, 0};
     uint32_t buffs[3] = {0, 0, 0};
     std::vector<uint32_t> party[3];
+    uint32_t leader = 0;
     SceneLocation origin;
     Position originPos;
 
     uint32_t totalScore() const { return scores[0] + scores[1] + scores[2]; }
-    uint32_t leader = 0;
-
     const std::vector<uint32_t>& curParty() const { return party[stage < 3 ? stage : 2]; }
 };
 

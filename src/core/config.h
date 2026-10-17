@@ -50,6 +50,7 @@ struct PathsConfig {
     std::string sceneRes = "resources/res.json";
     std::string anchors = "resources/Anchor.json";
     std::string sections = "resources/Sections.json";
+    std::string techniques = "resources/Techniques.json";
     std::string resources = "resources";
 };
 

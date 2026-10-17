@@ -11,12 +11,6 @@
 
 namespace game {
 namespace {
-Player* playerOf(net::Session& session, const char* what) {
-    Player* player = session.player();
-    if (player == nullptr) logging::warn("game", "{} before login", what);
-    return player;
-}
-
 int64_t now() { return static_cast<int64_t>(util::nowSec()); }
 
 void onGetShopList(net::Session& session, const proto::GetShopListCsReq& req) {

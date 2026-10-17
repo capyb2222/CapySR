@@ -1037,23 +1037,38 @@ void testBattleBuild() {
     }
     check(!ambush, "no ambush buff when the player struck first");
 
-    request.attackedByEntityId = monsterEntity;
     request.skillIndex = 1;
+    proto::SceneBattleInfo technique = game::battle::create(player, request);
+    bool techniqueEntry = false;
+    for (const proto::BattleBuff& buff : technique.buff_list) {
+        if (buff.id < 1000111 || buff.id > 1000117) continue;
+        auto it = buff.dynamic_values.find("SkillIndex");
+        techniqueEntry = it != buff.dynamic_values.end() && it->second == 2.0f;
+    }
+    check(techniqueEntry, "a technique opens the fight as SkillIndex 2");
+
+    request.casterEntityId = 0;
+    request.attackedByEntityId = monsterEntity;
     proto::SceneBattleInfo ambushed = game::battle::create(player, request);
     const proto::BattleBuff* ambushBuff = nullptr;
+    bool ambushEntry = false;
     for (const proto::BattleBuff& buff : ambushed.buff_list) {
         if (buff.id == 1000102) ambushBuff = &buff;
+        if (buff.id >= 1000111 && buff.id <= 1000117) ambushEntry = true;
     }
     check(ambushBuff != nullptr, "an ambush adds its buff");
     check(ambushBuff == nullptr || ambushBuff->wave_flag == 1, "ambush only hits wave one");
+    check(!ambushEntry, "and the party gets no free weakness hit");
     check(ambushed.battle_id != info.battle_id, "each fight gets a fresh id");
 
-    for (const proto::BattleBuff& buff : ambushed.buff_list) {
-        if (buff.id < 1000111 || buff.id > 1000117) continue;
-        auto it = buff.dynamic_values.find("SkillIndex");
-        check(it != buff.dynamic_values.end() && it->second == 2.0f,
-              "a technique is SkillIndex 2");
+    game::BattleRequest stage;
+    stage.stageIds = {info.stage_id};
+    proto::SceneBattleInfo entered = game::battle::create(player, stage);
+    bool stageEntry = false;
+    for (const proto::BattleBuff& buff : entered.buff_list) {
+        if (buff.id == 1000102 || (buff.id >= 1000111 && buff.id <= 1000117)) stageEntry = true;
     }
+    check(!stageEntry, "a fight nobody swung into opens with no entry buff");
 
     bool castorice = false;
     for (const proto::BattleBuff& buff : ambushed.buff_list) {
@@ -1068,6 +1083,28 @@ void testBattleBuild() {
         if (buff.id == 140703) stillThere = true;
     }
     check(!stillThere, "and can be switched off");
+}
+
+void testTechniqueTable() {
+    const data::Tables& tables = data::Tables::get();
+    auto castIds = [&](uint32_t avatarId) {
+        std::vector<uint32_t> ids;
+        if (const data::TechniqueInfo* technique = tables.technique(avatarId)) {
+            for (const data::TechniqueBuff& buff : technique->cast) ids.push_back(buff.id);
+        }
+        return ids;
+    };
+    check(castIds(1511) == std::vector<uint32_t>{151102, 151103},
+          "Nihilux's enhance carries both effect buffs");
+    check(tables.technique(1511) && tables.technique(1511)->attackClears.size() == 2,
+          "and attacking drops them again");
+    check(castIds(1102) == std::vector<uint32_t>{110202, 110203}, "Seele's stealth matches her ability file");
+    check(castIds(1304) == std::vector<uint32_t>{130403}, "Aventurine only gets his unconditional roll");
+    check(castIds(1503) == std::vector<uint32_t>{150301}, "Pearl falls back to her battle buff");
+    const data::TechniqueInfo* cyrene = tables.technique(1415);
+    check(cyrene && cyrene->cast.size() == 1 && cyrene->cast[0].lifeTime == 30.0f,
+          "Cyrene's buff keeps its 30 second lifetime");
+    check(tables.technique(1001) == nullptr, "an attack technique puts nothing on the caster");
 }
 
 void testTierceRun() {
@@ -1271,6 +1308,7 @@ void runGameTests() {
     core::Config::get().load("config/config.json");
     core::Config::get().paths.playerFile = "build/test-player.json";
     data::Tables::get().load(core::Config::get().paths.dataSources);
+    data::Tables::get().loadTechniques(core::Config::get().paths.techniques);
     data::GridFight::get().load(core::Config::get().paths.dataSources);
     data::SceneRes::get().load(core::Config::get().paths.sceneRes);
     data::SceneRes::get().loadAnchors(core::Config::get().paths.anchors);
@@ -1295,6 +1333,7 @@ void runGameTests() {
     testEveryScenePacketFits();
     testNewSeasons();
     testBattleBuild();
+    testTechniqueTable();
     testBattleSourceSplit();
     testPropInteraction();
     testSrToolsRoundTrip();

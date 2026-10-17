@@ -1,0 +1,499 @@
+{
+ "techniques": {
+  "1002": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 100201,
+     "life": -1
+    }
+   ]
+  },
+  "1013": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 101301,
+     "life": -1
+    }
+   ]
+  },
+  "1014": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 101401,
+     "life": -1
+    }
+   ]
+  },
+  "1101": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 110101,
+     "life": -1
+    }
+   ]
+  },
+  "1102": {
+   "attack_clears": [
+    110202,
+    110203
+   ],
+   "cast": [
+    {
+     "id": 110202,
+     "life": -1
+    },
+    {
+     "id": 110203,
+     "life": -1
+    }
+   ]
+  },
+  "1104": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 110401,
+     "life": -1
+    }
+   ]
+  },
+  "1110": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 111001,
+     "life": -1
+    }
+   ]
+  },
+  "1112": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 111201,
+     "life": -1
+    }
+   ]
+  },
+  "1201": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 120101,
+     "life": -1
+    }
+   ]
+  },
+  "1203": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 120301,
+     "life": -1
+    }
+   ]
+  },
+  "1204": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 120401,
+     "life": -1
+    }
+   ]
+  },
+  "1207": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 120702,
+     "life": -1
+    }
+   ]
+  },
+  "1208": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 120802,
+     "life": -1
+    }
+   ]
+  },
+  "1209": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 120901,
+     "life": -1
+    }
+   ]
+  },
+  "1211": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 121101,
+     "life": -1
+    }
+   ]
+  },
+  "1212": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 121202,
+     "life": -1
+    }
+   ]
+  },
+  "1213": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 121302,
+     "life": -1
+    }
+   ]
+  },
+  "1220": {
+   "attack_clears": [
+    122001,
+    122004
+   ],
+   "cast": [
+    {
+     "id": 122004,
+     "life": -1
+    },
+    {
+     "id": 122001,
+     "life": -1
+    }
+   ]
+  },
+  "1221": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 122101,
+     "life": -1
+    }
+   ]
+  },
+  "1222": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 122201,
+     "life": -1
+    }
+   ]
+  },
+  "1223": {
+   "attack_clears": [
+    122302,
+    122303
+   ],
+   "cast": [
+    {
+     "id": 122302,
+     "life": -1
+    },
+    {
+     "id": 122303,
+     "life": -1
+    }
+   ]
+  },
+  "1224": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 122402,
+     "life": -1
+    }
+   ]
+  },
+  "1303": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 130301,
+     "life": -1
+    }
+   ]
+  },
+  "1304": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 130403,
+     "life": -1
+    }
+   ]
+  },
+  "1306": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 130602,
+     "life": -1
+    }
+   ]
+  },
+  "1307": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 130701,
+     "life": -1
+    }
+   ]
+  },
+  "1308": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 130801,
+     "life": 1.1
+    }
+   ]
+  },
+  "1309": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 130902,
+     "life": -1
+    }
+   ]
+  },
+  "1313": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 131301,
+     "life": -1
+    }
+   ]
+  },
+  "1315": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 131501,
+     "life": -1
+    }
+   ]
+  },
+  "1317": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 131702,
+     "life": -1
+    }
+   ]
+  },
+  "1401": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 140101,
+     "life": -1
+    }
+   ]
+  },
+  "1403": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 140301,
+     "life": -1
+    }
+   ]
+  },
+  "1406": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 140601,
+     "life": -1
+    }
+   ]
+  },
+  "1409": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 140901,
+     "life": -1
+    }
+   ]
+  },
+  "1412": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 141201,
+     "life": -1
+    }
+   ]
+  },
+  "1413": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 141301,
+     "life": -1
+    }
+   ]
+  },
+  "1414": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 141402,
+     "life": -1
+    }
+   ]
+  },
+  "1415": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 141501,
+     "life": 30
+    }
+   ]
+  },
+  "1502": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 150201,
+     "life": -1
+    }
+   ]
+  },
+  "1503": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 150301,
+     "life": -1
+    }
+   ]
+  },
+  "1508": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 150801,
+     "life": -1
+    }
+   ]
+  },
+  "1510": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 151001,
+     "life": -1
+    }
+   ]
+  },
+  "1511": {
+   "attack_clears": [
+    151102,
+    151103
+   ],
+   "cast": [
+    {
+     "id": 151102,
+     "life": -1
+    },
+    {
+     "id": 151103,
+     "life": -1
+    }
+   ]
+  },
+  "1512": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 151201,
+     "life": -1
+    }
+   ]
+  },
+  "8003": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 800301,
+     "life": -1
+    }
+   ]
+  },
+  "8004": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 800301,
+     "life": -1
+    }
+   ]
+  },
+  "8005": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 800501,
+     "life": -1
+    }
+   ]
+  },
+  "8006": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 800501,
+     "life": -1
+    }
+   ]
+  },
+  "8009": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 800901,
+     "life": -1
+    },
+    {
+     "id": 800902,
+     "life": -1
+    }
+   ]
+  },
+  "8010": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 800901,
+     "life": -1
+    },
+    {
+     "id": 800902,
+     "life": -1
+    }
+   ]
+  }
+ }
+}

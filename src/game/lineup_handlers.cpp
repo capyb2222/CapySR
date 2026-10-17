@@ -12,12 +12,6 @@
 
 namespace game {
 namespace {
-Player* playerOf(net::Session& session, const char* what) {
-    Player* player = session.player();
-    if (player == nullptr) logging::warn("game", "{} before login", what);
-    return player;
-}
-
 void onGetCurLineupData(net::Session& session, const proto::GetCurLineupDataCsReq&) {
     Player* player = playerOf(session, "GetCurLineupData");
     if (player == nullptr) return;

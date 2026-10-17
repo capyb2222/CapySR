@@ -9,6 +9,7 @@ class Session;
 
 namespace game {
 class Player;
+struct SceneBuff;
 
 namespace notify {
 void lineupChanged(net::Session& session, Player& player);
@@ -19,5 +20,8 @@ void avatarChanged(net::Session& session, Player& player, uint32_t baseAvatarId,
 
 void monstersRemoved(net::Session& session, Player& player,
                      const std::vector<uint32_t>& entityIds);
+
+void buffsAdded(net::Session& session, const std::vector<SceneBuff>& buffs);
+void buffsRemoved(net::Session& session, const std::vector<SceneBuff>& buffs);
 }
 }

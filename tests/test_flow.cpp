@@ -3,6 +3,7 @@
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
+#include <optional>
 #include <string>
 #include <thread>
 #include <vector>
@@ -632,7 +633,7 @@ void runFlowTests() {
     {
         proto::StartChallengeCsReq start;
         start.challenge_id = 1;
-        start.first_lineup = {8001, 1001};
+        start.first_lineup = {8001, 1511};
         start.second_lineup = {8001, 1001};
         client.send(cmd::StartChallengeCsReq, start);
         check(client.await(cmd::StartChallengeScRsp, packet), "starting a challenge answers");
@@ -663,12 +664,43 @@ void runFlowTests() {
         }
         check(arenaMonsters == 1, "the arena holds only the monster the floor names");
 
+        {
+            proto::SceneCastSkillCsReq enhance;
+            enhance.cast_entity_id = 7;
+            enhance.attacked_by_entity_id = 2;
+            enhance.skill_index = 1;
+            client.send(cmd::SceneCastSkillCsReq, enhance);
+            check(client.await(cmd::SceneCastSkillScRsp, packet), "a technique beside the boss answers");
+
+            net::Packet buffPacket;
+            check(client.await(cmd::SyncEntityBuffChangeListScNotify, buffPacket),
+                  "and its maze buffs are confirmed");
+            proto::SyncEntityBuffChangeListScNotify added;
+            check(parseBody(buffPacket, added), "the buff sync parses");
+            std::vector<uint32_t> ids;
+            for (const proto::EntityBuffChangeInfo& change : added.entity_buff_change_list) {
+                if (change.entity_id == 2 && change.buff_change_info) {
+                    ids.push_back(change.buff_change_info->buff_id);
+                }
+            }
+            check(ids == std::vector<uint32_t>{151102, 151103},
+                  "Nihilux's enhance puts both effect buffs on the caster");
+        }
+
         if (challengeMonster != 0) {
             proto::SceneCastSkillCsReq cast;
             cast.cast_entity_id = 1;
             cast.hit_target_entity_id_list.push_back(challengeMonster);
             client.send(cmd::SceneCastSkillCsReq, cast);
             check(client.await(cmd::SceneCastSkillScRsp, packet), "the challenge fight answers");
+
+            net::Packet consumedPacket;
+            check(client.await(cmd::SyncEntityBuffChangeListScNotify, consumedPacket),
+                  "starting the fight takes the maze buffs off");
+            proto::SyncEntityBuffChangeListScNotify consumed;
+            check(parseBody(consumedPacket, consumed) && consumed.entity_buff_change_list.size() == 2 &&
+                      consumed.entity_buff_change_list[0].remove_buff_id == 151102,
+                  "both of them");
 
             proto::SceneCastSkillScRsp castRsp;
             check(parseBody(packet, castRsp), "the challenge fight parses");
@@ -707,6 +739,147 @@ void runFlowTests() {
         proto::GetCurChallengeScRsp curRsp;
         check(parseBody(packet, curRsp), "the run parses");
         check(!curRsp.cur_challenge.has(), "and there is no longer one going");
+    }
+
+    auto monsterIn = [](const proto::SceneInfo& scene) {
+        for (const proto::SceneEntityGroupInfo& group : scene.entity_group_list) {
+            for (const proto::SceneEntityInfo& entity : group.entity_list) {
+                if (entity.npc_monster) return entity.entity_id;
+            }
+        }
+        return 0u;
+    };
+    auto fightOut = [&](uint32_t monster, proto::BattleEndStatus status,
+                        const proto::BattleStatistics& stt) -> std::optional<proto::SceneBattleInfo> {
+        proto::SceneCastSkillCsReq cast;
+        cast.cast_entity_id = 90;
+        cast.attacked_by_entity_id = 1;
+        cast.hit_target_entity_id_list.push_back(monster);
+        client.send(cmd::SceneCastSkillCsReq, cast);
+        proto::SceneCastSkillScRsp castRsp;
+        if (!client.await(cmd::SceneCastSkillScRsp, packet) || !parseBody(packet, castRsp) ||
+            !castRsp.battle_info) {
+            return std::nullopt;
+        }
+        proto::PVEBattleResultCsReq result;
+        result.battle_id = castRsp.battle_info->battle_id;
+        result.stage_id = castRsp.battle_info->stage_id;
+        result.end_status = status;
+        result.stt = stt;
+        client.send(cmd::PVEBattleResultCsReq, result);
+        if (!client.await(cmd::PVEBattleResultScRsp, packet)) return std::nullopt;
+        return *castRsp.battle_info;
+    };
+    auto shadowScore = [](uint32_t points) {
+        proto::BattleStatistics stt;
+        proto::BattleTarget target;
+        target.id = 90005;
+        target.progress = points;
+        stt.battle_target_info[1].battle_target_list.push_back(target);
+        return stt;
+    };
+
+    {
+        proto::StartChallengeCsReq start;
+        start.challenge_id = 30011;
+        start.first_lineup = {8001};
+        start.second_lineup = {1001};
+        start.stage_info.emplace().boss_info.emplace().buff_one = 3001101;
+        client.send(cmd::StartChallengeCsReq, start);
+        proto::StartChallengeScRsp startRsp;
+        check(client.await(cmd::StartChallengeScRsp, packet) && parseBody(packet, startRsp) &&
+                  startRsp.retcode == 0,
+              "an Apocalyptic Shadow floor starts");
+        const proto::ChallengeCurBuffInfo* stageInfo =
+            startRsp.cur_challenge && startRsp.cur_challenge->stage_info ? &*startRsp.cur_challenge->stage_info
+                                                                         : nullptr;
+        check(stageInfo != nullptr && stageInfo->cur_boss_buffs &&
+                  stageInfo->cur_boss_buffs->challenge_boss_const == 1 &&
+                  stageInfo->cur_boss_buffs->buff_list == std::vector<uint32_t>{3001101},
+              "and reports the chosen blessing back");
+
+        proto::EnterSceneByServerScNotify arena;
+        check(client.await(cmd::EnterSceneByServerScNotify, packet) && parseBody(packet, arena) &&
+                  arena.scene,
+              "its first arena is pushed");
+        uint32_t boss = arena.scene ? monsterIn(*arena.scene) : 0;
+        check(boss != 0, "with the boss in it");
+
+        auto first = fightOut(boss, proto::BattleEndStatus::BATTLE_END_LOSE, shadowScore(1800));
+        check(first.has_value(), "the first node is fought");
+        if (first) {
+            bool both = first->battle_target_info.count(1) != 0 &&
+                        first->battle_target_info.at(1).battle_target_list.size() == 2;
+            check(both, "with both shadow targets on key 1");
+        }
+        proto::ChallengeBossPhaseSettleNotify phase;
+        check(client.await(cmd::ChallengeBossPhaseSettleNotify, packet) && parseBody(packet, phase),
+              "running out of cycles settles the node");
+        check(phase.phase == 1 && !phase.is_win && phase.challenge_score == 1800,
+              "as node one, scored from the shadow targets");
+        check(!client.sawNotify(cmd::ChallengeSettleNotify), "without ending the floor");
+
+        client.sendEmpty(cmd::EnterChallengeNextPhaseCsReq);
+        proto::EnterChallengeNextPhaseScRsp next;
+        check(client.await(cmd::EnterChallengeNextPhaseScRsp, packet) && parseBody(packet, next) &&
+                  next.retcode == 0 && next.scene,
+              "asking for the next node moves on");
+        uint32_t second = next.scene ? monsterIn(*next.scene) : 0;
+        if (second != 0) {
+            check(fightOut(second, proto::BattleEndStatus::BATTLE_END_LOSE, shadowScore(2400)).has_value(),
+                  "the second node is fought");
+            proto::ChallengeBossPhaseSettleNotify last;
+            check(client.await(cmd::ChallengeBossPhaseSettleNotify, packet) && parseBody(packet, last) &&
+                      last.phase == 2 && last.is_win && last.score_two == 2400,
+                  "the second node settles too");
+            proto::ChallengeSettleNotify settle;
+            check(client.await(cmd::ChallengeSettleNotify, packet) && parseBody(packet, settle) &&
+                      settle.is_win && settle.challenge_score == 1800 && settle.score_two == 2400,
+                  "and the floor is finished with both scores");
+        }
+
+        client.sendEmpty(cmd::LeaveChallengeCsReq);
+        check(client.await(cmd::LeaveChallengeScRsp, packet), "leaving the shadow answers");
+        check(client.await(cmd::EnterSceneByServerScNotify, packet), "and puts the player back");
+    }
+
+    {
+        proto::StartChallengeCsReq start;
+        start.challenge_id = 20011;
+        start.first_lineup = {8001};
+        start.second_lineup = {1001};
+        client.send(cmd::StartChallengeCsReq, start);
+        check(client.await(cmd::StartChallengeScRsp, packet), "a Pure Fiction floor starts");
+        proto::EnterSceneByServerScNotify arena;
+        check(client.await(cmd::EnterSceneByServerScNotify, packet) && parseBody(packet, arena) &&
+                  arena.scene,
+              "its first arena is pushed");
+        uint32_t wave = arena.scene ? monsterIn(*arena.scene) : 0;
+
+        check(fightOut(wave, proto::BattleEndStatus::BATTLE_END_QUIT, {}).has_value(),
+              "a fight can be retreated from");
+        proto::SceneEntityMoveScNotify moved;
+        check(client.await(cmd::SceneEntityMoveScNotify, packet) && parseBody(packet, moved) &&
+                  arena.scene && moved.entry_id == arena.scene->entry_id && moved.motion,
+              "which sends the party back to the start of the node");
+
+        proto::BattleStatistics stt;
+        stt.challenge_score = 21000;
+        auto fought = fightOut(wave, proto::BattleEndStatus::BATTLE_END_LOSE, stt);
+        check(fought && fought->rounds_limit != 0, "the fight carries the floor's turn limit");
+        check(client.await(cmd::EnterSceneByServerScNotify, packet),
+              "the timer running out moves on to node two");
+        check(!client.sawNotify(cmd::ChallengeSettleNotify), "instead of failing the floor");
+
+        client.sendEmpty(cmd::GetCurChallengeCsReq);
+        proto::GetCurChallengeScRsp cur;
+        check(client.await(cmd::GetCurChallengeScRsp, packet) && parseBody(packet, cur) &&
+                  cur.cur_challenge && cur.cur_challenge->score_id == 21000,
+              "with node one's score kept");
+
+        client.sendEmpty(cmd::LeaveChallengeCsReq);
+        check(client.await(cmd::LeaveChallengeScRsp, packet), "leaving the fiction answers");
+        check(client.await(cmd::EnterSceneByServerScNotify, packet), "and puts the player back");
     }
 
     {
