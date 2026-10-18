@@ -19,6 +19,7 @@ constexpr uint32_t kIgnoreWeaknessBuffId = 1000119;
 constexpr uint32_t kLeaderCheckBuffId = 1000121;
 constexpr uint32_t kInvasionAttackBuffBase = 3034000;
 constexpr uint32_t kInvasionSupportBuffBase = 3034010;
+constexpr uint32_t kInvasionSupportLevels = 3;
 constexpr uint32_t kPlaceholderRelicId = 61011;
 
 bool ownedByLeader(uint32_t buffId) {
@@ -190,6 +191,7 @@ void addSharedBuffs(proto::SceneBattleInfo& info, const Player& player, const Ba
     const data::Tables& tables = data::Tables::get();
     if (uint32_t invasion = tables.stageInvasion(info.stage_id)) {
         for (uint32_t base : {kInvasionAttackBuffBase, kInvasionSupportBuffBase}) {
+            if (base == kInvasionSupportBuffBase && invasion > kInvasionSupportLevels) continue;
             proto::BattleBuff buff = makeBuff(base + invasion, 1, leaderIndex);
             buff.target_index_list.push_back(0);
             buff.dynamic_values["SkillIndex"] = 1.0f;
