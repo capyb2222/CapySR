@@ -16,7 +16,7 @@ A server reimplementation written in C++ for a certain anime game with star and 
 | Warp/Gacha | 🟢 | Full pull flow and result display |
 | Open-world scene | 🟢 | Scene loading, interaction, exploration |
 | Challenge modes | 🟢 | MoC / PF / AS playable |
-| Anomaly Arbitration | 🔴 | |
+| Anomaly Arbitration | 🟡 | Can enter and pick a boss, full runs still being tested |
 | Battle flow | 🟡 | Core combat loop works, Battle College missing |
 | Techniques | 🟢 | Overworld effects, enemy debuffs, technique points |
 | Shop | 🟡 | Buying works, roll shop missing |
