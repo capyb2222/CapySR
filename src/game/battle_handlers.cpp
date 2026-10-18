@@ -91,8 +91,26 @@ void swingAttack(net::Session& session, Player& player, const SceneEntity& caste
     notify::buffsRemoved(session, cleared);
 }
 
-void consumeSceneBuffs(net::Session& session, Player& player) {
-    notify::buffsRemoved(session, player.sceneState().takeBuffs());
+bool expired(const SceneBuff& buff, uint64_t nowMs) {
+    return buff.lifeTime >= 0 && buff.addedMs + static_cast<uint64_t>(buff.lifeTime * 1000.0f) <= nowMs;
+}
+
+void consumeSceneBuffs(net::Session& session, Player& player, const std::vector<uint32_t>& fought) {
+    SceneState& scene = player.sceneState();
+    uint64_t nowMs = util::nowMs();
+    std::vector<SceneBuff> consumed;
+    for (const SceneBuff& buff : scene.takeBuffs()) {
+        if (expired(buff, nowMs)) continue;
+        const SceneEntity* owner = scene.find(buff.entityId);
+        bool inFight = owner == nullptr || owner->kind == EntityKind::Actor ||
+                       std::find(fought.begin(), fought.end(), buff.entityId) != fought.end();
+        if (inFight) {
+            consumed.push_back(buff);
+        } else {
+            scene.addBuff(buff);
+        }
+    }
+    notify::buffsRemoved(session, consumed);
 }
 
 std::vector<uint32_t> struckMonsters(const Player& player, const proto::SceneCastSkillCsReq& req,
@@ -153,7 +171,7 @@ void applyFarmElement(Player& player, BattleRequest& request) {
 }
 
 proto::SceneBattleInfo startBattle(net::Session& session, Player& player, const BattleRequest& request) {
-    consumeSceneBuffs(session, player);
+    consumeSceneBuffs(session, player, request.monsterEntityIds);
     return battle::create(player, request);
 }
 
