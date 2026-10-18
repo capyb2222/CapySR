@@ -368,6 +368,13 @@ bool Tables::loadTechniques(const std::string& path) {
         info.onHit = buffsOf("on_hit");
         info.attackClears = entry.value("attack_clears", std::vector<uint32_t>{});
         info.startsBattle = !entry.value("no_battle", false);
+        for (const json& summon : entry.value("summons", json::array())) {
+            TechniqueSummon unit;
+            unit.buffId = summon.value("buff", 0u);
+            unit.unitId = summon.value("unit", 0u);
+            unit.lifeTime = summon.value("life", -1.0f);
+            if (unit.buffId != 0 && unit.unitId != 0) info.summons.push_back(unit);
+        }
         techniques_.emplace(avatarId, std::move(info));
     }
     logging::info("data", "{} technique(s) from {}", techniques_.size(), path);

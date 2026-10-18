@@ -22,11 +22,12 @@ struct SceneLocation {
     uint32_t entryId = 2010101;
 };
 
-enum class EntityKind : uint8_t { Actor, Npc, Monster, Prop };
+enum class EntityKind : uint8_t { Actor, Npc, Monster, Prop, Summon };
 
 constexpr uint32_t kPropEntityIdBase = 1000;
 constexpr uint32_t kNpcEntityIdBase = 20000;
 constexpr uint32_t kMonsterEntityIdBase = 30000;
+constexpr uint32_t kSummonEntityIdBase = 40000;
 
 struct SceneEntity {
     uint32_t entityId = 0;
@@ -47,6 +48,7 @@ struct SceneBuff {
     uint32_t ownerAvatarId = 0;
     float lifeTime = -1.0f;
     uint64_t addedMs = 0;
+    uint32_t summonEntityId = 0;
 };
 
 class SceneState {
@@ -71,6 +73,7 @@ public:
     uint32_t nextPropEntityId() { return ++propCursor_; }
     uint32_t nextNpcEntityId() { return ++npcCursor_; }
     uint32_t nextMonsterEntityId() { return ++monsterCursor_; }
+    uint32_t nextSummonEntityId() { return ++summonCursor_; }
 
 private:
     std::vector<SceneEntity> entities_;
@@ -79,6 +82,7 @@ private:
     uint32_t propCursor_ = kPropEntityIdBase;
     uint32_t npcCursor_ = kNpcEntityIdBase;
     uint32_t monsterCursor_ = kMonsterEntityIdBase;
+    uint32_t summonCursor_ = kSummonEntityIdBase;
 };
 
 proto::MotionInfo toMotion(const Position& position);

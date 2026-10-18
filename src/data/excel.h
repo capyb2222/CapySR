@@ -267,8 +267,15 @@ struct TechniqueBuff {
     float lifeTime = -1.0f;
 };
 
+struct TechniqueSummon {
+    uint32_t buffId = 0;
+    uint32_t unitId = 0;
+    float lifeTime = -1.0f;
+};
+
 struct TechniqueInfo {
     std::vector<TechniqueBuff> cast;
+    std::vector<TechniqueSummon> summons;
     std::vector<uint32_t> attackClears;
     bool startsBattle = true;
     std::vector<TechniqueBuff> onHit;

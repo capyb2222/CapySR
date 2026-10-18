@@ -2,6 +2,7 @@
 
 #include <algorithm>
 
+#include "core/util.h"
 #include "game/player.h"
 #include "game/scene.h"
 #include "net/cmd_ids.h"
@@ -96,6 +97,41 @@ void monstersRemoved(net::Session& session, Player& player,
     for (uint32_t entityId : entityIds) player.sceneState().remove(entityId);
 }
 
+void summonAdded(net::Session& session, Player& player, uint32_t entityId, uint32_t unitId,
+                 uint32_t casterEntityId, int32_t lifeTimeMs) {
+    proto::SceneGroupRefreshScNotify refresh;
+    refresh.floor_id = player.location().floorId;
+    auto& group = refresh.group_refresh_list.emplace_back();
+    group.refresh_type = proto::SceneGroupRefreshType::SCENE_GROUP_REFRESH_TYPE_LOADED;
+    auto& change = group.refresh_entity.emplace_back();
+    auto& entity = change.add_entity.emplace();
+    entity.entity_id = entityId;
+    entity.motion = toMotion(player.position());
+    auto& summon = entity.summon_unit.emplace();
+    summon.summon_unit_id = unitId;
+    summon.caster_entity_id = casterEntityId;
+    summon.attach_entity_id = casterEntityId;
+    summon.life_time_ms = lifeTimeMs;
+    summon.create_time_ms = util::nowMs();
+    entity.entity_case = proto::SceneEntityInfo::k_summon_unit;
+    change.GDAKHEKABFD_case = proto::SceneEntityRefreshInfo::k_add_entity;
+    session.send(cmd::SceneGroupRefreshScNotify, refresh);
+}
+
+void summonsRemoved(net::Session& session, Player& player, const std::vector<uint32_t>& entityIds) {
+    if (entityIds.empty()) return;
+    proto::SceneGroupRefreshScNotify refresh;
+    refresh.floor_id = player.location().floorId;
+    auto& group = refresh.group_refresh_list.emplace_back();
+    group.refresh_type = proto::SceneGroupRefreshType::SCENE_GROUP_REFRESH_TYPE_AFIBFMAFNCC;
+    for (uint32_t entityId : entityIds) {
+        auto& change = group.refresh_entity.emplace_back();
+        change.delete_entity = entityId;
+        change.GDAKHEKABFD_case = proto::SceneEntityRefreshInfo::k_delete_entity;
+    }
+    session.send(cmd::SceneGroupRefreshScNotify, refresh);
+}
+
 void buffsAdded(net::Session& session, const std::vector<SceneBuff>& buffs) {
     if (buffs.empty()) return;
     proto::SyncEntityBuffChangeListScNotify notify;
@@ -110,6 +146,7 @@ void buffsAdded(net::Session& session, const std::vector<SceneBuff>& buffs) {
         info.add_time_ms = buff.addedMs;
         info.life_time = buff.lifeTime;
         info.count = 1;
+        info.buff_summon_entity_id = buff.summonEntityId;
         change.KKNBOACNCON_case = proto::EntityBuffChangeInfo::k_buff_change_info;
     }
     session.send(cmd::SyncEntityBuffChangeListScNotify, notify);

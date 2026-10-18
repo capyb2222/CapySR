@@ -51,6 +51,7 @@ void SceneState::reset() {
     propCursor_ = kPropEntityIdBase;
     npcCursor_ = kNpcEntityIdBase;
     monsterCursor_ = kMonsterEntityIdBase;
+    summonCursor_ = kSummonEntityIdBase;
 }
 
 void SceneState::add(const SceneEntity& entity) { entities_.push_back(entity); }

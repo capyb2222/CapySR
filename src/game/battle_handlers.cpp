@@ -70,6 +70,42 @@ void addBuffs(Player& player, std::vector<SceneBuff>& added, uint32_t entityId, 
     }
 }
 
+std::vector<uint32_t> summonsOf(const Player& player, uint32_t unitId = 0) {
+    std::vector<uint32_t> ids;
+    for (const SceneEntity& entity : player.sceneState().entities()) {
+        if (entity.kind == EntityKind::Summon && (unitId == 0 || entity.configId == unitId)) ids.push_back(entity.entityId);
+    }
+    return ids;
+}
+
+void dropSummons(net::Session& session, Player& player, const std::vector<uint32_t>& ids) {
+    notify::summonsRemoved(session, player, ids);
+    for (uint32_t id : ids) player.sceneState().remove(id);
+}
+
+void summon(net::Session& session, Player& player, std::vector<SceneBuff>& added, const SceneEntity& caster,
+            const data::TechniqueSummon& unit) {
+    dropSummons(session, player, summonsOf(player, unit.unitId));
+    SceneEntity entity;
+    entity.entityId = player.sceneState().nextSummonEntityId();
+    entity.kind = EntityKind::Summon;
+    entity.configId = unit.unitId;
+    entity.avatarId = caster.avatarId;
+    player.sceneState().add(entity);
+    int32_t lifeMs = unit.lifeTime < 0 ? -1 : static_cast<int32_t>(unit.lifeTime * 1000.0f);
+    notify::summonAdded(session, player, entity.entityId, unit.unitId, caster.entityId, lifeMs);
+
+    SceneBuff buff;
+    buff.entityId = caster.entityId;
+    buff.buffId = unit.buffId;
+    buff.ownerAvatarId = caster.avatarId;
+    buff.lifeTime = unit.lifeTime;
+    buff.addedMs = util::nowMs();
+    buff.summonEntityId = entity.entityId;
+    player.sceneState().addBuff(buff);
+    added.push_back(buff);
+}
+
 void castTechnique(net::Session& session, Player& player, const SceneEntity& caster,
                    const std::vector<uint32_t>& monsters = {}) {
     const data::TechniqueInfo* technique = techniqueOf(player, &caster);
@@ -77,6 +113,7 @@ void castTechnique(net::Session& session, Player& player, const SceneEntity& cas
 
     std::vector<SceneBuff> added;
     addBuffs(player, added, caster.entityId, caster.avatarId, technique->cast);
+    for (const data::TechniqueSummon& unit : technique->summons) summon(session, player, added, caster, unit);
     for (uint32_t monster : monsters) addBuffs(player, added, monster, caster.avatarId, technique->onHit);
     notify::buffsAdded(session, added);
 }
@@ -86,12 +123,19 @@ void swingAttack(net::Session& session, Player& player, const SceneEntity& caste
     if (technique == nullptr) return;
 
     std::vector<SceneBuff> cleared;
+    std::vector<uint32_t> summons;
     for (uint32_t buffId : technique->attackClears) {
+        for (const SceneBuff& buff : player.sceneState().buffs()) {
+            if (buff.entityId == caster.entityId && buff.buffId == buffId && buff.summonEntityId != 0) {
+                summons.push_back(buff.summonEntityId);
+            }
+        }
         if (player.sceneState().removeBuff(caster.entityId, buffId)) {
             cleared.push_back({.entityId = caster.entityId, .buffId = buffId});
         }
     }
     notify::buffsRemoved(session, cleared);
+    dropSummons(session, player, summons);
 }
 
 bool expired(const SceneBuff& buff, uint64_t nowMs) {
@@ -114,6 +158,7 @@ void consumeSceneBuffs(net::Session& session, Player& player, const std::vector<
         }
     }
     notify::buffsRemoved(session, consumed);
+    dropSummons(session, player, summonsOf(player));
 }
 
 void syncMp(net::Session& session, const Player& player, proto::SyncLineupReason reason) {
