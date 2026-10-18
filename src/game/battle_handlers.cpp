@@ -22,6 +22,9 @@ namespace {
 constexpr uint32_t kBasicAttack = 0;
 constexpr uint32_t kTechnique = 1;
 constexpr uint32_t kFodderKillers[] = {1308, 1408, 1506, 1510};
+constexpr uint32_t kMpBoxes[] = {100025, 101016, 102006, 103015, 104009, 105012, 105202};
+constexpr uint32_t kMpBoxRestore = 2;
+constexpr uint32_t kPropDestructed = 25;
 
 int64_t now() { return static_cast<int64_t>(util::nowSec()); }
 
@@ -113,6 +116,30 @@ void consumeSceneBuffs(net::Session& session, Player& player, const std::vector<
     notify::buffsRemoved(session, consumed);
 }
 
+void syncMp(net::Session& session, const Player& player, proto::SyncLineupReason reason) {
+    proto::SyncLineupNotify sync;
+    sync.lineup = scene::activeLineup(player);
+    sync.reason_list.push_back(reason);
+    session.send(cmd::SyncLineupNotify, sync);
+}
+
+void breakMpBoxes(net::Session& session, Player& player, const proto::SceneCastSkillCsReq& req) {
+    if (inChallenge(player)) return;
+    uint32_t broken = 0;
+    for (uint32_t id : req.hit_target_entity_id_list) {
+        SceneEntity* prop = player.sceneState().find(id);
+        if (prop == nullptr || prop->kind != EntityKind::Prop || prop->state == kPropDestructed) continue;
+        if (std::find(std::begin(kMpBoxes), std::end(kMpBoxes), prop->configId) == std::end(kMpBoxes)) continue;
+        prop->state = kPropDestructed;
+        ++broken;
+    }
+    if (broken == 0) return;
+    LineupBook& book = player.lineups();
+    book.setMp(book.mp() + broken * kMpBoxRestore);
+    player.save();
+    syncMp(session, player, proto::SyncLineupReason::SyncLineupReason_SyncReasonMpAddPropHit);
+}
+
 std::vector<uint32_t> struckMonsters(const Player& player, const proto::SceneCastSkillCsReq& req,
                                      uint32_t ambusher) {
     std::vector<uint32_t> monsters;
@@ -187,6 +214,7 @@ void onSceneCastSkill(net::Session& session, const proto::SceneCastSkillCsReq& r
     const SceneEntity* caster = actorOf(*player, req.attacked_by_entity_id);
     uint32_t ambusher = swinger != nullptr && swinger->kind == EntityKind::Monster ? swinger->entityId : 0;
     std::vector<uint32_t> monsters = struckMonsters(*player, req, ambusher);
+    breakMpBoxes(session, *player, req);
 
     logging::debug("battle", "cast {} by {} skill {} hit {} target(s), {} of them monsters",
                    req.cast_entity_id, req.attacked_by_entity_id, req.skill_index,
@@ -239,13 +267,9 @@ void onSceneCastSkillCostMp(net::Session& session, const proto::SceneCastSkillCo
     Player* player = playerOf(session, "SceneCastSkillCostMp");
     if (player == nullptr) return;
 
-    LineupBook& book = player->lineups();
-    book.setMp(book.maxMp());
-
-    proto::SyncLineupNotify sync;
-    sync.lineup = scene::activeLineup(*player);
-    sync.reason_list.push_back(proto::SyncLineupReason::SyncLineupReason_SyncReasonMpAdd);
-    session.send(cmd::SyncLineupNotify, sync);
+    scene::spendMp(*player);
+    player->save();
+    syncMp(session, *player, proto::SyncLineupReason::SyncLineupReason_SyncReasonNone);
 
     proto::SceneCastSkillCostMpScRsp rsp;
     rsp.retcode = 0;

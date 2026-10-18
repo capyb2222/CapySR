@@ -142,6 +142,21 @@ uint32_t activeLeader(const Player& player) {
     return player.lineups().leaderSlot(player.lineups().curIndex());
 }
 
+void spendMp(Player& player) {
+    if (player.tierce().active) {
+        TierceRun& run = player.tierce();
+        ++run.mpUsed[std::min<uint32_t>(run.stage, 2)];
+    } else if (player.challenge().active) {
+        ChallengeRun& run = player.challenge();
+        ++run.mpUsed[run.stage > 1 ? 1 : 0];
+    } else if (player.peak().active) {
+        ++player.peak().mpUsed;
+    } else {
+        LineupBook& book = player.lineups();
+        book.setMp(book.mp() > 0 ? book.mp() - 1 : 0);
+    }
+}
+
 void setActiveLeader(Player& player, uint32_t slot) {
     if (player.tierce().active) {
         player.tierce().leader = slot;

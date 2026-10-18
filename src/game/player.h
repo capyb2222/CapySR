@@ -68,6 +68,7 @@ struct ChallengeRun {
     uint32_t score[2] = {0, 0};
     uint32_t buffs[2] = {0, 0};
     std::vector<uint32_t> party[2];
+    uint32_t mpUsed[2] = {0, 0};
     uint32_t leader = 0;
     SceneLocation origin;
     Position originPos;
@@ -85,6 +86,7 @@ struct PeakRun {
     std::vector<uint32_t> party;
     uint32_t entryId = 0;
     uint32_t mazeGroupId = 0;
+    uint32_t mpUsed = 0;
     uint32_t leader = 0;
     SceneLocation origin;
     Position originPos;
@@ -103,6 +105,7 @@ struct TierceRun {
     uint32_t endStatus[3] = {0, 0, 0};
     uint32_t buffs[3] = {0, 0, 0};
     std::vector<uint32_t> party[3];
+    uint32_t mpUsed[3] = {0, 0, 0};
     uint32_t leader = 0;
     SceneLocation origin;
     Position originPos;

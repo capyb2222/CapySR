@@ -98,6 +98,7 @@ proto::LineupInfo lineupInfo(const Player& player);
 proto::LineupInfo activeLineup(const Player& player);
 uint32_t activeLeader(const Player& player);
 void setActiveLeader(Player& player, uint32_t slot);
+void spendMp(Player& player);
 proto::SceneMapInfo mapInfo(const Player& player, uint32_t floorId);
 
 proto::SceneEntityGroupInfo actorGroup(Player& player, const Position& at);

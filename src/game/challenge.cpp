@@ -115,14 +115,14 @@ proto::GetChallengeScRsp history(const Player* player) {
 }
 
 proto::LineupInfo extraLineup(const Player& player, const std::vector<uint32_t>& party,
-                              proto::ExtraLineupType type, uint32_t leader) {
+                              proto::ExtraLineupType type, uint32_t leader, uint32_t mpUsed) {
     Roster roster = player.roster();
 
     proto::LineupInfo info;
     info.extra_lineup_type = type;
     info.index = static_cast<uint32_t>(type) + 10;
     info.max_mp = maxMp(party);
-    info.mp = info.max_mp;
+    info.mp = info.max_mp - std::min(mpUsed, info.max_mp);
     info.leader_slot = leader < party.size() ? leader : 0;
 
     uint32_t slot = 0;
@@ -133,8 +133,9 @@ proto::LineupInfo extraLineup(const Player& player, const std::vector<uint32_t>&
 }
 
 proto::LineupInfo lineup(const Player& player, uint32_t stage) {
-    return extraLineup(player, player.challenge().party[half(stage)], lineupTypeOf(stage),
-                       player.challenge().leader);
+    const ChallengeRun& run = player.challenge();
+    return extraLineup(player, run.party[half(stage)], lineupTypeOf(stage), run.leader,
+                       run.mpUsed[half(stage)]);
 }
 
 proto::CurChallenge current(const Player& player) {

@@ -41,7 +41,7 @@ bool nextPhase(net::Session& session, Player& player, proto::SceneInfo& out);
 void leave(net::Session& session, Player& player);
 
 proto::LineupInfo extraLineup(const Player& player, const std::vector<uint32_t>& party,
-                              proto::ExtraLineupType type, uint32_t leader = 0);
+                              proto::ExtraLineupType type, uint32_t leader = 0, uint32_t mpUsed = 0);
 void putBack(net::Session& session, Player& player, uint32_t entryId, const Position& at);
 }
 }

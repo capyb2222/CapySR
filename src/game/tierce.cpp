@@ -277,8 +277,9 @@ proto::ChallengeTierceChallengeInfo current(const Player& player) {
 
 proto::LineupInfo lineup(const Player& player, uint32_t stage) {
     uint32_t index = std::min(stage, kNodes - 1);
-    return challenge::extraLineup(player, player.tierce().party[index], lineupTypeOf(index),
-                                  player.tierce().leader);
+    const TierceRun& run = player.tierce();
+    return challenge::extraLineup(player, run.party[index], lineupTypeOf(index), run.leader,
+                                  run.mpUsed[index]);
 }
 
 void setLineups(Player& player, uint32_t tierceId,
