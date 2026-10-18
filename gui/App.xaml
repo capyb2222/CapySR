@@ -150,6 +150,9 @@
                                 <Border.Effect>
                                     <BlurEffect Radius="18"/>
                                 </Border.Effect>
+                                <Border.CacheMode>
+                                    <BitmapCache/>
+                                </Border.CacheMode>
                             </Border>
                             <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
                                 <Grid>

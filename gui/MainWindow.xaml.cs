@@ -66,7 +66,6 @@ namespace CapyLauncher
         string dispatch, gamePort, lastError;
         bool closing;
         int frame;
-        double bob;
 
         public MainWindow()
         {
@@ -403,6 +402,24 @@ namespace CapyLauncher
             EmptyCapy.Source = swim[0];
         }
 
+        void Bob(bool on)
+        {
+            var move = (TranslateTransform)Capy.RenderTransform;
+            if (!on)
+            {
+                move.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(0, TimeSpan.FromMilliseconds(300)));
+                return;
+            }
+            if (move.HasAnimatedProperties && move.Y != 0)
+                return;
+            move.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(-1.6, 1.6, TimeSpan.FromMilliseconds(900))
+            {
+                AutoReverse = true,
+                RepeatBehavior = RepeatBehavior.Forever,
+                EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut },
+            });
+        }
+
         void Swim()
         {
             bool awake = state == State.Online || state == State.Starting;
@@ -411,8 +428,6 @@ namespace CapyLauncher
             if (awake)
             {
                 Capy.Source = swim[frame];
-                bob += 0.35;
-                ((TranslateTransform)Capy.RenderTransform).Y = Math.Sin(bob) * 1.5;
             }
             if (EmptyState.Visibility == Visibility.Visible)
                 EmptyCapy.Source = swim[frame];
@@ -463,10 +478,10 @@ namespace CapyLauncher
                 Animate(Capy, OpacityProperty, awake, 400);
                 Animate(Water, OpacityProperty, up ? 0.55 : 0.2, 600);
             }
+            Bob(up);
             if (!up)
             {
                 Capy.Source = swim[0];
-                ((TranslateTransform)Capy.RenderTransform).Y = 0;
                 UptimeText.Text = "—";
                 PlayerText.Text = "—";
                 PlayerText.Foreground = (Brush)FindResource("Text");
@@ -910,7 +925,9 @@ namespace CapyLauncher
             Animate(Overlay, OpacityProperty, 1, 200);
             Animate(scale, ScaleTransform.ScaleXProperty, 1, 260, 0, 0.94);
             Animate(scale, ScaleTransform.ScaleYProperty, 1, 260, 0, 0.94);
-            Animate(ShellBlur, BlurEffect.RadiusProperty, 10, 260);
+            var blur = new BlurEffect { Radius = 0 };
+            Shell.Effect = blur;
+            Animate(blur, BlurEffect.RadiusProperty, 10, 260);
         }
 
         void HideDialog(bool result)
@@ -918,7 +935,12 @@ namespace CapyLauncher
             var fade = new DoubleAnimation(0, TimeSpan.FromMilliseconds(160));
             fade.Completed += (s, e) => Overlay.Visibility = Visibility.Collapsed;
             Overlay.BeginAnimation(OpacityProperty, fade);
-            Animate(ShellBlur, BlurEffect.RadiusProperty, 0, 200);
+            if (Shell.Effect is BlurEffect blur)
+            {
+                var clear = new DoubleAnimation(0, TimeSpan.FromMilliseconds(200));
+                clear.Completed += (s, e) => { if (Overlay.Visibility != Visibility.Visible) Shell.Effect = null; };
+                blur.BeginAnimation(BlurEffect.RadiusProperty, clear);
+            }
             answer?.TrySetResult(result);
         }
 
