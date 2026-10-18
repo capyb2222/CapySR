@@ -387,6 +387,7 @@ private:
     std::unordered_map<uint32_t, StageInfo> stages_;
     std::unordered_map<uint32_t, MonsterInfo> monsters_;
     std::unordered_map<uint32_t, std::string> monsterRanks_;
+    std::unordered_map<uint32_t, std::vector<uint32_t>> templateNpcs_;
     std::unordered_map<uint32_t, PlaneInfo> planes_;
     std::unordered_map<uint32_t, EntranceInfo> entrances_;
     std::unordered_map<uint32_t, CocoonInfo> cocoons_;

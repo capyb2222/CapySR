@@ -580,6 +580,7 @@ bool Tables::load(const std::vector<std::string>& sources) {
 
         for (const json* row : table("MonsterTemplateConfig.json")) {
             uint32_t id = u32(*row, "MonsterTemplateID");
+            if (id != 0 && templateNpcs_.count(id) == 0) templateNpcs_.emplace(id, u32List(*row, "NPCMonsterList"));
             std::string rank = str(*row, "Rank");
             if (id == 0 || rank.empty() || monsterRanks_.count(id) != 0) continue;
             monsterRanks_.emplace(id, std::move(rank));
@@ -1122,10 +1123,33 @@ bool Tables::load(const std::vector<std::string>& sources) {
         }
         if (auto it = peaks_.find(group.bossId); it != peaks_.end()) it->second.groupId = group.id;
     }
+    auto npcsOf = [&](uint32_t monsterId) -> const std::vector<uint32_t>* {
+        const MonsterInfo* monster = this->monster(monsterId);
+        if (monster == nullptr) return nullptr;
+        auto it = templateNpcs_.find(monster->templateId);
+        return it == templateNpcs_.end() || it->second.empty() ? nullptr : &it->second;
+    };
+    auto stageNpc = [&](uint32_t stageId, uint32_t configured) {
+        const StageInfo* stage = this->stage(stageId);
+        if (stage == nullptr || stage->waves.empty() || stage->waves.back().empty()) return configured;
+        for (const std::vector<uint32_t>& wave : stage->waves) {
+            for (uint32_t monsterId : wave) {
+                const std::vector<uint32_t>* npcs = npcsOf(monsterId);
+                if (npcs != nullptr && std::find(npcs->begin(), npcs->end(), configured) != npcs->end()) {
+                    return configured;
+                }
+            }
+        }
+        const std::vector<uint32_t>* npcs = npcsOf(stage->waves.back().front());
+        return npcs != nullptr ? (*npcs)[std::min<size_t>(npcs->size(), 2) - 1] : configured;
+    };
     for (auto& [id, peak] : peaks_) {
-        if (peak.eventId != 0) peak.monsters = {{kPeakMarkerId, peak.npcMonsterId, peak.eventId}};
+        if (peak.eventId != 0) {
+            peak.npcMonsterId = stageNpc(peak.eventId, peak.npcMonsterId);
+            peak.monsters = {{kPeakMarkerId, peak.npcMonsterId, peak.eventId}};
+        }
         if (peak.hardEventId != 0) {
-            peak.hardMonsters = {{kPeakMarkerId, peak.npcMonsterId, peak.hardEventId}};
+            peak.hardMonsters = {{kPeakMarkerId, stageNpc(peak.hardEventId, peak.npcMonsterId), peak.hardEventId}};
         }
     }
 
