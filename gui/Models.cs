@@ -105,6 +105,7 @@ namespace CapyLauncher
         public string ClientFolder { get; set; } = "";
         public bool ShowDebug { get; set; }
         public bool AutoScroll { get; set; } = true;
+        public string TextLanguage { get; set; } = "";
 
         public static Settings Load()
         {

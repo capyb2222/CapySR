@@ -286,11 +286,11 @@
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
-            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Margin" Value="3"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="B" CornerRadius="12" BorderThickness="1" Padding="6,9,6,10" RenderTransformOrigin="0.5,0.5">
+                        <Border x:Name="B" CornerRadius="10" BorderThickness="1" Padding="10,7" RenderTransformOrigin="0.5,0.5">
                             <Border.Background>
                                 <SolidColorBrush Color="#0DFFFFFF"/>
                             </Border.Background>
@@ -300,10 +300,10 @@
                             <Border.RenderTransform>
                                 <TranslateTransform/>
                             </Border.RenderTransform>
-                            <StackPanel>
-                                <TextBlock x:Name="Icon" Text="{TemplateBinding Tag}" Style="{StaticResource Glyph}" FontSize="17"
-                                           Foreground="{StaticResource Pink}"/>
-                                <ContentPresenter Margin="0,5,0,0" HorizontalAlignment="Center" TextBlock.FontSize="12"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                <TextBlock x:Name="Icon" Text="{TemplateBinding Tag}" Style="{StaticResource Glyph}" FontSize="14"
+                                           Foreground="{StaticResource Pink}" Margin="0,1,9,0"/>
+                                <ContentPresenter VerticalAlignment="Center" TextBlock.FontSize="12"/>
                             </StackPanel>
                         </Border>
                         <ControlTemplate.Triggers>

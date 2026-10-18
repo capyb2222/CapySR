@@ -232,6 +232,13 @@
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
+                            <StackPanel x:Name="LanguageRow" Margin="0,12,0,0" Visibility="Collapsed">
+                                <DockPanel Margin="1,0,0,7">
+                                    <TextBlock x:Name="LanguageNote" DockPanel.Dock="Right" Foreground="{StaticResource Warn}" FontSize="11" Visibility="Collapsed" VerticalAlignment="Center"/>
+                                    <TextBlock Style="{StaticResource Caption}" Text="TEXT LANGUAGE" VerticalAlignment="Center"/>
+                                </DockPanel>
+                                <ContentControl x:Name="LanguagePicker"/>
+                            </StackPanel>
                             <Button x:Name="PlayButton" Style="{StaticResource Primary}" Margin="0,14,0,0" Click="Play_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource Glyph}" Text="&#xE768;" FontSize="15" Margin="0,1,10,0"/>

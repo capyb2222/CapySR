@@ -57,6 +57,8 @@ namespace CapyLauncher
         FileSystemWatcher watcher;
         DateTime quietUntil;
         readonly DispatcherTimer reloadTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+        readonly DispatcherTimer gameWatch = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.5) };
+        string pendingLanguage;
         ListCollectionView view;
         ScrollViewer logScroll;
         TaskCompletionSource<bool> ready;
@@ -94,6 +96,7 @@ namespace CapyLauncher
             swimmer.Start();
 
             reloadTimer.Tick += (s, e) => { reloadTimer.Stop(); ExternalChange(); };
+            gameWatch.Tick += (s, e) => GameWatch();
             Loaded += (s, e) => OnLoaded();
             Closing += OnClosing;
             StateChanged += (s, e) => OnWindowState();
@@ -751,6 +754,96 @@ namespace CapyLauncher
             PatchText.Foreground = PatchMark.Foreground;
             PatchMark.Text = patched ? "" : exe ? "" : "";
             PlayLabel.Text = state == State.Online ? "Play" : "Start server & play";
+            ShowLanguage(exe);
+        }
+
+        async void ShowLanguage(bool exe)
+        {
+            if (!exe)
+            {
+                LanguageRow.Visibility = Visibility.Collapsed;
+                return;
+            }
+            string folder = settings.ClientFolder;
+            LanguageState found = await Task.Run(() => LanguagePatch.Detect(folder));
+            if (folder != settings.ClientFolder)
+                return;
+            if (found == null)
+            {
+                LanguageRow.Visibility = Visibility.Collapsed;
+                return;
+            }
+            string wanted = found.Codes.Contains(settings.TextLanguage) ? settings.TextLanguage : found.Current;
+            if (wanted != found.Current && pendingLanguage == null)
+            {
+                if (GameRunning()) Wait(wanted);
+                else await ApplyLanguage(wanted, false);
+            }
+            LanguagePicker.Content = Ui.Segments(found.Codes.Select(LanguagePatch.Name), found.Codes.IndexOf(pendingLanguage ?? wanted), index => SetLanguage(found.Codes[index]));
+            LanguageRow.Visibility = Visibility.Visible;
+        }
+
+        void Wait(string code)
+        {
+            pendingLanguage = code;
+            LanguageNote.Text = LanguagePatch.Name(code) + " when the game closes";
+            LanguageNote.Visibility = Visibility.Visible;
+            gameWatch.Start();
+        }
+
+        async void GameWatch()
+        {
+            if (GameRunning() || pendingLanguage == null)
+                return;
+            gameWatch.Stop();
+            string code = pendingLanguage;
+            pendingLanguage = null;
+            LanguageNote.Visibility = Visibility.Collapsed;
+            await ApplyLanguage(code, true);
+        }
+
+        async Task<bool> ApplyLanguage(string code, bool announce)
+        {
+            string folder = settings.ClientFolder;
+            try
+            {
+                LanguageState after = await Task.Run(() =>
+                {
+                    LanguagePatch.Apply(folder, code);
+                    return LanguagePatch.Detect(folder);
+                });
+                if (after == null || after.Current != code)
+                {
+                    Toast("The language files didn't take the change, try again with the game closed", warn: true);
+                    return false;
+                }
+                if (announce)
+                    Toast("Text language set to " + LanguagePatch.Name(code));
+                return true;
+            }
+            catch (Exception error)
+            {
+                Toast("Couldn't change the language: " + error.Message, warn: true);
+                return false;
+            }
+        }
+
+        bool GameRunning() => Process.GetProcessesByName("StarRail").Length > 0;
+
+        async void SetLanguage(string code)
+        {
+            settings.TextLanguage = code;
+            settings.Save();
+            if (GameRunning())
+            {
+                Wait(code);
+                Toast("The game is open, so " + LanguagePatch.Name(code) + " applies as soon as you close it", warn: true);
+                return;
+            }
+            pendingLanguage = null;
+            gameWatch.Stop();
+            LanguageNote.Visibility = Visibility.Collapsed;
+            await ApplyLanguage(code, true);
         }
 
         void Mark(TextBlock mark, TextBlock label, bool ok, string text)
@@ -811,10 +904,18 @@ namespace CapyLauncher
                 Browse_Click(sender, e);
                 return;
             }
+            if (GameRunning())
+            {
+                Toast("The game is already running. Close it first to start it again", warn: true);
+                return;
+            }
             PlayButton.IsEnabled = false;
             try
             {
                 if (!Patch())
+                    return;
+                if (!string.IsNullOrEmpty(settings.TextLanguage) && LanguageRow.Visibility == Visibility.Visible
+                    && !await ApplyLanguage(settings.TextLanguage, false))
                     return;
                 ShowClient();
                 if (!server.Running)
