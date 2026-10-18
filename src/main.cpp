@@ -1,8 +1,14 @@
 #include <atomic>
 #include <chrono>
 #include <csignal>
+#include <cstdlib>
+#include <iostream>
 #include <string>
 #include <thread>
+
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 #include "core/config.h"
 #include "core/crash.h"
@@ -21,8 +27,34 @@
 
 namespace {
 std::atomic<bool> g_running{true};
+std::atomic<bool> g_stopped{false};
 
 void onSignal(int) { g_running = false; }
+
+void watchStdin() {
+    std::thread([] {
+        std::string line;
+        while (std::getline(std::cin, line)) {
+            if (line == "stop" || line == "quit") {
+                g_running = false;
+                return;
+            }
+        }
+    }).detach();
+}
+
+#ifdef _WIN32
+BOOL WINAPI onConsoleClose(DWORD event) {
+    if (event != CTRL_CLOSE_EVENT && event != CTRL_LOGOFF_EVENT && event != CTRL_SHUTDOWN_EVENT) {
+        return FALSE;
+    }
+    g_running = false;
+    for (int waited = 0; !g_stopped && waited < 4500; waited += 50) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    }
+    return TRUE;
+}
+#endif
 }
 
 int main(int argc, char** argv) {
@@ -44,7 +76,8 @@ int main(int argc, char** argv) {
 
     auto& config = core::Config::get();
     config.load(configPath);
-    logging::init(logging::parseLevel(config.log.level), config.log.color, config.log.file);
+    bool color = config.log.color && std::getenv("NO_COLOR") == nullptr;
+    logging::init(logging::parseLevel(config.log.level), color, config.log.file);
     crash::install("logs");
 
     logging::info("capysr", "CapySR starting ({})", config.serverName);
@@ -83,6 +116,10 @@ int main(int argc, char** argv) {
 
     std::signal(SIGINT, onSignal);
     std::signal(SIGTERM, onSignal);
+#ifdef _WIN32
+    SetConsoleCtrlHandler(onConsoleClose, TRUE);
+#endif
+    watchStdin();
     while (g_running) std::this_thread::sleep_for(std::chrono::milliseconds(200));
 
     logging::info("capysr", "shutting down");
@@ -90,5 +127,6 @@ int main(int argc, char** argv) {
     web.stop();
     files::flush();
     logging::shutdown();
+    g_stopped = true;
     return 0;
 }

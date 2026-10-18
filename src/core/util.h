@@ -28,6 +28,7 @@ std::string randomHex(size_t bytes);
 std::string readFile(const std::string& path, bool* ok = nullptr);
 bool writeFile(const std::string& path, std::string_view data);
 bool fileExists(const std::string& path);
+std::string keepCopy(const std::string& path, std::string_view suffix);
 
 std::string executableDir();
 std::string findRootDir(const std::string& marker);

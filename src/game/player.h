@@ -222,6 +222,7 @@ public:
     void load();
     void save();
     void saveNow();
+    void savePending();
 
 private:
     uint32_t uid_;
@@ -257,5 +258,6 @@ private:
     bool globalBuffs_ = true;
     uint32_t battleIdCursor_ = 0;
     uint64_t lastSaveMs_ = 0;
+    bool unsaved_ = false;
 };
 }

@@ -199,6 +199,13 @@ bool writeFile(const std::string& path, std::string_view data) {
     return writeTo(target);
 }
 
+std::string keepCopy(const std::string& path, std::string_view suffix) {
+    std::string copy = path + std::string(suffix);
+    std::error_code ec;
+    std::filesystem::copy_file(path, copy, std::filesystem::copy_options::overwrite_existing, ec);
+    return ec ? std::string() : copy;
+}
+
 std::string executableDir() {
     std::error_code ec;
 #ifdef _WIN32

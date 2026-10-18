@@ -11,3 +11,7 @@ src/net/cmd_ids.cpp
 *.user
 tools/
 tests/
+data/*.bak
+data/*.tmp
+data/*.broken
+.tools/

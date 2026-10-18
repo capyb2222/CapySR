@@ -42,6 +42,11 @@ std::vector<uint32_t> u32Array(const json& j, const char* key) {
     }
     return out;
 }
+
+void keepBroken(const std::string& path) {
+    std::string copy = util::keepCopy(path, ".broken");
+    if (!copy.empty()) logging::warn("player", "kept the unreadable file as {}", copy);
+}
 }
 
 bool loadPlayerState(Player& player) {
@@ -59,9 +64,14 @@ bool loadPlayerState(Player& player) {
         j = json::parse(text, nullptr, true, true);
     } catch (const std::exception& e) {
         logging::error("player", "{} is not valid json: {}", path, e.what());
+        keepBroken(path);
         return false;
     }
-    if (!j.is_object()) return false;
+    if (!j.is_object()) {
+        logging::error("player", "{} is not a json object", path);
+        keepBroken(path);
+        return false;
+    }
 
     if (auto it = j.find("name"); it != j.end() && it->is_string()) {
         player.setName(it->get<std::string>());

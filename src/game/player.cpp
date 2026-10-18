@@ -107,12 +107,16 @@ void Player::load() {
 }
 
 void Player::save() {
-    uint64_t now = util::nowMs();
-    if (now - lastSaveMs_ < kSaveIntervalMs) return;
-    saveNow();
+    unsaved_ = true;
+    savePending();
+}
+
+void Player::savePending() {
+    if (unsaved_ && util::nowMs() - lastSaveMs_ >= kSaveIntervalMs) saveNow();
 }
 
 void Player::saveNow() {
+    unsaved_ = false;
     lastSaveMs_ = util::nowMs();
     files::writeLater(core::Config::get().paths.playerFile, playerStateJson(*this));
 }

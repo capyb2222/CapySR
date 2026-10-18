@@ -291,6 +291,8 @@ bool SrTools::loadFromDisk() {
     auto parsed = parse(text, error);
     if (!parsed) {
         logging::error("srtools", "{}: {}", path, error);
+        std::string copy = util::keepCopy(path, ".broken");
+        if (!copy.empty()) logging::warn("srtools", "kept the unreadable file as {}", copy);
         return false;
     }
     logging::info("srtools", "loaded {} avatars, {} lightcones, {} relics from {}",
