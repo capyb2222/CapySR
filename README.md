@@ -50,7 +50,7 @@ Then find the outputs at `build\bin\` (`capysr.exe` and `CapyLauncher.exe`).
 
 ## Running it
 
-Supports both `CN` and `OS` client. You can get the latest client here: [CN](https://gofile.io/d/cZx9oACJ) or [OS](https://gofile.io/d/7iY18uM4). Recommends you use 7z to extract.
+Supports both `CN` and `OS` client. You can get the latest client here: [CN](https://gofile.io/d/cZx9oACJ) or [OS](https://gofile.io/d/JNCX1jwh). Recommends you use 7z to extract.
 
 ### With CapyLauncher
 
