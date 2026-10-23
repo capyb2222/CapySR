@@ -46,6 +46,8 @@ constexpr uint16_t kEmptyReplies[] = {
     cmd::GetFightActivityDataCsReq,
     cmd::GetRechargeGiftInfoCsReq,
     cmd::GetFriendAssistListCsReq,
+    cmd::GetUnreleasedBlockInfoCsReq,
+    cmd::GetPreAvatarGrowthInfoCsReq,
 };
 
 constexpr std::pair<uint16_t, uint16_t> kResponseAliases[] = {

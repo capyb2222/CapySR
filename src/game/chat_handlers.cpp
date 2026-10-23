@@ -55,17 +55,9 @@ void echo(net::Session& session, const std::string& text) {
     session.send(cmd::RevcMsgScNotify, notify);
 }
 
-void onGetFriendListInfo(net::Session& session, const proto::GetFriendListInfoCsReq&) {
+proto::PlayerSimpleInfo consoleInfo() {
     const core::PlayerDefaults& defaults = core::Config::get().player;
-    proto::GetFriendListInfoScRsp rsp;
-    rsp.retcode = 0;
-
-    proto::FriendSimpleInfo& friendInfo = rsp.friend_list.emplace_back();
-    friendInfo.remark_name = "CapySR";
-    friendInfo.is_marked = true;
-    friendInfo.create_time = 0;
-    friendInfo.playing_state = proto::PlayingState::PlayingState_None;
-    proto::PlayerSimpleInfo& info = friendInfo.player_info.emplace();
+    proto::PlayerSimpleInfo info;
     info.uid = kConsoleUid;
     info.nickname = "CapySR";
     info.signature = "type /help for the command list";
@@ -75,8 +67,32 @@ void onGetFriendListInfo(net::Session& session, const proto::GetFriendListInfoCs
     info.last_active_time = static_cast<int64_t>(util::nowSec());
     info.platform = proto::PlatformType::PC;
     info.chat_bubble_id = 220005;
+    return info;
+}
+
+void onGetFriendListInfo(net::Session& session, const proto::GetFriendListInfoCsReq&) {
+    proto::GetFriendListInfoScRsp rsp;
+    rsp.retcode = 0;
+
+    proto::FriendSimpleInfo& friendInfo = rsp.friend_list.emplace_back();
+    friendInfo.remark_name = "CapySR";
+    friendInfo.is_marked = true;
+    friendInfo.create_time = 0;
+    friendInfo.playing_state = proto::PlayingState::PlayingState_None;
+    friendInfo.player_info = consoleInfo();
 
     session.send(cmd::GetFriendListInfoScRsp, rsp);
+}
+
+void onSearchPlayer(net::Session& session, const proto::SearchPlayerCsReq& req) {
+    proto::SearchPlayerScRsp rsp;
+    rsp.retcode = 0;
+    for (uint32_t uid : req.uid_list) {
+        if (uid != kConsoleUid) continue;
+        rsp.result_uid_list.push_back(uid);
+        rsp.simple_info_list.push_back(consoleInfo());
+    }
+    session.send(cmd::SearchPlayerScRsp, rsp);
 }
 
 void onGetFriendLoginInfo(net::Session& session, const proto::GetFriendLoginInfoCsReq&) {
@@ -154,5 +170,6 @@ void registerChatHandlers() {
     net::on<proto::GetLoginChatInfoCsReq>(cmd::GetLoginChatInfoCsReq, onGetLoginChatInfo);
     net::on<proto::GetPrivateChatHistoryCsReq>(cmd::GetPrivateChatHistoryCsReq, onGetPrivateChatHistory);
     net::on<proto::SendMsgCsReq>(cmd::SendMsgCsReq, onSendMsg);
+    net::on<proto::SearchPlayerCsReq>(cmd::SearchPlayerCsReq, onSearchPlayer);
 }
 }

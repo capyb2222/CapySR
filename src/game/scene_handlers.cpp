@@ -15,6 +15,7 @@
 namespace game {
 namespace {
 constexpr uint32_t kRetcodeSceneNotFound = 2605;
+constexpr uint32_t kRetcodeEntityNotExist = 2600;
 
 void onGetCurSceneInfo(net::Session& session, const proto::GetCurSceneInfoCsReq&) {
     Player* player = playerOf(session, "GetCurSceneInfo");
@@ -194,6 +195,30 @@ void onDeactivateFarmElement(net::Session& session,
     session.send(cmd::DeactivateFarmElementScRsp, rsp);
 }
 
+void onRefreshTriggerByClient(net::Session& session, const proto::RefreshTriggerByClientCsReq& req) {
+    proto::RefreshTriggerByClientScRsp rsp;
+    rsp.trigger_entity_id = req.trigger_entity_id;
+    rsp.trigger_name = req.trigger_name;
+
+    Player* player = session.player();
+    const SceneEntity* unit = player == nullptr ? nullptr : player->sceneState().find(req.trigger_entity_id);
+    if (unit == nullptr || unit->kind != EntityKind::Summon) {
+        rsp.retcode = kRetcodeEntityNotExist;
+        session.send(cmd::RefreshTriggerByClientScRsp, rsp);
+        return;
+    }
+
+    proto::RefreshTriggerByClientScNotify notify;
+    notify.trigger_entity_id = req.trigger_entity_id;
+    notify.trigger_name = req.trigger_name;
+    notify.trigger_target_id_list = req.trigger_target_id_list;
+    session.send(cmd::RefreshTriggerByClientScNotify, notify);
+
+    rsp.retcode = 0;
+    rsp.refresh_trigger = true;
+    session.send(cmd::RefreshTriggerByClientScRsp, rsp);
+}
+
 void onChangePropTimelineInfo(net::Session& session,
                               const proto::ChangePropTimelineInfoCsReq& req) {
     proto::ChangePropTimelineInfoScRsp rsp;
@@ -218,5 +243,6 @@ void registerSceneHandlers() {
                                                onDeactivateFarmElement);
     net::on<proto::ChangePropTimelineInfoCsReq>(cmd::ChangePropTimelineInfoCsReq,
                                                 onChangePropTimelineInfo);
+    net::on<proto::RefreshTriggerByClientCsReq>(cmd::RefreshTriggerByClientCsReq, onRefreshTriggerByClient);
 }
 }

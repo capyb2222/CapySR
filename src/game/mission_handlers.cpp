@@ -135,6 +135,17 @@ void onUnlockTutorialGuide(net::Session& session, const proto::UnlockTutorialGui
     guide.status = proto::TutorialStatus::TutorialStatus_TutorialFinish;
     session.send(cmd::UnlockTutorialGuideScRsp, rsp);
 }
+
+void onFinishTutorialGuide(net::Session& session, const proto::FinishTutorialGuideCsReq& req) {
+    proto::FinishTutorialGuideScRsp rsp;
+    rsp.retcode = 0;
+    auto& guide = rsp.tutorial_guide.emplace();
+    guide.id = req.group_id;
+    guide.type = req.type;
+    guide.status = proto::TutorialStatus::TutorialStatus_TutorialFinish;
+    rsp.reward.emplace();
+    session.send(cmd::FinishTutorialGuideScRsp, rsp);
+}
 }
 
 void registerMissionHandlers() {
@@ -142,6 +153,7 @@ void registerMissionHandlers() {
     net::on<proto::GetMissionDataCsReq>(cmd::GetMissionDataCsReq, onGetMissionData);
     net::on<proto::GetTutorialCsReq>(cmd::GetTutorialCsReq, onGetTutorial);
     net::on<proto::GetTutorialGuideCsReq>(cmd::GetTutorialGuideCsReq, onGetTutorialGuide);
+    net::on<proto::FinishTutorialGuideCsReq>(cmd::FinishTutorialGuideCsReq, onFinishTutorialGuide);
     net::on<proto::GetQuestDataCsReq>(cmd::GetQuestDataCsReq, onGetQuestData);
     net::on<proto::GetMainMissionCustomValueCsReq>(cmd::GetMainMissionCustomValueCsReq,
                                                    onGetMainMissionCustomValue);

@@ -298,6 +298,17 @@ UnlockTutorialCsReq
 UnlockTutorialScRsp
 UnlockTutorialGuideCsReq
 UnlockTutorialGuideScRsp
+FinishTutorialGuideCsReq
+FinishTutorialGuideScRsp
+RefreshTriggerByClientCsReq
+RefreshTriggerByClientScRsp
+RefreshTriggerByClientScNotify
+SearchPlayerCsReq
+SearchPlayerScRsp
+GetUnreleasedBlockInfoCsReq
+GetUnreleasedBlockInfoScRsp
+GetPreAvatarGrowthInfoCsReq
+GetPreAvatarGrowthInfoScRsp
 
 GetArchiveDataCsReq
 GetArchiveDataScRsp
