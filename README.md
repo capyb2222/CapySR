@@ -1,6 +1,6 @@
-# CapySR - WIP
+# CapySR
 
-A server reimplementation written in C++ for a certain anime game with star and rails. Targets the `4.7 beta v3` (`4.6.53`, usually the latest beta). This server is in WIP, but a lot is implemented (mostly combat stuff).
+A server reimplementation written in C++ for a certain anime game with star and rails. Targets the `4.7 beta v3` (`4.6.53`, usually the latest beta).
 
 ![Screenshot](aha.png)
 
