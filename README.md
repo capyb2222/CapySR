@@ -12,20 +12,19 @@ A server reimplementation written in C++ for a certain anime game with star and 
 
 | Module | Status | Notes |
 |--------|--------|-------|
-| Team formation | 🟢 | Lineups, slot switching, preset lineups |
-| Warp/Gacha | 🟢 | Full pull flow and result display |
-| Open-world scene | 🟢 | Scene loading, interaction, exploration |
+| Team formation | 🟢 |  |
+| Warp/Gacha | 🟢 | Only standard banner can be shown in beta, though you can change what you pull |
+| Open-world scene | 🟢 |  |
 | Challenge modes | 🟢 | MoC / PF / AS playable |
-| Anomaly Arbitration | 🟡 | Can enter and pick a boss, full runs still being tested |
-| Battle flow | 🟡 | Core combat loop works, Battle College missing |
-| Techniques | 🟢 | Overworld effects, enemy debuffs, technique points |
-| Shop | 🟡 | Buying works, roll shop missing |
-| Friend system | 🟡 | List and display work, applying/deleting missing |
-| Quest system | 🟡 | Quest list shows, rewards can't be claimed |
-| Characters and gear | 🟡 | Built in the launcher or srtools, in-game leveling/promotion/eidolons/upgrades missing |
-| Launcher | 🟢 | Start/stop the server, play, console, builds and battle editor |
-| Mail | 🔴 | Mail list only, no attachments or deleting |
-| Items | 🔴 | Using, selling and composing items missing |
+| Anomaly Arbitration | 🟢 | Works, but there's still small bugs I don't planned to fix |
+| Battle flow | 🟢 |  |
+| Techniques | 🟢 |  |
+| Shop | 🟡 | Buying works but roll shop is missing |
+| Friend system | 🟡 | Applying/deleting missing |
+| Quest | 🔴 | Never planned to implement soon |
+| Characters and gear | 🟡 | Built in the launcher, in-game leveling/promotion/eidolons/upgrades missing |
+| Mail | 🔴 |  |
+| Items | 🔴 |  |
 | Currency Wars | 🔴 | Not planned for implementation soon |
 | Achievements | 🔴 | |
 

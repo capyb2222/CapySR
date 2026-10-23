@@ -1,5 +1,6 @@
 #include "game/player_store.h"
 
+#include <algorithm>
 #include <cstdlib>
 #include <nlohmann/json.hpp>
 
@@ -80,6 +81,7 @@ bool loadPlayerState(Player& player) {
         player.setSignature(it->get<std::string>());
     }
     player.setHeadIcon(u32(j, "head_icon", player.headIcon()));
+    player.setWorldLevel(std::min(u32(j, "world_level", player.worldLevel()), kMaxWorldLevel));
     player.setMainCharacter(u32(j, "main_character", player.mainCharacter()));
     player.setMarchType(u32(j, "march_type", player.marchType()));
     player.setGlobalBuffs(boolOr(j, "global_buffs", player.globalBuffs()));
@@ -299,6 +301,7 @@ std::string playerStateJson(const Player& player) {
         {"name", player.name()},
         {"signature", player.signature()},
         {"head_icon", player.headIcon()},
+        {"world_level", player.worldLevel()},
         {"main_character", player.mainCharacter()},
         {"march_type", player.marchType()},
         {"global_buffs", player.globalBuffs()},

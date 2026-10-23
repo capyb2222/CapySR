@@ -113,6 +113,18 @@ Reply onWhere(net::Session&, Player& player, const Args&) {
                 std::to_string(pos.z / 1000)};
 }
 
+Reply onWorldLevel(net::Session& session, Player& player, const Args& args) {
+    uint32_t level = 0;
+    if (args.empty()) return {"world level " + std::to_string(player.worldLevel())};
+    if (!number(args[0], level) || level > kMaxWorldLevel) {
+        return {"usage: /worldlevel <0-" + std::to_string(kMaxWorldLevel) + ">"};
+    }
+    player.setWorldLevel(level);
+    session.send(cmd::PlayerSyncScNotify, inventory::sync(player, {}));
+    player.saveNow();
+    return {"world level set to " + std::to_string(level)};
+}
+
 constexpr uint32_t kHideUiDefaultSec = 30;
 constexpr uint32_t kHideUiMaxSec = 600;
 
@@ -146,6 +158,7 @@ const Command kCommands[] = {
     {{"unstuck", "", "unstick the client"}, onUnstuck},
     {{"tp", "<entrance id>", "move to an entrance"}, onTp},
     {{"where", "", "show your position"}, onWhere},
+    {{"worldlevel", "[0-6]", "show or set the world level"}, onWorldLevel},
     {{"hideui", "[seconds]", "hide the UI (default 30s)"}, onHideUi},
     {{"showui", "", "bring the UI back early"}, onShowUi},
 };

@@ -145,6 +145,8 @@ struct PeakProgress {
     }
 };
 
+constexpr uint32_t kMaxWorldLevel = 6;
+
 class Player {
 public:
     explicit Player(uint32_t uid);
@@ -156,6 +158,7 @@ public:
     void setSignature(std::string value) { signature_ = std::move(value); }
     uint32_t level() const { return level_; }
     uint32_t worldLevel() const { return worldLevel_; }
+    void setWorldLevel(uint32_t value) { worldLevel_ = value; }
     uint32_t stamina() const { return inventory_.stamina; }
     uint32_t headIcon() const { return headIcon_; }
     void setHeadIcon(uint32_t value) { headIcon_ = value; }
