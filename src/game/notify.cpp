@@ -97,8 +97,8 @@ void monstersRemoved(net::Session& session, Player& player,
     for (uint32_t entityId : entityIds) player.sceneState().remove(entityId);
 }
 
-void summonAdded(net::Session& session, Player& player, uint32_t entityId, uint32_t unitId,
-                 uint32_t casterEntityId, int32_t lifeTimeMs) {
+void summonAdded(net::Session& session, Player& player, const proto::MotionInfo& motion, uint32_t entityId,
+                 uint32_t unitId, uint32_t casterEntityId, uint32_t attachEntityId, int32_t lifeTimeMs) {
     proto::SceneGroupRefreshScNotify refresh;
     refresh.floor_id = player.location().floorId;
     auto& group = refresh.group_refresh_list.emplace_back();
@@ -106,11 +106,11 @@ void summonAdded(net::Session& session, Player& player, uint32_t entityId, uint3
     auto& change = group.refresh_entity.emplace_back();
     auto& entity = change.add_entity.emplace();
     entity.entity_id = entityId;
-    entity.motion = toMotion(player.position());
+    entity.motion = motion;
     auto& summon = entity.summon_unit.emplace();
     summon.summon_unit_id = unitId;
     summon.caster_entity_id = casterEntityId;
-    summon.attach_entity_id = casterEntityId;
+    summon.attach_entity_id = attachEntityId;
     summon.life_time_ms = lifeTimeMs;
     summon.create_time_ms = util::nowMs();
     entity.entity_case = proto::SceneEntityInfo::k_summon_unit;

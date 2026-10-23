@@ -1,4 +1,317 @@
 {
+ "summon_units": {
+  "10031": {
+   "attach": false,
+   "triggers": {
+    "AddDebuffOnEnemyTrigger": {
+     "enter": [
+      {
+       "add": 100301,
+       "life": -1
+      }
+     ],
+     "exit": [
+      {
+       "remove": 100301
+      }
+     ]
+    }
+   }
+  },
+  "10041": {
+   "attach": false,
+   "triggers": {
+    "AddDebuffOnEnemyTrigger": {
+     "enter": [
+      {
+       "add": 100401,
+       "life": -1
+      }
+     ],
+     "exit": [
+      {
+       "remove": 100401
+      }
+     ]
+    }
+   }
+  },
+  "12181": {
+   "attach": false,
+   "triggers": {
+    "AddDebuffOnEnemyTrigger": {
+     "enter": [
+      {
+       "add": 121801,
+       "life": -1
+      }
+     ],
+     "exit": [
+      {
+       "remove": 121801
+      }
+     ]
+    },
+    "HitPropTrigger": {
+     "enter": [
+      {
+       "hit_prop": true
+      }
+     ],
+     "exit": []
+    }
+   }
+  },
+  "13051": {
+   "attach": false,
+   "triggers": {
+    "HitNpcMonsterTrigger": {
+     "enter": [
+      {
+       "add": 130501,
+       "life": -1
+      }
+     ],
+     "exit": [
+      {
+       "remove": 130501
+      }
+     ]
+    }
+   }
+  },
+  "13091": {
+   "attach": true,
+   "triggers": {
+    "AttractNpcMonsterTrigger": {
+     "enter": [
+      {
+       "add": 130901,
+       "life": 500
+      },
+      {
+       "add": 130903,
+       "life": 500
+      }
+     ],
+     "exit": [
+      {
+       "life": 1.5,
+       "refresh": 130903
+      },
+      {
+       "remove": 130901
+      }
+     ]
+    }
+   }
+  },
+  "13121": {
+   "attach": false,
+   "triggers": {
+    "MishaFieldTrigger": {
+     "enter": [
+      {
+       "add": 131201,
+       "life": -1
+      }
+     ],
+     "exit": [
+      {
+       "remove": 131201
+      }
+     ]
+    }
+   }
+  },
+  "13171": {
+   "attach": true,
+   "triggers": {
+    "HitPropTrigger": {
+     "enter": [
+      {
+       "hit_prop": true
+      }
+     ],
+     "exit": []
+    }
+   }
+  },
+  "13211": {
+   "attach": false,
+   "triggers": {
+    "AddDebuffOnEnemyTrigger": {
+     "enter": [
+      {
+       "add": 132101,
+       "life": -1
+      }
+     ],
+     "exit": [
+      {
+       "remove": 132101
+      }
+     ]
+    },
+    "HitPropTrigger": {
+     "enter": [
+      {
+       "hit_prop": true
+      }
+     ],
+     "exit": []
+    }
+   }
+  },
+  "14021": {
+   "attach": false,
+   "triggers": {
+    "HitNpcMonsterTrigger": {
+     "enter": [
+      {
+       "add": 140202,
+       "life": 500
+      }
+     ],
+     "exit": []
+    },
+    "HitPropTrigger": {
+     "enter": [
+      {
+       "hit_prop": true
+      }
+     ],
+     "exit": []
+    }
+   }
+  },
+  "14041": {
+   "attach": false,
+   "triggers": {
+    "HitPropTrigger": {
+     "enter": [
+      {
+       "hit_prop": true
+      }
+     ],
+     "exit": []
+    }
+   }
+  },
+  "14082": {
+   "attach": true,
+   "triggers": {
+    "HitPropTrigger": {
+     "enter": [
+      {
+       "hit_prop": true
+      }
+     ],
+     "exit": []
+    },
+    "PhainonFieldTrigger_Monster": {
+     "enter": [],
+     "exit": [
+      {
+       "remove": 140802
+      }
+     ]
+    }
+   }
+  },
+  "14101": {
+   "attach": false,
+   "triggers": {
+    "AttractNpcMonsterTrigger": {
+     "enter": [
+      {
+       "add": 141001,
+       "life": 500
+      },
+      {
+       "add": 141002,
+       "life": 500
+      }
+     ],
+     "exit": [
+      {
+       "remove": 141001
+      },
+      {
+       "life": 1.5,
+       "refresh": 141002
+      }
+     ]
+    }
+   }
+  },
+  "15061": {
+   "attach": false,
+   "triggers": {
+    "DestoryPropTrigger": {
+     "enter": [
+      {
+       "hit_prop": true
+      }
+     ],
+     "exit": []
+    },
+    "MarkKillableMonsterTrigger": {
+     "enter": [],
+     "exit": [
+      {
+       "life": 0.5,
+       "refresh": 150603
+      }
+     ]
+    }
+   }
+  },
+  "15091": {
+   "attach": false,
+   "triggers": {
+    "AddDebuffOnEnemyTrigger": {
+     "enter": [
+      {
+       "add": 150901,
+       "life": -1
+      }
+     ],
+     "exit": [
+      {
+       "remove": 150901
+      }
+     ]
+    },
+    "HitPropTrigger": {
+     "enter": [
+      {
+       "hit_prop": true
+      }
+     ],
+     "exit": []
+    }
+   }
+  },
+  "80071": {
+   "attach": false,
+   "triggers": {
+    "PlayerBoy_30_FieldTrigger": {
+     "enter": [
+      {
+       "add": 800701,
+       "life": -1
+      }
+     ],
+     "exit": [
+      {
+       "remove": 800701
+      }
+     ]
+    }
+   }
+  }
+ },
  "techniques": {
   "1002": {
    "attack_clears": [],
@@ -6,6 +319,28 @@
     {
      "id": 100201,
      "life": -1
+    }
+   ]
+  },
+  "1003": {
+   "attack_clears": [],
+   "cast": [],
+   "summons": [
+    {
+     "buff": 0,
+     "life": 15.0,
+     "unit": 10031
+    }
+   ]
+  },
+  "1004": {
+   "attack_clears": [],
+   "cast": [],
+   "summons": [
+    {
+     "buff": 0,
+     "life": 15.0,
+     "unit": 10041
     }
    ]
   },
@@ -182,6 +517,17 @@
     }
    ]
   },
+  "1218": {
+   "attack_clears": [],
+   "cast": [],
+   "summons": [
+    {
+     "buff": 0,
+     "life": -1,
+     "unit": 12181
+    }
+   ]
+  },
   "1220": {
    "attack_clears": [
     122001,
@@ -285,7 +631,14 @@
    "attack_clears": [],
    "cast": [],
    "no_battle": true,
-   "on_hit": []
+   "on_hit": [],
+   "summons": [
+    {
+     "buff": 0,
+     "life": 10.0,
+     "unit": 13051
+    }
+   ]
   },
   "1306": {
    "attack_clears": [],
@@ -329,7 +682,14 @@
    "attack_clears": [],
    "cast": [],
    "no_battle": true,
-   "on_hit": []
+   "on_hit": [],
+   "summons": [
+    {
+     "buff": 0,
+     "life": 15.0,
+     "unit": 13121
+    }
+   ]
   },
   "1313": {
    "attack_clears": [],
@@ -367,13 +727,27 @@
      "id": 131702,
      "life": 20.0
     }
+   ],
+   "summons": [
+    {
+     "buff": 0,
+     "life": 25,
+     "unit": 13171
+    }
    ]
   },
   "1321": {
    "attack_clears": [],
    "cast": [],
    "no_battle": true,
-   "on_hit": []
+   "on_hit": [],
+   "summons": [
+    {
+     "buff": 0,
+     "life": -1,
+     "unit": 13211
+    }
+   ]
   },
   "1401": {
    "attack_clears": [],
@@ -381,6 +755,17 @@
     {
      "id": 140101,
      "life": -1
+    }
+   ]
+  },
+  "1402": {
+   "attack_clears": [],
+   "cast": [],
+   "summons": [
+    {
+     "buff": 0,
+     "life": 5,
+     "unit": 14021
     }
    ]
   },
@@ -401,6 +786,13 @@
     {
      "id": 140401,
      "life": 10.0
+    }
+   ],
+   "summons": [
+    {
+     "buff": 0,
+     "life": 3,
+     "unit": 14041
     }
    ]
   },
@@ -424,12 +816,34 @@
     }
    ]
   },
+  "1408": {
+   "attack_clears": [],
+   "cast": [],
+   "summons": [
+    {
+     "buff": 0,
+     "life": 2,
+     "unit": 14082
+    }
+   ]
+  },
   "1409": {
    "attack_clears": [],
    "cast": [
     {
      "id": 140901,
      "life": -1
+    }
+   ]
+  },
+  "1410": {
+   "attack_clears": [],
+   "cast": [],
+   "summons": [
+    {
+     "buff": 0,
+     "life": 20,
+     "unit": 14101
     }
    ]
   },
@@ -516,12 +930,34 @@
     }
    ]
   },
+  "1506": {
+   "attack_clears": [],
+   "cast": [],
+   "summons": [
+    {
+     "buff": 0,
+     "life": -1,
+     "unit": 15061
+    }
+   ]
+  },
   "1508": {
    "attack_clears": [],
    "cast": [
     {
      "id": 150801,
      "life": -1
+    }
+   ]
+  },
+  "1509": {
+   "attack_clears": [],
+   "cast": [],
+   "summons": [
+    {
+     "buff": 0,
+     "life": -1,
+     "unit": 15091
     }
    ]
   },
@@ -595,6 +1031,28 @@
     {
      "id": 800501,
      "life": -1
+    }
+   ]
+  },
+  "8007": {
+   "attack_clears": [],
+   "cast": [],
+   "summons": [
+    {
+     "buff": 0,
+     "life": 10.0,
+     "unit": 80071
+    }
+   ]
+  },
+  "8008": {
+   "attack_clears": [],
+   "cast": [],
+   "summons": [
+    {
+     "buff": 0,
+     "life": 10.0,
+     "unit": 80071
     }
    ]
   },

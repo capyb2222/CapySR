@@ -335,6 +335,11 @@ const TechniqueInfo* Tables::technique(uint32_t avatarId) const {
     return it == techniques_.end() ? nullptr : &it->second;
 }
 
+const SummonUnitInfo* Tables::summonUnit(uint32_t unitId) const {
+    auto it = summonUnits_.find(unitId);
+    return it == summonUnits_.end() ? nullptr : &it->second;
+}
+
 bool Tables::loadTechniques(const std::string& path) {
     bool ok = false;
     std::string text = util::readFile(path, &ok);
@@ -373,11 +378,53 @@ bool Tables::loadTechniques(const std::string& path) {
             unit.buffId = summon.value("buff", 0u);
             unit.unitId = summon.value("unit", 0u);
             unit.lifeTime = summon.value("life", -1.0f);
-            if (unit.buffId != 0 && unit.unitId != 0) info.summons.push_back(unit);
+            if (unit.unitId != 0) info.summons.push_back(unit);
         }
         techniques_.emplace(avatarId, std::move(info));
     }
-    logging::info("data", "{} technique(s) from {}", techniques_.size(), path);
+
+    summonUnits_.clear();
+    auto tasksOf = [](const json& list) {
+        std::vector<TriggerTask> tasks;
+        if (!list.is_array()) return tasks;
+        for (const json& entry : list) {
+            if (!entry.is_object()) continue;
+            TriggerTask task;
+            task.lifeTime = entry.value("life", -1.0f);
+            if (entry.contains("add")) {
+                task.buffId = entry.value("add", 0u);
+            } else if (entry.contains("remove")) {
+                task.op = TriggerOp::RemoveBuff;
+                task.buffId = entry.value("remove", 0u);
+            } else if (entry.contains("refresh")) {
+                task.op = TriggerOp::RefreshBuff;
+                task.buffId = entry.value("refresh", 0u);
+            } else if (entry.value("hit_prop", false)) {
+                task.op = TriggerOp::HitProp;
+            } else {
+                continue;
+            }
+            if (task.op == TriggerOp::HitProp || task.buffId != 0) tasks.push_back(task);
+        }
+        return tasks;
+    };
+    if (auto units = doc.find("summon_units"); units != doc.end() && units->is_object()) {
+        for (const auto& [key, entry] : units->items()) {
+            uint32_t unitId = static_cast<uint32_t>(std::strtoul(key.c_str(), nullptr, 10));
+            if (unitId == 0 || !entry.is_object()) continue;
+            SummonUnitInfo unit;
+            unit.attachToCaster = entry.value("attach", false);
+            json triggers = entry.value("triggers", json::object());
+            for (const auto& [name, trigger] : triggers.items()) {
+                if (!trigger.is_object()) continue;
+                unit.triggers[name] = {tasksOf(trigger.value("enter", json::array())),
+                                       tasksOf(trigger.value("exit", json::array()))};
+            }
+            summonUnits_.emplace(unitId, std::move(unit));
+        }
+    }
+    logging::info("data", "{} technique(s) and {} summon unit(s) from {}", techniques_.size(), summonUnits_.size(),
+                  path);
     return true;
 }
 

@@ -281,6 +281,24 @@ struct TechniqueInfo {
     std::vector<TechniqueBuff> onHit;
 };
 
+enum class TriggerOp : uint8_t { AddBuff, RemoveBuff, RefreshBuff, HitProp };
+
+struct TriggerTask {
+    TriggerOp op = TriggerOp::AddBuff;
+    uint32_t buffId = 0;
+    float lifeTime = -1.0f;
+};
+
+struct SummonTrigger {
+    std::vector<TriggerTask> enter;
+    std::vector<TriggerTask> exit;
+};
+
+struct SummonUnitInfo {
+    bool attachToCaster = false;
+    std::map<std::string, SummonTrigger> triggers;
+};
+
 uint32_t planeTypeFromName(const std::string& name);
 
 uint32_t propStateFromName(const std::string& name);
@@ -350,6 +368,7 @@ public:
 
     const std::vector<uint32_t>& globalMazeBuffs() const { return globalMazeBuffs_; }
     const TechniqueInfo* technique(uint32_t avatarId) const;
+    const SummonUnitInfo* summonUnit(uint32_t unitId) const;
 
     const std::vector<uint32_t>& mainMissions() const { return mainMissions_; }
     bool knowsMainMission(uint32_t id) const { return mainMissionIds_.count(id) != 0; }
@@ -420,6 +439,7 @@ private:
     std::unordered_set<uint32_t> battlePassRewards_;
     std::vector<uint32_t> globalMazeBuffs_;
     std::unordered_map<uint32_t, TechniqueInfo> techniques_;
+    std::unordered_map<uint32_t, SummonUnitInfo> summonUnits_;
     std::vector<uint32_t> mainMissions_;
     std::unordered_set<uint32_t> mainMissionIds_;
     std::vector<uint32_t> tutorials_;

@@ -1,6 +1,8 @@
 #pragma once
 
 #include <cstdint>
+#include <map>
+#include <string>
 #include <vector>
 
 #include "data/excel.h"
@@ -39,6 +41,8 @@ struct SceneEntity {
     uint32_t stageId = 0;
     uint32_t avatarId = 0;
     uint32_t state = 0;
+    uint32_t attachEntityId = 0;
+    std::map<std::string, std::vector<uint32_t>> caught;
 };
 
 struct SceneBuff {

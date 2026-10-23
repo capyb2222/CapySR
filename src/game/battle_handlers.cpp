@@ -25,8 +25,14 @@ constexpr uint32_t kFodderKillers[] = {1308, 1408, 1506, 1510};
 constexpr uint32_t kMpBoxes[] = {100025, 101016, 102006, 103015, 104009, 105012, 105202};
 constexpr uint32_t kMpBoxRestore = 2;
 constexpr uint32_t kPropDestructed = 25;
+constexpr int32_t kFieldLifeMs = 45 * 1000;
+constexpr uint32_t kRetcodeEntityNotExist = 2600;
 
 int64_t now() { return static_cast<int64_t>(util::nowSec()); }
+
+const proto::MotionInfo* targetMotion(const proto::SceneCastSkillCsReq& req) {
+    return req.target_motion.has() ? &*req.target_motion : nullptr;
+}
 
 const SceneEntity* actorOf(const Player& player, uint32_t entityId) {
     const SceneEntity* entity = player.sceneState().find(entityId);
@@ -84,16 +90,28 @@ void dropSummons(net::Session& session, Player& player, const std::vector<uint32
 }
 
 void summon(net::Session& session, Player& player, std::vector<SceneBuff>& added, const SceneEntity& caster,
-            const data::TechniqueSummon& unit) {
+            const data::TechniqueSummon& unit, const proto::MotionInfo* at) {
     dropSummons(session, player, summonsOf(player, unit.unitId));
+    const data::SummonUnitInfo* info = data::Tables::get().summonUnit(unit.unitId);
+    bool attached = unit.buffId != 0 || (info != nullptr && info->attachToCaster);
     SceneEntity entity;
     entity.entityId = player.sceneState().nextSummonEntityId();
     entity.kind = EntityKind::Summon;
     entity.configId = unit.unitId;
     entity.avatarId = caster.avatarId;
+    entity.attachEntityId = attached ? caster.entityId : 0;
     player.sceneState().add(entity);
+
     int32_t lifeMs = unit.lifeTime < 0 ? -1 : static_cast<int32_t>(unit.lifeTime * 1000.0f);
-    notify::summonAdded(session, player, entity.entityId, unit.unitId, caster.entityId, lifeMs);
+    if (unit.buffId == 0 && lifeMs < 0) lifeMs = kFieldLifeMs;
+    proto::MotionInfo motion = toMotion(player.position());
+    if (!attached && at != nullptr && at->pos.has()) {
+        motion.pos = at->pos;
+        if (at->rot.has()) motion.rot = at->rot;
+    }
+    notify::summonAdded(session, player, motion, entity.entityId, unit.unitId, caster.entityId,
+                        entity.attachEntityId, lifeMs);
+    if (unit.buffId == 0) return;
 
     SceneBuff buff;
     buff.entityId = caster.entityId;
@@ -107,13 +125,13 @@ void summon(net::Session& session, Player& player, std::vector<SceneBuff>& added
 }
 
 void castTechnique(net::Session& session, Player& player, const SceneEntity& caster,
-                   const std::vector<uint32_t>& monsters = {}) {
+                   const proto::MotionInfo* at, const std::vector<uint32_t>& monsters = {}) {
     const data::TechniqueInfo* technique = techniqueOf(player, &caster);
     if (technique == nullptr) return;
 
     std::vector<SceneBuff> added;
     addBuffs(player, added, caster.entityId, caster.avatarId, technique->cast);
-    for (const data::TechniqueSummon& unit : technique->summons) summon(session, player, added, caster, unit);
+    for (const data::TechniqueSummon& unit : technique->summons) summon(session, player, added, caster, unit, at);
     for (uint32_t monster : monsters) addBuffs(player, added, monster, caster.avatarId, technique->onHit);
     notify::buffsAdded(session, added);
 }
@@ -168,10 +186,10 @@ void syncMp(net::Session& session, const Player& player, proto::SyncLineupReason
     session.send(cmd::SyncLineupNotify, sync);
 }
 
-void breakMpBoxes(net::Session& session, Player& player, const proto::SceneCastSkillCsReq& req) {
+void breakMpBoxes(net::Session& session, Player& player, const std::vector<uint32_t>& hit) {
     if (inChallenge(player)) return;
     uint32_t broken = 0;
-    for (uint32_t id : req.hit_target_entity_id_list) {
+    for (uint32_t id : hit) {
         SceneEntity* prop = player.sceneState().find(id);
         if (prop == nullptr || prop->kind != EntityKind::Prop || prop->state == kPropDestructed) continue;
         if (std::find(std::begin(kMpBoxes), std::end(kMpBoxes), prop->configId) == std::end(kMpBoxes)) continue;
@@ -259,7 +277,7 @@ void onSceneCastSkill(net::Session& session, const proto::SceneCastSkillCsReq& r
     const SceneEntity* caster = actorOf(*player, req.attacked_by_entity_id);
     uint32_t ambusher = swinger != nullptr && swinger->kind == EntityKind::Monster ? swinger->entityId : 0;
     std::vector<uint32_t> monsters = struckMonsters(*player, req, ambusher);
-    breakMpBoxes(session, *player, req);
+    breakMpBoxes(session, *player, req.hit_target_entity_id_list);
 
     logging::debug("battle", "cast {} by {} skill {} hit {} target(s), {} of them monsters",
                    req.cast_entity_id, req.attacked_by_entity_id, req.skill_index,
@@ -267,7 +285,7 @@ void onSceneCastSkill(net::Session& session, const proto::SceneCastSkillCsReq& r
                    monsters.size());
 
     if (monsters.empty()) {
-        if (caster != nullptr && req.skill_index == kTechnique) castTechnique(session, *player, *caster);
+        if (caster != nullptr && req.skill_index == kTechnique) castTechnique(session, *player, *caster, targetMotion(req));
         if (caster != nullptr && req.skill_index == kBasicAttack) swingAttack(session, *player, *caster);
         session.send(cmd::SceneCastSkillScRsp, rsp);
         return;
@@ -275,7 +293,7 @@ void onSceneCastSkill(net::Session& session, const proto::SceneCastSkillCsReq& r
 
     const data::TechniqueInfo* technique = techniqueOf(*player, caster);
     if (req.skill_index == kTechnique && technique != nullptr && !technique->startsBattle) {
-        castTechnique(session, *player, *caster, monsters);
+        castTechnique(session, *player, *caster, targetMotion(req), monsters);
         reportMonsters(rsp, monsters, proto::MonsterBattleType::MONSTER_BATTLE_TYPE_NO_BATTLE);
         session.send(cmd::SceneCastSkillScRsp, rsp);
         return;
@@ -617,6 +635,94 @@ void onPveBattleResult(net::Session& session, const proto::PVEBattleResultCsReq&
     if (!drops.empty()) rsp.drop_data = inventory::itemList(drops);
     session.send(cmd::PVEBattleResultScRsp, rsp);
 }
+
+void runTriggerTasks(net::Session& session, Player& player, const SceneEntity& unit,
+                     const std::vector<data::TriggerTask>& tasks, const std::vector<uint32_t>& targets) {
+    if (targets.empty()) return;
+    SceneState& scene = player.sceneState();
+    std::vector<SceneBuff> added;
+    std::vector<SceneBuff> removed;
+    for (const data::TriggerTask& task : tasks) {
+        if (task.op == data::TriggerOp::HitProp) {
+            breakMpBoxes(session, player, targets);
+            continue;
+        }
+        for (uint32_t target : targets) {
+            const SceneEntity* entity = scene.find(target);
+            if (entity == nullptr || entity->kind != EntityKind::Monster) continue;
+            if (task.op == data::TriggerOp::RemoveBuff) {
+                SceneBuff gone;
+                gone.entityId = target;
+                gone.buffId = task.buffId;
+                if (scene.removeBuff(target, task.buffId)) removed.push_back(gone);
+                continue;
+            }
+            SceneBuff buff;
+            buff.entityId = target;
+            buff.buffId = task.buffId;
+            buff.ownerAvatarId = unit.avatarId;
+            buff.lifeTime = task.lifeTime > 0 ? task.lifeTime : -1.0f;
+            buff.addedMs = util::nowMs();
+            buff.summonEntityId = unit.attachEntityId;
+            scene.addBuff(buff);
+            added.push_back(buff);
+        }
+    }
+    notify::buffsRemoved(session, removed);
+    notify::buffsAdded(session, added);
+}
+
+void onRefreshTriggerByClient(net::Session& session, const proto::RefreshTriggerByClientCsReq& req) {
+    proto::RefreshTriggerByClientScRsp rsp;
+    rsp.trigger_entity_id = req.trigger_entity_id;
+    rsp.trigger_name = req.trigger_name;
+
+    Player* player = session.player();
+    SceneEntity* unit = player == nullptr ? nullptr : player->sceneState().find(req.trigger_entity_id);
+    if (unit == nullptr || unit->kind != EntityKind::Summon) {
+        rsp.retcode = kRetcodeEntityNotExist;
+        session.send(cmd::RefreshTriggerByClientScRsp, rsp);
+        return;
+    }
+
+    proto::RefreshTriggerByClientScNotify notify;
+    notify.trigger_entity_id = req.trigger_entity_id;
+    notify.trigger_name = req.trigger_name;
+    notify.trigger_target_id_list = req.trigger_target_id_list;
+    session.send(cmd::RefreshTriggerByClientScNotify, notify);
+
+    const data::SummonUnitInfo* info = data::Tables::get().summonUnit(unit->configId);
+    const data::SummonTrigger* trigger = nullptr;
+    if (info != nullptr) {
+        auto it = info->triggers.find(req.trigger_name);
+        if (it != info->triggers.end()) trigger = &it->second;
+    }
+    if (trigger != nullptr) {
+        std::vector<uint32_t> inside;
+        for (uint32_t id : req.trigger_target_id_list) {
+            if (player->sceneState().find(id) != nullptr) inside.push_back(id);
+        }
+        std::vector<uint32_t>& caught = unit->caught[req.trigger_name];
+        std::vector<uint32_t> entered;
+        std::vector<uint32_t> left;
+        for (uint32_t id : inside) {
+            if (std::find(caught.begin(), caught.end(), id) == caught.end()) entered.push_back(id);
+        }
+        for (uint32_t id : caught) {
+            if (std::find(inside.begin(), inside.end(), id) == inside.end()) left.push_back(id);
+        }
+        caught = inside;
+        SceneEntity owner = *unit;
+        logging::debug("battle", "summon {} trigger {}: {} in, {} out", owner.configId, req.trigger_name,
+                       entered.size(), left.size());
+        runTriggerTasks(session, *player, owner, trigger->enter, entered);
+        runTriggerTasks(session, *player, owner, trigger->exit, left);
+    }
+
+    rsp.retcode = 0;
+    rsp.refresh_trigger = true;
+    session.send(cmd::RefreshTriggerByClientScRsp, rsp);
+}
 }
 
 void registerBattleHandlers() {
@@ -638,5 +744,6 @@ void registerBattleHandlers() {
                                                  onReEnterLastElementStage);
     net::on<proto::CocoonSweepCsReq>(cmd::CocoonSweepCsReq, onCocoonSweep);
     net::on<proto::FarmElementSweepCsReq>(cmd::FarmElementSweepCsReq, onFarmElementSweep);
+    net::on<proto::RefreshTriggerByClientCsReq>(cmd::RefreshTriggerByClientCsReq, onRefreshTriggerByClient);
 }
 }
