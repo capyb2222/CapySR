@@ -26,10 +26,13 @@ find_program(PROTOC_EXECUTABLE protoc REQUIRED)
 set(PROTO_DIR ${CMAKE_SOURCE_DIR}/proto)
 set(PROTO_GEN_DIR ${CMAKE_SOURCE_DIR}/src/proto/gen)
 set(PROTO_SHARDS 8)
+set(CAPYSR_FIELD_TABLES "seeded" CACHE STRING "field tables for packet dumps: seeded or all")
+set_property(CACHE CAPYSR_FIELD_TABLES PROPERTY STRINGS seeded all)
 
 file(GLOB PROTO_FILES CONFIGURE_DEPENDS ${PROTO_DIR}/*.proto)
 
-set(PROTO_GEN_SOURCES ${PROTO_GEN_DIR}/protos.h)
+set(PROTO_GEN_SOURCES ${PROTO_GEN_DIR}/protos.h ${PROTO_GEN_DIR}/fields.h
+    ${PROTO_GEN_DIR}/fields.cpp)
 math(EXPR LAST_SHARD "${PROTO_SHARDS} - 1")
 foreach(i RANGE ${LAST_SHARD})
     list(APPEND PROTO_GEN_SOURCES ${PROTO_GEN_DIR}/protos_${i}.cpp)
@@ -43,6 +46,7 @@ add_custom_command(
             --out-dir ${PROTO_GEN_DIR}
             --protoc ${PROTOC_EXECUTABLE}
             --shards ${PROTO_SHARDS}
+            --tables ${CAPYSR_FIELD_TABLES}
     DEPENDS ${CMAKE_SOURCE_DIR}/tools/gen_proto.py ${PROTO_DIR}/seeds.txt ${PROTO_FILES}
     COMMENT "Generating protocol structs"
     VERBATIM)
@@ -72,6 +76,7 @@ file(GLOB_RECURSE CAPYSR_SOURCES CONFIGURE_DEPENDS
     ${CMAKE_SOURCE_DIR}/src/net/*.cpp
     ${CMAKE_SOURCE_DIR}/src/sdk/*.cpp)
 list(REMOVE_ITEM CAPYSR_SOURCES ${CMAKE_SOURCE_DIR}/src/net/cmd_ids.cpp)
+list(APPEND CAPYSR_SOURCES ${CMAKE_SOURCE_DIR}/src/proto/dump.cpp)
 
 add_custom_target(capysr_codegen DEPENDS ${PROTO_GEN_SOURCES} ${CMDID_GEN_SOURCES})
 

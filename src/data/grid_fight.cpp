@@ -24,6 +24,11 @@ bool flag(const json& row, const char* key) {
     return it->is_boolean() ? it->get<bool>() : (it->is_number() && it->get<double>() != 0);
 }
 
+std::string str(const json& row, const char* key) {
+    auto it = row.find(key);
+    return it != row.end() && it->is_string() ? it->get<std::string>() : std::string();
+}
+
 std::vector<uint32_t> u32List(const json& row, const char* key) {
     std::vector<uint32_t> out;
     auto it = row.find(key);
@@ -53,6 +58,17 @@ void sortUnique(std::vector<uint32_t>& ids) {
     std::sort(ids.begin(), ids.end());
     ids.erase(std::unique(ids.begin(), ids.end()), ids.end());
 }
+
+std::vector<uint32_t> pickDistinct(const std::vector<uint32_t>& pool, size_t count) {
+    std::vector<uint32_t> remaining = pool;
+    std::vector<uint32_t> out;
+    while (!remaining.empty() && out.size() < count) {
+        size_t index = util::randomRange(0, static_cast<uint32_t>(remaining.size() - 1));
+        out.push_back(remaining[index]);
+        remaining.erase(remaining.begin() + static_cast<std::ptrdiff_t>(index));
+    }
+    return out;
+}
 }
 
 GridFight& GridFight::get() {
@@ -78,6 +94,72 @@ const GridFightRole* GridFight::role(uint32_t id) const {
     return nullptr;
 }
 
+uint32_t GridFight::buyPrice(uint32_t roleId) const {
+    const GridFightRole* row = role(roleId);
+    return row != nullptr && row->rarity != 0 ? row->rarity : 1;
+}
+
+uint32_t GridFight::sellPrice(uint32_t roleId, uint32_t star) const {
+    const GridFightRole* row = role(roleId);
+    uint32_t rarity = row != nullptr && row->rarity != 0 ? row->rarity : 1;
+    const char* table = star >= 3   ? "GridFight_AvatarSnippetSellGoldStar3"
+                        : star == 2 ? "GridFight_AvatarSnippetSellGoldStar2"
+                                    : "GridFight_AvatarSnippetSellGoldStar1";
+    const std::vector<uint32_t>& prices = constantList(table);
+    if (prices.empty()) return rarity;
+    size_t index = std::min<size_t>(rarity - 1, prices.size() - 1);
+    return prices[index];
+}
+
+uint32_t GridFight::maxPlayerLevel() const {
+    return playerLevels_.empty() ? 1 : playerLevels_.back().level;
+}
+
+const GridFightEquipment* GridFight::equipmentRow(uint32_t id) const {
+    for (const GridFightEquipment& equipment : equipmentRows_) {
+        if (equipment.id == id) return &equipment;
+    }
+    return nullptr;
+}
+
+uint32_t GridFight::craftedEquipment(uint32_t first, uint32_t second) const {
+    for (const GridFightCraft& craft : crafts_) {
+        if (craft.materials.size() != 2) continue;
+        uint32_t a = craft.materials[0];
+        uint32_t b = craft.materials[1];
+        if ((a == first && b == second) || (a == second && b == first)) {
+            return equipmentRow(craft.craftedId) != nullptr ? craft.craftedId : 0;
+        }
+    }
+    return 0;
+}
+
+const GridFightForge* GridFight::forge(uint32_t id) const {
+    for (const GridFightForge& forge : forgeRows_) {
+        if (forge.id == id) return &forge;
+    }
+    return nullptr;
+}
+
+std::vector<uint32_t> GridFight::forgeChoices(uint32_t forgeId) const {
+    const GridFightForge* row = forge(forgeId);
+    if (row == nullptr || row->equipNum == 0) return {};
+    std::vector<uint32_t> candidates;
+    for (const GridFightEquipment& equipment : equipmentRows_) {
+        if (equipment.category == row->category) candidates.push_back(equipment.id);
+    }
+    if (candidates.size() < row->equipNum) return {};
+    return pickDistinct(candidates, row->equipNum);
+}
+
+uint32_t GridFight::settleRank(uint32_t lineupHp) const {
+    uint32_t rank = 0;
+    for (uint32_t threshold : constantList("GridFight_SettleRankHpConfig")) {
+        if (lineupHp >= threshold) ++rank;
+    }
+    return rank == 0 ? 0 : rank - 1;
+}
+
 const GridFightDivision* GridFight::division(uint32_t id) const {
     for (const GridFightDivision& division : divisions_) {
         if (division.id == id) return &division;
@@ -95,6 +177,7 @@ const GridFightDivision* GridFight::highestDivision() const {
 }
 
 uint32_t GridFight::routeFor(const GridFightDivision& division) const {
+    if (standardRouteId_ != 0) return standardRouteId_;
     uint32_t tier = division.level > 0 ? division.level - 1 : 0;
     uint32_t routeId = division.seasonId * 1000 + tier * 100;
     if (routes_.count(routeId) != 0) return routeId;
@@ -157,6 +240,8 @@ bool GridFight::load(const std::vector<std::string>& sources) {
         GridFightRole role;
         role.id = u32(row, "ID");
         role.avatarId = u32(row, "AvatarID");
+        role.specialAvatarId = u32(row, "SpecialAvatarID");
+        role.equipmentId = u32(row, "EquipmentID");
         role.seasonId = u32(row, "SeasonID");
         role.rarity = u32(row, "Rarity");
         role.inPool = flag(row, "IsInPool");
@@ -166,6 +251,9 @@ bool GridFight::load(const std::vector<std::string>& sources) {
     }
     std::sort(roles_.begin(), roles_.end(),
               [](const GridFightRole& a, const GridFightRole& b) { return a.id < b.id; });
+    for (const GridFightRole& role : roles_) {
+        if (role.seasonId == season_ && role.inPool) rolePool_.push_back(role.id);
+    }
 
     for (const json& row : readTable(sources, "GridFightDivisionInfo")) {
         GridFightDivision division;
@@ -187,8 +275,50 @@ bool GridFight::load(const std::vector<std::string>& sources) {
     ofSeason("GridFightSeasonPortal", "PortalID", portals_);
     ofSeason("GridFightSeasonTalent", "ID", seasonTalents_);
 
-    for (const json& row : readTable(sources, "GridFightEquipment")) equipment_.push_back(u32(row, "ID"));
+    for (const json& row : readTable(sources, "GridFightEquipment")) {
+        GridFightEquipment equipment;
+        equipment.id = u32(row, "ID");
+        equipment.category = str(row, "EquipCategory");
+        equipment.type = str(row, "EquipType");
+        equipment.dressRule = str(row, "DressRule");
+        equipment.equipFunc = str(row, "EquipFunc");
+        equipment.dressRuleParams = u32List(row, "DressRuleParamList");
+        equipment.equipFuncParams = u32List(row, "EquipFuncParamList");
+        equipment.tags = u32List(row, "EquipmentTagList");
+        if (equipment.id == 0) continue;
+        equipmentRows_.push_back(std::move(equipment));
+    }
+    std::sort(equipmentRows_.begin(), equipmentRows_.end(),
+              [](const GridFightEquipment& a, const GridFightEquipment& b) { return a.id < b.id; });
+    for (const GridFightEquipment& equipment : equipmentRows_) {
+        equipment_.push_back(equipment.id);
+        bool inPool = equipment.type == "Normal" &&
+                      (equipment.category == "Basic" || equipment.category == "Craftable" ||
+                       equipment.category == "Radiant") &&
+                      equipment.dressRule != "DressRuleAllSlotEmpty";
+        if (inPool) equipmentPool_.push_back(equipment.id);
+    }
     sortUnique(equipment_);
+    sortUnique(equipmentPool_);
+
+    for (const json& row : readTable(sources, "GridFightCraftConfig")) {
+        GridFightCraft craft;
+        craft.id = u32(row, "CraftID");
+        craft.craftedId = u32(row, "CraftEquipID");
+        craft.materials = u32List(row, "CostEquipList");
+        if (craft.id != 0 && craft.craftedId != 0) crafts_.push_back(std::move(craft));
+    }
+    std::sort(crafts_.begin(), crafts_.end(),
+              [](const GridFightCraft& a, const GridFightCraft& b) { return a.id < b.id; });
+
+    for (const json& row : readTable(sources, "GridFightForge")) {
+        GridFightForge forge;
+        forge.id = u32(row, "ID");
+        forge.funcType = str(row, "FuncType");
+        forge.category = str(row, "EquipCategory");
+        forge.equipNum = u32(row, "EquipNum");
+        if (forge.id != 0) forgeRows_.push_back(std::move(forge));
+    }
     for (const json& row : readTable(sources, "GridFightTalent")) talents_.push_back(u32(row, "ID"));
     sortUnique(talents_);
     for (const json& row : readTable(sources, "GridFightTutorialStageNode")) {
@@ -202,6 +332,7 @@ bool GridFight::load(const std::vector<std::string>& sources) {
         node.stageId = u32(row, "StageID");
         node.goldReward = u32(row, "BasicGoldRewardNum");
         node.penaltyRuleId = u32(row, "PenaltyBonusRuleID");
+        node.isAugment = flag(row, "IsAugment");
         node.params = u32List(row, "ParamList");
         if (auto type = row.find("NodeType"); type != row.end() && type->is_string()) {
             node.type = type->get<std::string>();
@@ -220,6 +351,31 @@ bool GridFight::load(const std::vector<std::string>& sources) {
         std::sort(nodes.begin(), nodes.end(), [](const GridFightNode& a, const GridFightNode& b) {
             return a.chapterId != b.chapterId ? a.chapterId < b.chapterId : a.sectionId < b.sectionId;
         });
+    }
+
+    std::vector<uint32_t> excludedRoutes;
+    for (uint32_t id : constantList("GridFight_TutorialStageList")) excludedRoutes.push_back(id * 100);
+    excludedRoutes.push_back(constant("GridFight_FirstPlay_StageRouteID"));
+    size_t bestNodeCount = 0;
+    for (const auto& [id, nodes] : routes_) {
+        if (nodes.empty()) continue;
+        if (std::find(excludedRoutes.begin(), excludedRoutes.end(), id) != excludedRoutes.end()) continue;
+        if (nodes.size() > bestNodeCount ||
+            (nodes.size() == bestNodeCount && id > standardRouteId_)) {
+            bestNodeCount = nodes.size();
+            standardRouteId_ = id;
+        }
+    }
+    if (standardRouteId_ == 0) {
+        bestNodeCount = 0;
+        for (const auto& [id, nodes] : routes_) {
+            if (nodes.empty()) continue;
+            if (nodes.size() > bestNodeCount ||
+                (nodes.size() == bestNodeCount && id > standardRouteId_)) {
+                bestNodeCount = nodes.size();
+                standardRouteId_ = id;
+            }
+        }
     }
 
     for (const json& row : readTable(sources, "GridFightPlayerLevel")) {

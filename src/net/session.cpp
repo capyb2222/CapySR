@@ -12,11 +12,17 @@
 #include "net/cmd_ids.h"
 #include "net/gateway.h"
 #include "net/handler.h"
+#include "proto/dump.h"
 
 namespace net {
 namespace {
 constexpr uint64_t kIdleTimeoutMs = 60000;
 constexpr uint64_t kEmptyReplyQuietMs = 1000;
+
+std::string bodyLine(std::string_view name, std::string_view body) {
+    std::string fields = proto::dump(name, body);
+    return fields.empty() ? util::hexDump(body) : fields;
+}
 }
 
 Session::Session(Gateway& gateway, uint32_t conv, uint32_t token, UdpAddress remote)
@@ -77,7 +83,7 @@ void Session::dispatch(const Packet& packet) {
         logging::debug("recv", "{} ({}) {} bytes", cmd::name(packet.cmdId), packet.cmdId,
                    packet.body.size());
         if (core::Config::get().log.packetBodies && !packet.body.empty()) {
-            logging::debug("recv", "  {}", util::hexDump(packet.body));
+            logging::debug("recv", "  {}", bodyLine(cmd::name(packet.cmdId), packet.body));
         }
     }
 
@@ -130,7 +136,7 @@ void Session::sendRaw(uint16_t cmdId, std::string_view body) {
     if (core::Config::get().log.packets && !Handlers::get().muted(cmdId)) {
         logging::debug("send", "{} ({}) {} bytes", cmd::name(cmdId), cmdId, body.size());
         if (core::Config::get().log.packetBodies && !body.empty()) {
-            logging::debug("send", "  {}", util::hexDump(body));
+            logging::debug("send", "  {}", bodyLine(cmd::name(cmdId), body));
         }
     }
     ikcp_send(kcp_, packet.data(), static_cast<int>(packet.size()));

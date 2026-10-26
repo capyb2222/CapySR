@@ -1,0 +1,280 @@
+{
+  "challenge_records": [],
+  "challenge_rewards_taken": [],
+  "cur_squad": 0,
+  "gacha": {
+    "character": {
+      "guaranteed": false,
+      "since_five": 8,
+      "since_four": 0,
+      "total": 560
+    },
+    "lightcone": {
+      "guaranteed": false,
+      "since_five": 0,
+      "since_four": 0,
+      "total": 0
+    },
+    "standard": {
+      "guaranteed": false,
+      "since_five": 16,
+      "since_four": 1,
+      "total": 240
+    }
+  },
+  "global_buffs": true,
+  "goods_purchases": [],
+  "head_icon": 201001,
+  "inventory": {
+    "hcoin": 877119,
+    "items": {
+      "101": 357,
+      "102": 413,
+      "241": 1,
+      "252": 910
+    },
+    "mcoin": 0,
+    "reserve_stamina": 1420,
+    "scoin": 99999999,
+    "stamina": 300,
+    "stamina_purchase_day": 0,
+    "stamina_purchases": 0,
+    "stamina_updated_at": 1790829984
+  },
+  "main_character": 8008,
+  "march_type": 1224,
+  "mp": 5,
+  "music": 210000,
+  "name": "Capybara",
+  "pam_skin": 252000,
+  "peak": {
+    "fights": [],
+    "hard": [],
+    "records": []
+  },
+  "position": {
+    "rot_y": 315030,
+    "x": -1988,
+    "y": 0,
+    "z": -371
+  },
+  "scene": {
+    "entry_id": 100000352,
+    "floor_id": 10000003,
+    "plane_id": 10000
+  },
+  "signature": "powered by CapySR",
+  "squads": [
+    {
+      "favourite": false,
+      "leader": 1506,
+      "name": "Squad 1",
+      "slots": [
+        1506,
+        1511,
+        1503,
+        1502
+      ]
+    },
+    {
+      "favourite": false,
+      "leader": 0,
+      "name": "Squad 2",
+      "slots": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "favourite": false,
+      "leader": 0,
+      "name": "Squad 3",
+      "slots": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "favourite": false,
+      "leader": 0,
+      "name": "Squad 4",
+      "slots": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "favourite": false,
+      "leader": 0,
+      "name": "Squad 5",
+      "slots": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "favourite": false,
+      "leader": 0,
+      "name": "Squad 6",
+      "slots": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "tierce": [
+    {
+      "id": 5613,
+      "nodes": [
+        {
+          "buff": 0,
+          "cleared": false,
+          "cycles": 0,
+          "deaths": 0,
+          "score": 0,
+          "team": [
+            1505,
+            1502,
+            1414,
+            1410
+          ]
+        },
+        {
+          "buff": 0,
+          "cleared": false,
+          "cycles": 0,
+          "deaths": 0,
+          "score": 0,
+          "team": [
+            1408,
+            1315,
+            1309,
+            1302
+          ]
+        },
+        {
+          "buff": 0,
+          "cleared": false,
+          "cycles": 0,
+          "deaths": 0,
+          "score": 0,
+          "team": [
+            1221,
+            1107,
+            1510,
+            1507
+          ]
+        }
+      ],
+      "passed": false,
+      "targets": [
+        601,
+        602,
+        603
+      ]
+    },
+    {
+      "id": 20285,
+      "nodes": [
+        {
+          "buff": 3031353,
+          "cleared": false,
+          "cycles": 0,
+          "deaths": 0,
+          "score": 0,
+          "team": [
+            1505,
+            1502,
+            1414,
+            1410
+          ]
+        },
+        {
+          "buff": 3031354,
+          "cleared": false,
+          "cycles": 0,
+          "deaths": 0,
+          "score": 0,
+          "team": [
+            1408,
+            1315,
+            1309,
+            1302
+          ]
+        },
+        {
+          "buff": 3031353,
+          "cleared": false,
+          "cycles": 0,
+          "deaths": 0,
+          "score": 0,
+          "team": [
+            1221,
+            1107,
+            1510,
+            1507
+          ]
+        }
+      ],
+      "passed": false,
+      "targets": []
+    },
+    {
+      "id": 30225,
+      "nodes": [
+        {
+          "buff": 3111096,
+          "cleared": false,
+          "cycles": 0,
+          "deaths": 0,
+          "score": 0,
+          "team": [
+            1502,
+            1505,
+            1414,
+            1410
+          ]
+        },
+        {
+          "buff": 3111066,
+          "cleared": false,
+          "cycles": 0,
+          "deaths": 0,
+          "score": 0,
+          "team": [
+            1408,
+            1315,
+            1309,
+            1302
+          ]
+        },
+        {
+          "buff": 3111089,
+          "cleared": false,
+          "cycles": 0,
+          "deaths": 0,
+          "score": 0,
+          "team": [
+            1501,
+            1321,
+            1310,
+            1225
+          ]
+        }
+      ],
+      "passed": false,
+      "targets": []
+    }
+  ],
+  "uid": 1337
+}

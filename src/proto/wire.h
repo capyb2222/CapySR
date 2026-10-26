@@ -266,6 +266,14 @@ public:
     }
     bool readBytes(std::string& o) { return readString(o); }
 
+    bool readView(std::string_view& o) {
+        uint64_t n;
+        if (!readVarint(n) || n > remaining()) return false;
+        o = std::string_view(reinterpret_cast<const char*>(p_), static_cast<size_t>(n));
+        p_ += n;
+        return true;
+    }
+
     bool readSub(Reader& out) {
         uint64_t n;
         if (!readVarint(n) || n > remaining()) return false;

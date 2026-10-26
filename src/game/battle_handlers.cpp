@@ -5,6 +5,7 @@
 #include "data/excel.h"
 #include "game/battle.h"
 #include "game/challenge.h"
+#include "game/grid_fight.h"
 #include "game/handlers.h"
 #include "game/inventory.h"
 #include "game/notify.h"
@@ -610,6 +611,7 @@ void onPveBattleResult(net::Session& session, const proto::PVEBattleResultCsReq&
     BattleContext& context = player->battle();
     bool won = req.end_status == proto::BattleEndStatus::BATTLE_END_WIN && context.active &&
                context.battleId == req.battle_id;
+    grid_fight::finishBattle(session, *player, req);
     if (won) notify::monstersRemoved(session, *player, defeated(*player, context.monsterEntityIds));
     std::vector<data::ItemStack> drops;
     if (won && (context.staminaCost != 0 || context.mappingInfoId != 0)) {

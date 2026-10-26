@@ -1,0 +1,195 @@
+[
+  {
+    "ParamList": [
+      1
+    ],
+    "EquipCategory": "Basic",
+    "EquipNum": 4,
+    "ID": 99999,
+    "FuncType": "Equip",
+    "ForgeDesc": {
+      "Hash": 1419323344,
+      "Hash64": 4771493019422090940
+    },
+    "ForgeTypeDesc": {
+      "Hash": 1199806882,
+      "Hash64": 12254417321308275778
+    }
+  },
+  {
+    "ParamList": [
+      2
+    ],
+    "EquipCategory": "Craftable",
+    "EquipNum": 4,
+    "ID": 99998,
+    "FuncType": "Equip",
+    "ForgeDesc": {
+      "Hash": -146760597,
+      "Hash64": 4937002973536357794
+    },
+    "ForgeTypeDesc": {
+      "Hash": -366277059,
+      "Hash64": 8589886984925649818
+    }
+  },
+  {
+    "ParamList": [
+      7
+    ],
+    "EquipCategory": "Radiant",
+    "EquipNum": 4,
+    "ID": 99997,
+    "FuncType": "Equip",
+    "ForgeDesc": {
+      "Hash": -99706430,
+      "Hash64": 14263819086078868238
+    },
+    "ForgeTypeDesc": {
+      "Hash": 1650145576,
+      "Hash64": 13156037715805142784
+    }
+  },
+  {
+    "ParamList": [
+      1,
+      1
+    ],
+    "EquipCategory": "Basic",
+    "EquipNum": 4,
+    "ID": 99996,
+    "FuncType": "Role",
+    "ForgeDesc": {
+      "Hash": -1665790371,
+      "Hash64": 14033383379622544142
+    },
+    "ForgeTypeDesc": {
+      "Hash": 84061635,
+      "Hash64": 7693593641213035302
+    }
+  },
+  {
+    "ParamList": [
+      2,
+      1
+    ],
+    "EquipCategory": "Basic",
+    "EquipNum": 4,
+    "ID": 99995,
+    "FuncType": "Role",
+    "ForgeDesc": {
+      "Hash": -1262505844,
+      "Hash64": 17131573491470788833
+    },
+    "ForgeTypeDesc": {
+      "Hash": -1482022306,
+      "Hash64": 13423555826593071818
+    }
+  },
+  {
+    "ParamList": [
+      3,
+      1
+    ],
+    "EquipCategory": "Basic",
+    "EquipNum": 4,
+    "ID": 99994,
+    "FuncType": "Role",
+    "ForgeDesc": {
+      "Hash": 1466377511,
+      "Hash64": 13253257534790185312
+    },
+    "ForgeTypeDesc": {
+      "Hash": 1246861049,
+      "Hash64": 15620507551600485860
+    }
+  },
+  {
+    "ParamList": [
+      4,
+      1
+    ],
+    "EquipCategory": "Basic",
+    "EquipNum": 4,
+    "ID": 99993,
+    "FuncType": "Role",
+    "ForgeDesc": {
+      "Hash": -2069074898,
+      "Hash64": 13070089961102453716
+    },
+    "ForgeTypeDesc": {
+      "Hash": -319222892,
+      "Hash64": 6274961835139800885
+    }
+  },
+  {
+    "ParamList": [
+      5,
+      1
+    ],
+    "EquipCategory": "Basic",
+    "EquipNum": 4,
+    "ID": 99992,
+    "FuncType": "Role",
+    "ForgeDesc": {
+      "Hash": 659808457,
+      "Hash64": 12014413591636146206
+    },
+    "ForgeTypeDesc": {
+      "Hash": -1885306833,
+      "Hash64": 17987294268242077429
+    }
+  },
+  {
+    "ParamList": [
+      3
+    ],
+    "EquipCategory": "Emblem",
+    "EquipNum": 4,
+    "ID": 99991,
+    "FuncType": "Equip",
+    "ForgeDesc": {
+      "Hash": 1063092984,
+      "Hash64": 4425507222559381151
+    },
+    "ForgeTypeDesc": {
+      "Hash": 843576522,
+      "Hash64": 12864003785331040786
+    }
+  },
+  {
+    "ParamList": [
+      4,
+      4
+    ],
+    "EquipCategory": "Emblem",
+    "EquipNum": 4,
+    "ID": 99990,
+    "FuncType": "Expert",
+    "ForgeDesc": {
+      "Hash": -502990957,
+      "Hash64": 5143641911753690946
+    },
+    "ForgeTypeDesc": {
+      "Hash": -722507419,
+      "Hash64": 12459814098337210246
+    }
+  },
+  {
+    "ParamList": [
+      1
+    ],
+    "EquipCategory": "Basic",
+    "EquipNum": 4,
+    "ID": 99989,
+    "FuncType": "Equip",
+    "ForgeDesc": {
+      "Hash": 1419323343,
+      "Hash64": 1071272885122973950
+    },
+    "ForgeTypeDesc": {
+      "Hash": 1199806881,
+      "Hash64": 12940619383019214485
+    }
+  }
+]

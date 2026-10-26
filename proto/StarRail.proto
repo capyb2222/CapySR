@@ -13845,6 +13845,11 @@ message GridFightGameItemInfo {
 		GHMLCIMANAM BKAFGJDFMLF = 1025;
 		PIFMLFKCOOG GBHONNJKEHL = 1844;
 		NCPLNIMCJGO IIKHFCNBAHD = 1240;
+		GridFightCountItemInfo PDMOLEDAFIF = 1623;
+		GridFightPlayerLevelProgressionInfo GNMCJEFJOKP = 725;
+		GridFightEmptyGameItemInfo EKLIOPIEKII = 332;
+		GridFightSingleValueItemInfo FBOLADPFLFL = 1535;
+		GridFightRoleHistoryInfo PKPFNHIKHON = 863;
 	}
 }
 message NCPLNIMCJGO {
