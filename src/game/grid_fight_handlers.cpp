@@ -42,7 +42,6 @@ proto::GridFightSystemInfo systemInfo() {
 
     proto::GridFightPermanentGameInfo& permanent = info.permanent_info.emplace();
     permanent.talent.emplace().talent_id_list = tables.talents();
-    permanent.last_tutorial_finished_season_id = tables.season();
     uint32_t lastTutorialStage = 0;
     for (uint32_t id : tables.constantList("GridFight_TutorialStageList")) {
         lastTutorialStage = std::max(lastTutorialStage, id);

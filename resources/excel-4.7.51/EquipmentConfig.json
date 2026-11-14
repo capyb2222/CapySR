@@ -1,0 +1,197 @@
+[
+ {
+  "EquipmentID": 23055,
+  "Release": true,
+  "EquipmentName": {
+   "Hash": 1473193900,
+   "Hash64": 5383274067590643422
+  },
+  "Rarity": "CombatPowerLightconeRarity5",
+  "AvatarBaseType": "Elation",
+  "MaxPromotion": 6,
+  "MaxRank": 5,
+  "ExpType": 3,
+  "SkillID": 23055,
+  "ExpProvide": 60000,
+  "CoinCost": 30000,
+  "RankUpCostList": [],
+  "ThumbnailPath": "SpriteOutput/LightConeMediumIcon/23055.png",
+  "ImagePath": "SpriteOutput/LightConeMaxFigures/23055.png",
+  "ItemRightPanelOffset": [
+   13,
+   -181,
+   0.85
+  ],
+  "AvatarDetailOffset": [
+   18,
+   -150,
+   1.25
+  ],
+  "BattleDialogOffset": [
+   0,
+   0,
+   1
+  ],
+  "GachaResultOffset": [
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "EquipmentID": 23065,
+  "Release": true,
+  "EquipmentName": {
+   "Hash": 1876478427,
+   "Hash64": 13185461907927069549
+  },
+  "Rarity": "CombatPowerLightconeRarity5",
+  "AvatarBaseType": "Elation",
+  "MaxPromotion": 6,
+  "MaxRank": 5,
+  "ExpType": 3,
+  "SkillID": 23065,
+  "ExpProvide": 60000,
+  "CoinCost": 30000,
+  "RankUpCostList": [],
+  "ThumbnailPath": "SpriteOutput/LightConeMediumIcon/23065.png",
+  "ImagePath": "SpriteOutput/LightConeMaxFigures/23065.png",
+  "ItemRightPanelOffset": [
+   -116,
+   -209,
+   1.5
+  ],
+  "AvatarDetailOffset": [
+   -110,
+   -183,
+   2.2
+  ],
+  "BattleDialogOffset": [
+   0,
+   0,
+   1
+  ],
+  "GachaResultOffset": [
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "EquipmentID": 22009,
+  "Release": true,
+  "EquipmentName": {
+   "Hash": -516377548,
+   "Hash64": 3323979517703201137
+  },
+  "Rarity": "CombatPowerLightconeRarity4",
+  "AvatarBaseType": "Elation",
+  "MaxPromotion": 6,
+  "MaxRank": 5,
+  "ExpType": 2,
+  "SkillID": 22009,
+  "ExpProvide": 12000,
+  "CoinCost": 6000,
+  "RankUpCostList": [],
+  "ThumbnailPath": "SpriteOutput/LightConeMediumIcon/22009.png",
+  "ImagePath": "SpriteOutput/LightConeMaxFigures/22009.png",
+  "ItemRightPanelOffset": [
+   0,
+   23,
+   0.71
+  ],
+  "AvatarDetailOffset": [
+   1,
+   30,
+   1.1
+  ],
+  "BattleDialogOffset": [
+   0,
+   0,
+   1
+  ],
+  "GachaResultOffset": [
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "EquipmentID": 23066,
+  "Release": true,
+  "EquipmentName": {
+   "Hash": 1876478430,
+   "Hash64": 10630967929994429419
+  },
+  "Rarity": "CombatPowerLightconeRarity5",
+  "AvatarBaseType": "Warrior",
+  "MaxPromotion": 6,
+  "MaxRank": 5,
+  "ExpType": 3,
+  "SkillID": 23066,
+  "ExpProvide": 60000,
+  "CoinCost": 30000,
+  "RankUpCostList": [],
+  "ThumbnailPath": "SpriteOutput/LightConeMediumIcon/23066.png",
+  "ImagePath": "SpriteOutput/LightConeMaxFigures/23066.png",
+  "ItemRightPanelOffset": [
+   3,
+   -147,
+   0.7
+  ],
+  "AvatarDetailOffset": [
+   3,
+   -132,
+   1.07
+  ],
+  "BattleDialogOffset": [
+   0,
+   0,
+   1
+  ],
+  "GachaResultOffset": [
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "EquipmentID": 23067,
+  "Release": true,
+  "EquipmentName": {
+   "Hash": 1876478429,
+   "Hash64": 13582258609589799684
+  },
+  "Rarity": "CombatPowerLightconeRarity5",
+  "AvatarBaseType": "Shaman",
+  "MaxPromotion": 6,
+  "MaxRank": 5,
+  "ExpType": 3,
+  "SkillID": 23067,
+  "ExpProvide": 60000,
+  "CoinCost": 30000,
+  "RankUpCostList": [],
+  "ThumbnailPath": "SpriteOutput/LightConeMediumIcon/23067.png",
+  "ImagePath": "SpriteOutput/LightConeMaxFigures/23067.png",
+  "ItemRightPanelOffset": [
+   1,
+   -105,
+   0.74
+  ],
+  "AvatarDetailOffset": [
+   1,
+   -82,
+   1.07
+  ],
+  "BattleDialogOffset": [
+   0,
+   0,
+   1
+  ],
+  "GachaResultOffset": [
+   0,
+   0,
+   1
+  ]
+ }
+]

@@ -1,0 +1,212 @@
+[
+ {
+  "StageID": 30511021,
+  "InvasionID": 4,
+  "MonsterInvasionList": [
+   {
+    "DBLDCKODNEN": 801503006,
+    "LMEBOHHDIAG": []
+   },
+   {
+    "DBLDCKODNEN": 801204002,
+    "LMEBOHHDIAG": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "DBLDCKODNEN": 801505001,
+    "LMEBOHHDIAG": []
+   }
+  ]
+ },
+ {
+  "StageID": 30511022,
+  "InvasionID": 4,
+  "MonsterInvasionList": [
+   {
+    "DBLDCKODNEN": 801503006,
+    "LMEBOHHDIAG": []
+   },
+   {
+    "DBLDCKODNEN": 801204002,
+    "LMEBOHHDIAG": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "DBLDCKODNEN": 801505001,
+    "LMEBOHHDIAG": []
+   }
+  ]
+ },
+ {
+  "StageID": 205710700,
+  "InvasionID": 2,
+  "MonsterInvasionList": [
+   {
+    "DBLDCKODNEN": 5032040,
+    "LMEBOHHDIAG": []
+   },
+   {
+    "DBLDCKODNEN": 5033010,
+    "LMEBOHHDIAG": []
+   }
+  ]
+ },
+ {
+  "StageID": 205710701,
+  "InvasionID": 2,
+  "MonsterInvasionList": [
+   {
+    "DBLDCKODNEN": 5032040,
+    "LMEBOHHDIAG": []
+   },
+   {
+    "DBLDCKODNEN": 5033010,
+    "LMEBOHHDIAG": []
+   }
+  ]
+ },
+ {
+  "StageID": 205710702,
+  "InvasionID": 2,
+  "MonsterInvasionList": [
+   {
+    "DBLDCKODNEN": 5032040,
+    "LMEBOHHDIAG": []
+   },
+   {
+    "DBLDCKODNEN": 5033010,
+    "LMEBOHHDIAG": []
+   }
+  ]
+ },
+ {
+  "StageID": 205710703,
+  "InvasionID": 2,
+  "MonsterInvasionList": [
+   {
+    "DBLDCKODNEN": 5032040,
+    "LMEBOHHDIAG": []
+   },
+   {
+    "DBLDCKODNEN": 5033010,
+    "LMEBOHHDIAG": []
+   }
+  ]
+ },
+ {
+  "StageID": 205710704,
+  "InvasionID": 2,
+  "MonsterInvasionList": [
+   {
+    "DBLDCKODNEN": 5032040,
+    "LMEBOHHDIAG": []
+   },
+   {
+    "DBLDCKODNEN": 5033010,
+    "LMEBOHHDIAG": []
+   }
+  ]
+ },
+ {
+  "StageID": 205710705,
+  "InvasionID": 2,
+  "MonsterInvasionList": [
+   {
+    "DBLDCKODNEN": 5032040,
+    "LMEBOHHDIAG": []
+   },
+   {
+    "DBLDCKODNEN": 5033010,
+    "LMEBOHHDIAG": []
+   }
+  ]
+ },
+ {
+  "StageID": 205710706,
+  "InvasionID": 2,
+  "MonsterInvasionList": [
+   {
+    "DBLDCKODNEN": 5032040,
+    "LMEBOHHDIAG": []
+   },
+   {
+    "DBLDCKODNEN": 5033010,
+    "LMEBOHHDIAG": []
+   }
+  ]
+ },
+ {
+  "StageID": 30128122,
+  "InvasionID": 3,
+  "MonsterInvasionList": [
+   {
+    "DBLDCKODNEN": 5013050,
+    "LMEBOHHDIAG": []
+   },
+   {
+    "DBLDCKODNEN": 5024010,
+    "LMEBOHHDIAG": []
+   }
+  ]
+ },
+ {
+  "StageID": 30327043,
+  "InvasionID": 3,
+  "MonsterInvasionList": [
+   {
+    "DBLDCKODNEN": 5032010,
+    "LMEBOHHDIAG": [
+     0,
+     1
+    ]
+   },
+   {
+    "DBLDCKODNEN": 5012020,
+    "LMEBOHHDIAG": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "DBLDCKODNEN": 5012010,
+    "LMEBOHHDIAG": [
+     0,
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "StageID": 420614,
+  "InvasionID": 3,
+  "MonsterInvasionList": [
+   {
+    "DBLDCKODNEN": 501401404,
+    "LMEBOHHDIAG": []
+   },
+   {
+    "DBLDCKODNEN": 501203107,
+    "LMEBOHHDIAG": [
+     0,
+     1
+    ]
+   },
+   {
+    "DBLDCKODNEN": 501301003,
+    "LMEBOHHDIAG": [
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ }
+]

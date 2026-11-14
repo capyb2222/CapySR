@@ -1,0 +1,279 @@
+[
+ {
+  "ID": 2055105,
+  "EntranceType": "Town",
+  "PlaneID": 20551,
+  "FloorID": 20551001,
+  "StartGroupID": 28,
+  "StartAnchorID": 3,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 2057202,
+  "EntranceType": "Mission",
+  "PlaneID": 20572,
+  "FloorID": 20572001,
+  "StartGroupID": 1,
+  "StartAnchorID": 5,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 2058101,
+  "EntranceType": "Mission",
+  "PlaneID": 20581,
+  "FloorID": 20581001,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 2058102,
+  "EntranceType": "Mission",
+  "PlaneID": 20581,
+  "FloorID": 20581001,
+  "StartGroupID": 155,
+  "StartAnchorID": 1,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 2058104,
+  "EntranceType": "Town",
+  "PlaneID": 20581,
+  "FloorID": 20581001,
+  "StartGroupID": 157,
+  "StartAnchorID": 1,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 2058105,
+  "EntranceType": "Town",
+  "PlaneID": 20581,
+  "FloorID": 20581001,
+  "StartGroupID": 159,
+  "StartAnchorID": 1,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 3014801,
+  "EntranceType": "Explore",
+  "PlaneID": 30148,
+  "FloorID": 30148001,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 3014802,
+  "EntranceType": "Explore",
+  "PlaneID": 30148,
+  "FloorID": 30148002,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40581001,
+  "EntranceType": "Explore",
+  "PlaneID": 40581,
+  "FloorID": 40581001,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40581002,
+  "EntranceType": "Explore",
+  "PlaneID": 40581,
+  "FloorID": 40581002,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40581003,
+  "EntranceType": "Explore",
+  "PlaneID": 40581,
+  "FloorID": 40581002,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40447001,
+  "EntranceType": "Explore",
+  "PlaneID": 40447,
+  "FloorID": 40447001,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40447002,
+  "EntranceType": "Explore",
+  "PlaneID": 40447,
+  "FloorID": 40447002,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40447003,
+  "EntranceType": "Explore",
+  "PlaneID": 40447,
+  "FloorID": 40447003,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40447004,
+  "EntranceType": "Explore",
+  "PlaneID": 40447,
+  "FloorID": 40447004,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40447005,
+  "EntranceType": "Explore",
+  "PlaneID": 40447,
+  "FloorID": 40447005,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40448001,
+  "EntranceType": "Explore",
+  "PlaneID": 40448,
+  "FloorID": 40448001,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40448002,
+  "EntranceType": "Explore",
+  "PlaneID": 40448,
+  "FloorID": 40448002,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40448003,
+  "EntranceType": "Explore",
+  "PlaneID": 40448,
+  "FloorID": 40448003,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40449001,
+  "EntranceType": "Explore",
+  "PlaneID": 40449,
+  "FloorID": 40449001,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40449002,
+  "EntranceType": "Explore",
+  "PlaneID": 40449,
+  "FloorID": 40449002,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40449003,
+  "EntranceType": "Explore",
+  "PlaneID": 40449,
+  "FloorID": 40449003,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40449004,
+  "EntranceType": "Explore",
+  "PlaneID": 40449,
+  "FloorID": 40449004,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 10341901,
+  "EntranceType": "Explore",
+  "PlaneID": 10341,
+  "FloorID": 10341001,
+  "StartGroupID": 367,
+  "StartAnchorID": 1,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40541002,
+  "EntranceType": "Explore",
+  "PlaneID": 40541,
+  "FloorID": 40541002,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40544001,
+  "EntranceType": "Town",
+  "PlaneID": 40544,
+  "FloorID": 40544001,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40542001,
+  "EntranceType": "Town",
+  "PlaneID": 40542,
+  "FloorID": 40542001,
+  "StartGroupID": 1,
+  "StartAnchorID": 1,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40543001,
+  "EntranceType": "Town",
+  "PlaneID": 40543,
+  "FloorID": 40543001,
+  "StartGroupID": 1,
+  "StartAnchorID": 1,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ },
+ {
+  "ID": 40541001,
+  "EntranceType": "Explore",
+  "PlaneID": 40541,
+  "FloorID": 40541001,
+  "BeginMainMissionList": [],
+  "FinishMainMissionList": [],
+  "FinishSubMissionList": []
+ }
+]

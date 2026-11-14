@@ -55,6 +55,7 @@
       "resources/excel",
       "resources/excel-4.6.51",
       "resources/excel-4.6.53",
+      "resources/excel-4.7.51",
       "resources/excel-beta"
     ],
     "scene_res": "resources/res.json",

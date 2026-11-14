@@ -45,7 +45,7 @@ struct PathsConfig {
     std::string srtoolsFile = "data/freesr-data.json";
     std::string playerFile = "data/player.json";
     std::vector<std::string> dataSources{"resources/excel", "resources/excel-4.6.51",
-                                         "resources/excel-4.6.53",
+                                         "resources/excel-4.6.53", "resources/excel-4.7.51",
                                          "resources/excel-beta"};
     std::string sceneRes = "resources/res.json";
     std::string anchors = "resources/Anchor.json";

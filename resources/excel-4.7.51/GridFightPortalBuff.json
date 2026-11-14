@@ -1,0 +1,116 @@
+[
+ {
+  "ID": 149,
+  "JsonPath": "Config/Level/GridFight/PortalBuff/GridFightPortal149.json",
+  "EffectParamList": [],
+  "PortalBuffTitle": {
+   "Hash": 1221707504,
+   "Hash64": 17875815733485141168
+  },
+  "PortalBuffDesc": {
+   "Hash": 930093217,
+   "Hash64": 17813133262916146812
+  },
+  "IconPath": "SpriteOutput/GridFight/Portal/149.png",
+  "ShowBonusIDList": [],
+  "PortalGameRefTrait": [],
+  "PortalGameRefScore": [],
+  "DelayedShowBonus": [],
+  "IfInBook": true,
+  "ShowNpcIDList": []
+ },
+ {
+  "ID": 150,
+  "JsonPath": "Config/Level/GridFight/PortalBuff/GridFightPortal150.json",
+  "EffectParamList": [
+   {
+    "Value": 2
+   },
+   {
+    "Value": 3
+   },
+   {
+    "Value": 4
+   }
+  ],
+  "PortalBuffTitle": {
+   "Hash": -1507175842,
+   "Hash64": 5567989163073998148
+  },
+  "PortalBuffDesc": {
+   "Hash": 2139946797,
+   "Hash64": 12865641424408426082
+  },
+  "IconPath": "SpriteOutput/GridFight/Portal/150.png",
+  "ShowBonusIDList": [],
+  "IsOCEffective": 1,
+  "PortalGameRefTrait": [],
+  "PortalGameRefScore": [],
+  "DelayedShowBonus": [],
+  "IfInBook": true,
+  "ShowNpcIDList": []
+ },
+ {
+  "ID": 151,
+  "JsonPath": "Config/Level/GridFight/PortalBuff/GridFightPortal151.json",
+  "EffectParamList": [
+   {
+    "Value": 1
+   },
+   {
+    "Value": 6
+   }
+  ],
+  "PortalBuffTitle": {
+   "Hash": -1507175843,
+   "Hash64": 1682517737485357403
+  },
+  "PortalBuffDesc": {
+   "Hash": 573862856,
+   "Hash64": 6396464199594113020
+  },
+  "IconPath": "SpriteOutput/GridFight/Portal/151.png",
+  "ShowBonusIDList": [],
+  "IsOCEffective": 1,
+  "PortalGameRefTrait": [],
+  "PortalGameRefScore": [],
+  "DelayedShowBonus": [],
+  "IfInBook": true,
+  "ShowNpcIDList": []
+ },
+ {
+  "ID": 152,
+  "JsonPath": "Config/Level/GridFight/PortalBuff/GridFightPortal152.json",
+  "EffectParamList": [
+   {
+    "Value": 2
+   },
+   {
+    "Value": 2
+   },
+   {
+    "Value": 1
+   }
+  ],
+  "PortalBuffTitle": {
+   "Hash": -1507175840,
+   "Hash64": 13006563272549764266
+  },
+  "PortalBuffDesc": {
+   "Hash": 977147383,
+   "Hash64": 11251391273298590735
+  },
+  "IconPath": "SpriteOutput/GridFight/Portal/152.png",
+  "ShowBonusIDList": [
+   232
+  ],
+  "IsOCEffective": 1,
+  "PortalGameRefTrait": [],
+  "PortalGameRefScore": [],
+  "DelayedShowBonus": [
+   206
+  ],
+  "IfInBook": true,
+  "ShowNpcIDList": []
+ }
+]

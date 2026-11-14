@@ -1,0 +1,2479 @@
+[
+ {
+  "ID": 61,
+  "ItemMainType": "Virtual",
+  "ItemSubType": "Fiat",
+  "InventoryDisplayTag": 3,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 614160440,
+   "Hash64": 5341282974537504811
+  },
+  "ItemDesc": {
+   "Hash": -878940674,
+   "Hash64": 11820676401159455644
+  },
+  "ItemBGDesc": {
+   "Hash": -2104402635,
+   "Hash64": 11983423288525308692
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/61.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/61.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/61.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 62,
+  "ItemMainType": "Virtual",
+  "ItemSubType": "Fiat",
+  "InventoryDisplayTag": 3,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 210875913,
+   "Hash64": 10493808885544968285
+  },
+  "ItemDesc": {
+   "Hash": -1282225201,
+   "Hash64": 5916233676832689264
+  },
+  "ItemBGDesc": {
+   "Hash": -538318694,
+   "Hash64": 1188237296055209750
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/62.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/62.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/62.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 71,
+  "ItemMainType": "Virtual",
+  "ItemSubType": "Fiat",
+  "InventoryDisplayTag": 3,
+  "Rarity": "SuperRare",
+  "PurposeType": 8,
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 614160439,
+   "Hash64": 12150107097865748441
+  },
+  "ItemDesc": {
+   "Hash": -878940675,
+   "Hash64": 1208521820005913625
+  },
+  "ItemBGDesc": {
+   "Hash": -2104402634,
+   "Hash64": 16881519609210162166
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Figure_Testmaterial01.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 284,
+  "ItemMainType": "Material",
+  "ItemSubType": "Material",
+  "InventoryDisplayTag": 3,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 249360299,
+   "Hash64": 17658205203913181791
+  },
+  "ItemDesc": {
+   "Hash": -1243607631,
+   "Hash64": 9261865616205377567
+  },
+  "ItemBGDesc": {
+   "Hash": 167513032,
+   "Hash64": 12234600565929610577
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/284.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/284.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/284.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 822,
+  "ItemMainType": "Material",
+  "ItemSubType": "Material",
+  "InventoryDisplayTag": 3,
+  "Rarity": "SuperRare",
+  "PurposeType": 14,
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 1768389877,
+   "Hash64": 15146347808647626801
+  },
+  "ItemDesc": {
+   "Hash": 275421819,
+   "Hash64": 6237950063232325376
+  },
+  "ItemBGDesc": {
+   "Hash": -639056226,
+   "Hash64": 13633317791337680683
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/822.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/822.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/822.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "UseMethod": "AsatPramadDiceItem",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 823,
+  "ItemMainType": "Material",
+  "ItemSubType": "Material",
+  "InventoryDisplayTag": 3,
+  "Rarity": "SuperRare",
+  "PurposeType": 14,
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 1768389876,
+   "Hash64": 18436868202020126009
+  },
+  "ItemBGDesc": {
+   "Hash": -639056225,
+   "Hash64": 12647270497131400270
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/823.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/823.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/823.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 81331,
+  "ItemMainType": "Display",
+  "ItemSubType": "RelicSetShowOnly",
+  "InventoryDisplayTag": 1,
+  "Rarity": "NotNormal",
+  "ItemName": {
+   "Hash": 384908885,
+   "Hash64": 15359473716756211992
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/71060.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/71060.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/71060.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [
+   133
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 81332,
+  "ItemMainType": "Display",
+  "ItemSubType": "RelicSetShowOnly",
+  "InventoryDisplayTag": 1,
+  "Rarity": "Rare",
+  "ItemName": {
+   "Hash": 384908886,
+   "Hash64": 8795819618204734560
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/71060.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/71060.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/71060.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [
+   133
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 81333,
+  "ItemMainType": "Display",
+  "ItemSubType": "RelicSetShowOnly",
+  "InventoryDisplayTag": 1,
+  "Rarity": "VeryRare",
+  "ItemName": {
+   "Hash": 384908887,
+   "Hash64": 3675686719026424308
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/71060.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/71060.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/71060.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [
+   133
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 81334,
+  "ItemMainType": "Display",
+  "ItemSubType": "RelicSetShowOnly",
+  "InventoryDisplayTag": 1,
+  "Rarity": "SuperRare",
+  "ItemName": {
+   "Hash": 384908880,
+   "Hash64": 17865424642779970329
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/71060.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/71060.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/71060.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [
+   133
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 81341,
+  "ItemMainType": "Display",
+  "ItemSubType": "RelicSetShowOnly",
+  "InventoryDisplayTag": 1,
+  "Rarity": "NotNormal",
+  "ItemName": {
+   "Hash": -1537405416,
+   "Hash64": 11451024748698257799
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/71061.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/71061.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/71061.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [
+   134
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 81342,
+  "ItemMainType": "Display",
+  "ItemSubType": "RelicSetShowOnly",
+  "InventoryDisplayTag": 1,
+  "Rarity": "Rare",
+  "ItemName": {
+   "Hash": -1537405415,
+   "Hash64": 8752851458265442079
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/71061.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/71061.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/71061.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [
+   134
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 81343,
+  "ItemMainType": "Display",
+  "ItemSubType": "RelicSetShowOnly",
+  "InventoryDisplayTag": 1,
+  "Rarity": "VeryRare",
+  "ItemName": {
+   "Hash": -1537405414,
+   "Hash64": 4230380009477766587
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/71061.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/71061.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/71061.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [
+   134
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 81344,
+  "ItemMainType": "Display",
+  "ItemSubType": "RelicSetShowOnly",
+  "InventoryDisplayTag": 1,
+  "Rarity": "SuperRare",
+  "ItemName": {
+   "Hash": -1537405421,
+   "Hash64": 9282648255868644658
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/71061.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/71061.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/71061.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [
+   134
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 83291,
+  "ItemMainType": "Display",
+  "ItemSubType": "RelicSetShowOnly",
+  "InventoryDisplayTag": 1,
+  "Rarity": "NotNormal",
+  "ItemName": {
+   "Hash": -1416445796,
+   "Hash64": 13438579970319694237
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/71062.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/71062.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/71062.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [
+   329
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 83292,
+  "ItemMainType": "Display",
+  "ItemSubType": "RelicSetShowOnly",
+  "InventoryDisplayTag": 1,
+  "Rarity": "Rare",
+  "ItemName": {
+   "Hash": -1416445793,
+   "Hash64": 6146838688921006415
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/71062.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/71062.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/71062.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [
+   329
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 83293,
+  "ItemMainType": "Display",
+  "ItemSubType": "RelicSetShowOnly",
+  "InventoryDisplayTag": 1,
+  "Rarity": "VeryRare",
+  "ItemName": {
+   "Hash": -1416445794,
+   "Hash64": 6126466767118999380
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/71062.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/71062.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/71062.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [
+   329
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 83294,
+  "ItemMainType": "Display",
+  "ItemSubType": "RelicSetShowOnly",
+  "InventoryDisplayTag": 1,
+  "Rarity": "SuperRare",
+  "ItemName": {
+   "Hash": -1416445799,
+   "Hash64": 583564709699215887
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/71062.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/71062.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/71062.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [
+   329
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 83301,
+  "ItemMainType": "Display",
+  "ItemSubType": "RelicSetShowOnly",
+  "InventoryDisplayTag": 1,
+  "Rarity": "NotNormal",
+  "ItemName": {
+   "Hash": 505868410,
+   "Hash64": 6841751142611641187
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/71063.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/71063.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/71063.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [
+   330
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 83302,
+  "ItemMainType": "Display",
+  "ItemSubType": "RelicSetShowOnly",
+  "InventoryDisplayTag": 1,
+  "Rarity": "Rare",
+  "ItemName": {
+   "Hash": 505868411,
+   "Hash64": 5124526365982545601
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/71063.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/71063.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/71063.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [
+   330
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 83303,
+  "ItemMainType": "Display",
+  "ItemSubType": "RelicSetShowOnly",
+  "InventoryDisplayTag": 1,
+  "Rarity": "VeryRare",
+  "ItemName": {
+   "Hash": 505868412,
+   "Hash64": 15350337747395188268
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/71063.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/71063.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/71063.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [
+   330
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 83304,
+  "ItemMainType": "Display",
+  "ItemSubType": "RelicSetShowOnly",
+  "InventoryDisplayTag": 1,
+  "Rarity": "SuperRare",
+  "ItemName": {
+   "Hash": 505868405,
+   "Hash64": 11038820692010781949
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/71063.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/71063.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/71063.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [
+   330
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 110510,
+  "ItemMainType": "Material",
+  "ItemSubType": "WeeklyMonsterDrop",
+  "InventoryDisplayTag": 1,
+  "Rarity": "VeryRare",
+  "PurposeType": 4,
+  "isVisible": true,
+  "ItemName": {
+   "Hash": -1093935219,
+   "Hash64": 4439445809290778092
+  },
+  "ItemDesc": {
+   "Hash": 1229406631,
+   "Hash64": 15981217896219184019
+  },
+  "ItemBGDesc": {
+   "Hash": -1858807206,
+   "Hash64": 5925591934863773723
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Figure_Testmaterial01.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": [],
+  "ItemGroup": 1310
+ },
+ {
+  "ID": 123003,
+  "ItemMainType": "Material",
+  "ItemSubType": "Material",
+  "InventoryDisplayTag": 3,
+  "Rarity": "Rare",
+  "PurposeType": 13,
+  "ItemName": {
+   "Hash": 1089984348,
+   "Hash64": 13247864180831657799
+  },
+  "ItemDesc": {
+   "Hash": 247659042,
+   "Hash64": 16035764852893050770
+  },
+  "ItemBGDesc": {
+   "Hash": 938624785,
+   "Hash64": 11452213616436354207
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/123000.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/123000.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/123000.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 131204,
+  "ItemMainType": "Material",
+  "ItemSubType": "AvatarExRankMaterial",
+  "InventoryDisplayTag": 1,
+  "Rarity": "SuperRare",
+  "ItemName": {
+   "Hash": -1437644174,
+   "Hash64": 16064419149814206233
+  },
+  "ItemDesc": {
+   "Hash": -1923739252,
+   "Hash64": 11244111621465790519
+  },
+  "ItemBGDesc": {
+   "Hash": 171945087,
+   "Hash64": 14171461719766534047
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/131204.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/131204.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/131204.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 131213,
+  "ItemMainType": "Material",
+  "ItemSubType": "AvatarExRankMaterial",
+  "InventoryDisplayTag": 1,
+  "Rarity": "SuperRare",
+  "ItemName": {
+   "Hash": 484670126,
+   "Hash64": 5143681198985707488
+  },
+  "ItemDesc": {
+   "Hash": -357655312,
+   "Hash64": 4859235280733802264
+  },
+  "ItemBGDesc": {
+   "Hash": -587569799,
+   "Hash64": 15470464456297796518
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/131213.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/131213.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/131213.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 131308,
+  "ItemMainType": "Material",
+  "ItemSubType": "AvatarExRankMaterial",
+  "InventoryDisplayTag": 1,
+  "Rarity": "SuperRare",
+  "ItemName": {
+   "Hash": 1835686209,
+   "Hash64": 13923018971830789070
+  },
+  "ItemDesc": {
+   "Hash": 993360771,
+   "Hash64": 2623169030842439898
+  },
+  "ItemBGDesc": {
+   "Hash": -1205922186,
+   "Hash64": 3238562565021297963
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/131308.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/131308.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/131308.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 140635,
+  "ItemMainType": "Mission",
+  "ItemSubType": "Mission",
+  "InventoryDisplayTag": 1,
+  "Rarity": "VeryRare",
+  "PurposeType": 16,
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 1260581446,
+   "Hash64": 1075710403237569208
+  },
+  "ItemBGDesc": {
+   "Hash": 768027943,
+   "Hash64": 14568550632601650820
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/140028.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/140028.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/140028.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 140636,
+  "ItemMainType": "Mission",
+  "ItemSubType": "Mission",
+  "InventoryDisplayTag": 1,
+  "Rarity": "VeryRare",
+  "PurposeType": 16,
+  "isVisible": true,
+  "ItemName": {
+   "Hash": -1468301909,
+   "Hash64": 18225338063768302032
+  },
+  "ItemBGDesc": {
+   "Hash": 364743416,
+   "Hash64": 15470781012917122309
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/140028.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/140028.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/140028.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 140637,
+  "ItemMainType": "Mission",
+  "ItemSubType": "Mission",
+  "InventoryDisplayTag": 1,
+  "Rarity": "Rare",
+  "PurposeType": 16,
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 97782032,
+   "Hash64": 12342538224680515200
+  },
+  "ItemBGDesc": {
+   "Hash": 1930827357,
+   "Hash64": 64230218865225965
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/140028.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/140028.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/140028.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 140638,
+  "ItemMainType": "Mission",
+  "ItemSubType": "Mission",
+  "InventoryDisplayTag": 1,
+  "Rarity": "VeryRare",
+  "PurposeType": 16,
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 1663865973,
+   "Hash64": 10314455741528618003
+  },
+  "ItemBGDesc": {
+   "Hash": 815082110,
+   "Hash64": 8217509173104611282
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/140028.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/140028.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/140028.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 140639,
+  "ItemMainType": "Mission",
+  "ItemSubType": "Mission",
+  "InventoryDisplayTag": 1,
+  "Rarity": "VeryRare",
+  "PurposeType": 16,
+  "isVisible": true,
+  "ItemName": {
+   "Hash": -1065017382,
+   "Hash64": 6909529242034677191
+  },
+  "ItemBGDesc": {
+   "Hash": -1913801245,
+   "Hash64": 16005249041135438680
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/140028.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/140028.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/140028.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "BangbooDriveDisc",
+  "CustomDataList": [
+   401
+  ],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 150102,
+  "ItemMainType": "Mission",
+  "ItemSubType": "Mission",
+  "InventoryDisplayTag": 1,
+  "Rarity": "Rare",
+  "PurposeType": 16,
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 957795138,
+   "Hash64": 10860398024707929118
+  },
+  "ItemBGDesc": {
+   "Hash": 384429733,
+   "Hash64": 15932430253669032327
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/190023.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemIcon/190023.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/190023.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "TreasureMap",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 150103,
+  "ItemMainType": "Mission",
+  "ItemSubType": "Mission",
+  "InventoryDisplayTag": 1,
+  "Rarity": "VeryRare",
+  "PurposeType": 16,
+  "isVisible": true,
+  "ItemName": {
+   "Hash": -1771088217,
+   "Hash64": 9151952047942265079
+  },
+  "ItemBGDesc": {
+   "Hash": 1950513674,
+   "Hash64": 15001646374740193308
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/150103.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/150103.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/150103.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "TreasureMap",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 220013,
+  "ItemMainType": "Usable",
+  "ItemSubType": "ChatBubble",
+  "InventoryDisplayTag": 1,
+  "Rarity": "VeryRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 1089985467,
+   "Hash64": 2121956146114697510
+  },
+  "ItemDesc": {
+   "Hash": 247664385,
+   "Hash64": 12770459139541960427
+  },
+  "ItemBGDesc": {
+   "Hash": 938619570,
+   "Hash64": 14128745644248707653
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/ChatBubble/220013.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/ChatBubble/220013.png",
+  "ItemCurrencyIconPath": "",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 999,
+  "UseMethod": "AutoConversionItem",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 227017,
+  "ItemMainType": "Usable",
+  "ItemSubType": "PlayerOutfit",
+  "InventoryDisplayTag": 1,
+  "Rarity": "VeryRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": -1235613522,
+   "Hash64": 18319338500426741414
+  },
+  "ItemDesc": {
+   "Hash": -1721704376,
+   "Hash64": 9955728322882538791
+  },
+  "ItemBGDesc": {
+   "Hash": -1030748733,
+   "Hash64": 17660578281366719294
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/DressIcon/227017.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/DressIcon/227017.png",
+  "ItemCurrencyIconPath": "",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251006,
+  "ItemMainType": "Pet",
+  "ItemSubType": "NormalPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 1979432977,
+   "Hash64": 13690930586802645983
+  },
+  "ItemDesc": {
+   "Hash": -2126280361,
+   "Hash64": 1616321177866976997
+  },
+  "ItemBGDesc": {
+   "Hash": 1049830876,
+   "Hash64": 56959746607534088
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251005.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251005.png",
+  "ItemCurrencyIconPath": "",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251501,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 796430587,
+   "Hash64": 12317803435599027163
+  },
+  "ItemDesc": {
+   "Hash": -1823752383,
+   "Hash64": 18323901450707409796
+  },
+  "ItemBGDesc": {
+   "Hash": -617009614,
+   "Hash64": 11012833173442315089
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251501.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251501.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251501.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251502,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 393146060,
+   "Hash64": 1764533203061850012
+  },
+  "ItemDesc": {
+   "Hash": 2067930386,
+   "Hash64": 4728211268750571665
+  },
+  "ItemBGDesc": {
+   "Hash": 949074327,
+   "Hash64": 15941475068348942320
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251502.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251502.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251502.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251503,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 1959230001,
+   "Hash64": 414704921181287168
+  },
+  "ItemDesc": {
+   "Hash": -660952969,
+   "Hash64": 18331884946741236702
+  },
+  "ItemBGDesc": {
+   "Hash": -1779809028,
+   "Hash64": 14703538249584500149
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251503.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251503.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251503.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251504,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 1199715114,
+   "Hash64": 3308212789778330244
+  },
+  "ItemDesc": {
+   "Hash": -1064237496,
+   "Hash64": 16402329684597452841
+  },
+  "ItemBGDesc": {
+   "Hash": 142505273,
+   "Hash64": 17442765797771252741
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251504.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251504.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251504.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251505,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": -1529168241,
+   "Hash64": 7344459540292862687
+  },
+  "ItemDesc": {
+   "Hash": 501846445,
+   "Hash64": 13844716046141588499
+  },
+  "ItemBGDesc": {
+   "Hash": 1708589214,
+   "Hash64": 10733645440017635561
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251505.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251505.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251505.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251506,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": -1932452768,
+   "Hash64": 9671674049034591891
+  },
+  "ItemDesc": {
+   "Hash": 98561918,
+   "Hash64": 5157574712152587303
+  },
+  "ItemBGDesc": {
+   "Hash": -1020294141,
+   "Hash64": 16853041495074635478
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251506.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251506.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251506.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251507,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": -366368827,
+   "Hash64": 9381814247033555555
+  },
+  "ItemDesc": {
+   "Hash": 1664645859,
+   "Hash64": 9240673514524144251
+  },
+  "ItemBGDesc": {
+   "Hash": 545789800,
+   "Hash64": 3039182782109298322
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251507.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251507.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251507.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251508,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": -1125883714,
+   "Hash64": 450508787703128613
+  },
+  "ItemDesc": {
+   "Hash": 548900612,
+   "Hash64": 7622991443198701156
+  },
+  "ItemBGDesc": {
+   "Hash": 1755643381,
+   "Hash64": 9055735142688424903
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251508.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251508.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251508.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251509,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 440200227,
+   "Hash64": 18048960674295726735
+  },
+  "ItemDesc": {
+   "Hash": 2114984553,
+   "Hash64": 15287383073986686979
+  },
+  "ItemBGDesc": {
+   "Hash": -973239974,
+   "Hash64": 6336964601613669291
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251509.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251509.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251509.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251510,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": -769653353,
+   "Hash64": 14032345405095350766
+  },
+  "ItemDesc": {
+   "Hash": 905130973,
+   "Hash64": 12432447244660849432
+  },
+  "ItemBGDesc": {
+   "Hash": 2111873740,
+   "Hash64": 15299899955609087926
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251510.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251510.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251510.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251511,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 796430588,
+   "Hash64": 5442707526162270388
+  },
+  "ItemDesc": {
+   "Hash": -1823752382,
+   "Hash64": 16558784912723715961
+  },
+  "ItemBGDesc": {
+   "Hash": -617009615,
+   "Hash64": 16613683919238410144
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251511.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251511.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251511.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251512,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 393146061,
+   "Hash64": 7992146276390434810
+  },
+  "ItemDesc": {
+   "Hash": 2067930387,
+   "Hash64": 14308461946668233380
+  },
+  "ItemBGDesc": {
+   "Hash": 949074326,
+   "Hash64": 3457327830252786186
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251512.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251512.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251512.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251520,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": -769653352,
+   "Hash64": 17127165009160312436
+  },
+  "ItemDesc": {
+   "Hash": 905130970,
+   "Hash64": 250149048323063612
+  },
+  "ItemBGDesc": {
+   "Hash": 2111873743,
+   "Hash64": 9770831130000157538
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251520.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251520.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251520.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251521,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 796430589,
+   "Hash64": 17662530935529222874
+  },
+  "ItemDesc": {
+   "Hash": -1823752385,
+   "Hash64": 10865150617886034028
+  },
+  "ItemBGDesc": {
+   "Hash": -617009612,
+   "Hash64": 10612228700915314324
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251521.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251521.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251521.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251522,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 393146062,
+   "Hash64": 2889590378687643992
+  },
+  "ItemDesc": {
+   "Hash": 2067930384,
+   "Hash64": 4003141606961855875
+  },
+  "ItemBGDesc": {
+   "Hash": 949074329,
+   "Hash64": 3932133162188457718
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251522.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251522.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251522.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251523,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 1959230003,
+   "Hash64": 12653132534723204566
+  },
+  "ItemDesc": {
+   "Hash": -660952971,
+   "Hash64": 15291347523394124
+  },
+  "ItemBGDesc": {
+   "Hash": -1779809026,
+   "Hash64": 531437412050070936
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251523.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251523.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251523.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 251524,
+  "ItemMainType": "Pet",
+  "ItemSubType": "BlindBoxPet",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 1199715116,
+   "Hash64": 3654178994069731595
+  },
+  "ItemDesc": {
+   "Hash": -1064237498,
+   "Hash64": 18022246904086250013
+  },
+  "ItemBGDesc": {
+   "Hash": 142505275,
+   "Hash64": 17383772157311304342
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Pet/251524.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Pet/251524.png",
+  "ItemCurrencyIconPath": "SpriteOutput/Pet/PetHeadIconMini/251524.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 1,
+  "UseMethod": "PetSummonRecall",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 253006,
+  "ItemMainType": "Usable",
+  "ItemSubType": "PersonalCard",
+  "InventoryDisplayTag": 1,
+  "Rarity": "VeryRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 1979433043,
+   "Hash64": 12439132877349200368
+  },
+  "ItemDesc": {
+   "Hash": -2126280427,
+   "Hash64": 12791972046456706677
+  },
+  "ItemBGDesc": {
+   "Hash": 1049830942,
+   "Hash64": 17792675453686525417
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Figure_Testmaterial01.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 999,
+  "UseMethod": "AutoConversionItem",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 253007,
+  "ItemMainType": "Usable",
+  "ItemSubType": "PersonalCard",
+  "InventoryDisplayTag": 1,
+  "Rarity": "VeryRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": 413349102,
+   "Hash64": 15924149548530523160
+  },
+  "ItemDesc": {
+   "Hash": 602602928,
+   "Hash64": 9786866292340678082
+  },
+  "ItemBGDesc": {
+   "Hash": -516252999,
+   "Hash64": 5617140009352493527
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Figure_Testmaterial01.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 999,
+  "UseMethod": "AutoConversionItem",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 253008,
+  "ItemMainType": "Usable",
+  "ItemSubType": "PersonalCard",
+  "InventoryDisplayTag": 1,
+  "Rarity": "VeryRare",
+  "isVisible": true,
+  "ItemName": {
+   "Hash": -1865195559,
+   "Hash64": 11484133077588517702
+  },
+  "ItemDesc": {
+   "Hash": -1319711373,
+   "Hash64": 15177041956575223280
+  },
+  "ItemBGDesc": {
+   "Hash": -112968472,
+   "Hash64": 18361368216357020611
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/Figure_Testmaterial01.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 999,
+  "UseMethod": "AutoConversionItem",
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 281042,
+  "ItemMainType": "Virtual",
+  "ItemSubType": "Virtual",
+  "InventoryDisplayTag": 1,
+  "Rarity": "Rare",
+  "ItemName": {
+   "Hash": 1188485328,
+   "Hash64": 18132413210652022764
+  },
+  "ItemDesc": {
+   "Hash": 346164246,
+   "Hash64": 12839491462912360606
+  },
+  "ItemBGDesc": {
+   "Hash": -772691805,
+   "Hash64": 2147123768386493511
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/281033.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/281033.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/281033.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": [],
+  "ItemGroup": 1001
+ },
+ {
+  "ID": 281040,
+  "ItemMainType": "Virtual",
+  "ItemSubType": "Virtual",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemName": {
+   "Hash": 25685914,
+   "Hash64": 13785055823169533803
+  },
+  "ItemDesc": {
+   "Hash": -816635168,
+   "Hash64": 12704541458651987339
+  },
+  "ItemBGDesc": {
+   "Hash": 390107609,
+   "Hash64": 7047940088584340172
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/281040.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/281040.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/281040.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 281041,
+  "ItemMainType": "Virtual",
+  "ItemSubType": "Virtual",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemName": {
+   "Hash": 1591769855,
+   "Hash64": 17972366911658119450
+  },
+  "ItemDesc": {
+   "Hash": 749448773,
+   "Hash64": 1223508048720002047
+  },
+  "ItemBGDesc": {
+   "Hash": 1956191550,
+   "Hash64": 13846766944061256242
+  },
+  "ItemIconPath": "SpriteOutput/ItemIcon/281036.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/281036.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/281036.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268001,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268002,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268003,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268004,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268005,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268006,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268007,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268008,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268009,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268010,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268011,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268012,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268013,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268014,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268015,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268016,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268017,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268018,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268019,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268020,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268021,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268022,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268023,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268024,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268025,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268026,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268027,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268028,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268029,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268030,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268031,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268032,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268033,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268034,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268035,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268036,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268037,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268038,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268039,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268040,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268041,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268042,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268043,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268044,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268045,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268046,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268047,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268048,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268049,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268050,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268051,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268052,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268053,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268054,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268055,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268056,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268057,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268058,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268059,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268060,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268061,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268062,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268063,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268064,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268065,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268066,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "SuperRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268067,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "VeryRare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268068,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ },
+ {
+  "ID": 268070,
+  "ItemMainType": "Material",
+  "ItemSubType": "FateRinHougu",
+  "InventoryDisplayTag": 2,
+  "Rarity": "Rare",
+  "ItemIconPath": "SpriteOutput/ItemIcon/269001.png",
+  "ItemFigureIconPath": "SpriteOutput/ItemFigures/269001.png",
+  "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/269001.png",
+  "ItemAvatarIconPath": "",
+  "PileLimit": 99999,
+  "CustomDataList": [],
+  "ReturnItemIDList": []
+ }
+]

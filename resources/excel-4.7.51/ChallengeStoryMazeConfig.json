@@ -1,0 +1,599 @@
+[
+ {
+  "ID": 20271,
+  "Name": {
+   "Hash": 1907018706,
+   "Hash64": 6085727558248650811
+  },
+  "GroupID": 2027,
+  "MapEntranceID": 3014003,
+  "MapEntranceID2": 3014003,
+  "Floor": 1,
+  "RewardID": 101401,
+  "DamageType1": [
+   "Physical",
+   "Quantum"
+  ],
+  "DamageType2": [
+   "Fire",
+   "Ice"
+  ],
+  "ChallengeTargetID": [
+   2001,
+   2002,
+   2003
+  ],
+  "StageNum": 2,
+  "MonsterID1": [],
+  "MonsterID2": [],
+  "MazeGroupID1": 6,
+  "ConfigList1": [
+   200001
+  ],
+  "NpcMonsterIDList1": [
+   4033010
+  ],
+  "EventIDList1": [
+   30325011
+  ],
+  "MazeGroupID2": 7,
+  "ConfigList2": [
+   200001
+  ],
+  "NpcMonsterIDList2": [
+   4063010
+  ],
+  "EventIDList2": [
+   30325012
+  ],
+  "MazeBuffID": 3031225
+ },
+ {
+  "ID": 20272,
+  "Name": {
+   "Hash": 1907018703,
+   "Hash64": 1190259785606469041
+  },
+  "GroupID": 2027,
+  "MapEntranceID": 3014003,
+  "MapEntranceID2": 3014003,
+  "PreChallengeMazeID": 20271,
+  "Floor": 2,
+  "RewardID": 101402,
+  "DamageType1": [
+   "Physical",
+   "Thunder"
+  ],
+  "DamageType2": [
+   "Wind",
+   "Quantum"
+  ],
+  "ChallengeTargetID": [
+   2001,
+   2002,
+   2003
+  ],
+  "StageNum": 2,
+  "MonsterID1": [],
+  "MonsterID2": [],
+  "MazeGroupID1": 6,
+  "ConfigList1": [
+   200001
+  ],
+  "NpcMonsterIDList1": [
+   4053010
+  ],
+  "EventIDList1": [
+   30325021
+  ],
+  "MazeGroupID2": 7,
+  "ConfigList2": [
+   200001
+  ],
+  "NpcMonsterIDList2": [
+   4033010
+  ],
+  "EventIDList2": [
+   30325022
+  ],
+  "MazeBuffID": 3031225
+ },
+ {
+  "ID": 20273,
+  "Name": {
+   "Hash": 1907018704,
+   "Hash64": 16540304039816629673
+  },
+  "GroupID": 2027,
+  "MapEntranceID": 3014003,
+  "MapEntranceID2": 3014003,
+  "PreChallengeMazeID": 20272,
+  "Floor": 3,
+  "RewardID": 101403,
+  "DamageType1": [
+   "Ice",
+   "Imaginary"
+  ],
+  "DamageType2": [
+   "Physical",
+   "Imaginary"
+  ],
+  "ChallengeTargetID": [
+   2001,
+   2002,
+   2003
+  ],
+  "StageNum": 2,
+  "MonsterID1": [],
+  "MonsterID2": [],
+  "MazeGroupID1": 6,
+  "ConfigList1": [
+   200001
+  ],
+  "NpcMonsterIDList1": [
+   8033010
+  ],
+  "EventIDList1": [
+   30325031
+  ],
+  "MazeGroupID2": 7,
+  "ConfigList2": [
+   200001
+  ],
+  "NpcMonsterIDList2": [
+   5013040
+  ],
+  "EventIDList2": [
+   30325032
+  ],
+  "MazeBuffID": 3031225
+ },
+ {
+  "ID": 20274,
+  "Name": {
+   "Hash": 1907018701,
+   "Hash64": 9842482322339694523
+  },
+  "GroupID": 2027,
+  "MapEntranceID": 3014003,
+  "MapEntranceID2": 3014003,
+  "PreChallengeMazeID": 20273,
+  "Floor": 4,
+  "RewardID": 101404,
+  "DamageType1": [
+   "Ice",
+   "Thunder"
+  ],
+  "DamageType2": [
+   "Fire",
+   "Imaginary"
+  ],
+  "ChallengeTargetID": [
+   2001,
+   2002,
+   2003
+  ],
+  "StageNum": 2,
+  "MonsterID1": [],
+  "MonsterID2": [],
+  "MazeGroupID1": 6,
+  "ConfigList1": [
+   200001
+  ],
+  "NpcMonsterIDList1": [
+   4034010
+  ],
+  "EventIDList1": [
+   30325041
+  ],
+  "MazeGroupID2": 7,
+  "ConfigList2": [
+   200001
+  ],
+  "NpcMonsterIDList2": [
+   5014020
+  ],
+  "EventIDList2": [
+   30325042
+  ],
+  "MazeBuffID": 3031225
+ },
+ {
+  "ID": 20281,
+  "Name": {
+   "Hash": -821864649,
+   "Hash64": 16377044774266982897
+  },
+  "GroupID": 2028,
+  "MapEntranceID": 3000301,
+  "MapEntranceID2": 3000301,
+  "Floor": 1,
+  "RewardID": 101401,
+  "DamageType1": [
+   "Physical",
+   "Ice"
+  ],
+  "DamageType2": [
+   "Fire",
+   "Wind"
+  ],
+  "ChallengeTargetID": [
+   2001,
+   2002,
+   2003
+  ],
+  "StageNum": 2,
+  "MonsterID1": [],
+  "MonsterID2": [],
+  "MazeGroupID1": 8,
+  "ConfigList1": [
+   200001
+  ],
+  "NpcMonsterIDList1": [
+   8003020
+  ],
+  "EventIDList1": [
+   30326011
+  ],
+  "MazeGroupID2": 9,
+  "ConfigList2": [
+   200001
+  ],
+  "NpcMonsterIDList2": [
+   5013010
+  ],
+  "EventIDList2": [
+   30326012
+  ],
+  "MazeBuffID": 3031220
+ },
+ {
+  "ID": 20282,
+  "Name": {
+   "Hash": -821864652,
+   "Hash64": 8339925452339636603
+  },
+  "GroupID": 2028,
+  "MapEntranceID": 3000301,
+  "MapEntranceID2": 3000301,
+  "PreChallengeMazeID": 20281,
+  "Floor": 2,
+  "RewardID": 101402,
+  "DamageType1": [
+   "Thunder",
+   "Imaginary"
+  ],
+  "DamageType2": [
+   "Wind",
+   "Quantum"
+  ],
+  "ChallengeTargetID": [
+   2001,
+   2002,
+   2003
+  ],
+  "StageNum": 2,
+  "MonsterID1": [],
+  "MonsterID2": [],
+  "MazeGroupID1": 8,
+  "ConfigList1": [
+   200001
+  ],
+  "NpcMonsterIDList1": [
+   3013010
+  ],
+  "EventIDList1": [
+   30326021
+  ],
+  "MazeGroupID2": 9,
+  "ConfigList2": [
+   200001
+  ],
+  "NpcMonsterIDList2": [
+   4033010
+  ],
+  "EventIDList2": [
+   30326022
+  ],
+  "MazeBuffID": 3031220
+ },
+ {
+  "ID": 20283,
+  "Name": {
+   "Hash": -821864651,
+   "Hash64": 1324020670228659708
+  },
+  "GroupID": 2028,
+  "MapEntranceID": 3000301,
+  "MapEntranceID2": 3000301,
+  "PreChallengeMazeID": 20282,
+  "Floor": 3,
+  "RewardID": 101403,
+  "DamageType1": [
+   "Ice",
+   "Thunder"
+  ],
+  "DamageType2": [
+   "Fire",
+   "Imaginary"
+  ],
+  "ChallengeTargetID": [
+   2001,
+   2002,
+   2003
+  ],
+  "StageNum": 2,
+  "MonsterID1": [],
+  "MonsterID2": [],
+  "MazeGroupID1": 8,
+  "ConfigList1": [
+   200001
+  ],
+  "NpcMonsterIDList1": [
+   4013010
+  ],
+  "EventIDList1": [
+   30326031
+  ],
+  "MazeGroupID2": 9,
+  "ConfigList2": [
+   200001
+  ],
+  "NpcMonsterIDList2": [
+   5013040
+  ],
+  "EventIDList2": [
+   30326032
+  ],
+  "MazeBuffID": 3031220
+ },
+ {
+  "ID": 20284,
+  "Name": {
+   "Hash": -821864654,
+   "Hash64": 8710037609897390300
+  },
+  "GroupID": 2028,
+  "MapEntranceID": 3000301,
+  "MapEntranceID2": 3000301,
+  "PreChallengeMazeID": 20283,
+  "Floor": 4,
+  "RewardID": 101404,
+  "DamageType1": [
+   "Physical",
+   "Thunder"
+  ],
+  "DamageType2": [
+   "Fire",
+   "Quantum"
+  ],
+  "ChallengeTargetID": [
+   2001,
+   2002,
+   2003
+  ],
+  "StageNum": 2,
+  "MonsterID1": [],
+  "MonsterID2": [],
+  "MazeGroupID1": 8,
+  "ConfigList1": [
+   200001
+  ],
+  "NpcMonsterIDList1": [
+   1004020
+  ],
+  "EventIDList1": [
+   30326041
+  ],
+  "MazeGroupID2": 9,
+  "ConfigList2": [
+   200001
+  ],
+  "NpcMonsterIDList2": [
+   1004010
+  ],
+  "EventIDList2": [
+   30326042
+  ],
+  "MazeBuffID": 3031220
+ },
+ {
+  "ID": 20291,
+  "Name": {
+   "Hash": 744219292,
+   "Hash64": 17280014865113888401
+  },
+  "GroupID": 2029,
+  "MapEntranceID": 3014802,
+  "MapEntranceID2": 3014802,
+  "Floor": 1,
+  "RewardID": 101401,
+  "DamageType1": [
+   "Physical",
+   "Fire"
+  ],
+  "DamageType2": [
+   "Ice",
+   "Quantum"
+  ],
+  "ChallengeTargetID": [
+   2001,
+   2002,
+   2003
+  ],
+  "StageNum": 2,
+  "MonsterID1": [],
+  "MonsterID2": [],
+  "MazeGroupID1": 5,
+  "ConfigList1": [
+   200001
+  ],
+  "NpcMonsterIDList1": [
+   5013010
+  ],
+  "EventIDList1": [
+   30327011
+  ],
+  "MazeGroupID2": 6,
+  "ConfigList2": [
+   200001
+  ],
+  "NpcMonsterIDList2": [
+   1003010
+  ],
+  "EventIDList2": [
+   30327012
+  ],
+  "MazeBuffID": 3031210
+ },
+ {
+  "ID": 20292,
+  "Name": {
+   "Hash": 744219289,
+   "Hash64": 12523176073607122119
+  },
+  "GroupID": 2029,
+  "MapEntranceID": 3014802,
+  "MapEntranceID2": 3014802,
+  "PreChallengeMazeID": 20291,
+  "Floor": 2,
+  "RewardID": 101402,
+  "DamageType1": [
+   "Quantum",
+   "Imaginary"
+  ],
+  "DamageType2": [
+   "Fire",
+   "Ice"
+  ],
+  "ChallengeTargetID": [
+   2001,
+   2002,
+   2003
+  ],
+  "StageNum": 2,
+  "MonsterID1": [],
+  "MonsterID2": [],
+  "MazeGroupID1": 5,
+  "ConfigList1": [
+   200001
+  ],
+  "NpcMonsterIDList1": [
+   4023020
+  ],
+  "EventIDList1": [
+   30327021
+  ],
+  "MazeGroupID2": 6,
+  "ConfigList2": [
+   200001
+  ],
+  "NpcMonsterIDList2": [
+   4063010
+  ],
+  "EventIDList2": [
+   30327022
+  ],
+  "MazeBuffID": 3031210
+ },
+ {
+  "ID": 20293,
+  "Name": {
+   "Hash": 744219290,
+   "Hash64": 56356620474620838
+  },
+  "GroupID": 2029,
+  "MapEntranceID": 3014802,
+  "MapEntranceID2": 3014802,
+  "PreChallengeMazeID": 20292,
+  "Floor": 3,
+  "RewardID": 101403,
+  "DamageType1": [
+   "Physical",
+   "Fire"
+  ],
+  "DamageType2": [
+   "Ice",
+   "Quantum"
+  ],
+  "ChallengeTargetID": [
+   2001,
+   2002,
+   2003
+  ],
+  "StageNum": 2,
+  "MonsterID1": [],
+  "MonsterID2": [],
+  "MazeGroupID1": 5,
+  "ConfigList1": [
+   200001
+  ],
+  "NpcMonsterIDList1": [
+   4053010
+  ],
+  "EventIDList1": [
+   30327031
+  ],
+  "MazeGroupID2": 6,
+  "ConfigList2": [
+   200001
+  ],
+  "NpcMonsterIDList2": [
+   8003020
+  ],
+  "EventIDList2": [
+   30327032
+  ],
+  "MazeBuffID": 3031210
+ },
+ {
+  "ID": 20294,
+  "Name": {
+   "Hash": 744219287,
+   "Hash64": 11232892248715096802
+  },
+  "GroupID": 2029,
+  "MapEntranceID": 3014802,
+  "MapEntranceID2": 3014802,
+  "PreChallengeMazeID": 20293,
+  "Floor": 4,
+  "RewardID": 101404,
+  "DamageType1": [
+   "Physical",
+   "Fire"
+  ],
+  "DamageType2": [
+   "Ice",
+   "Quantum"
+  ],
+  "ChallengeTargetID": [
+   2001,
+   2002,
+   2003
+  ],
+  "StageNum": 2,
+  "MonsterID1": [],
+  "MonsterID2": [],
+  "MazeGroupID1": 5,
+  "ConfigList1": [
+   200001
+  ],
+  "NpcMonsterIDList1": [
+   1004030
+  ],
+  "EventIDList1": [
+   30327041
+  ],
+  "MazeGroupID2": 6,
+  "ConfigList2": [
+   200001
+  ],
+  "NpcMonsterIDList2": [
+   8024011
+  ],
+  "EventIDList2": [
+   30327042
+  ],
+  "MazeBuffID": 3031210
+ }
+]

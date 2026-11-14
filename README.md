@@ -1,8 +1,8 @@
 # CapySR
 
-A server reimplementation written in C++ for a certain anime game with star and rails. Targets the `4.7 beta v4` (`4.6.54`, usually the latest beta).
+A server reimplementation written in C++ for a certain anime game with star and rails. Targets the `4.8 beta v1` (`4.7.51`, usually the latest one).
 
-![Screenshot](aha.png)
+![Screenshot](astra.png)
 
 ## Feature progress
 
@@ -22,10 +22,10 @@ A server reimplementation written in C++ for a certain anime game with star and 
 | Shop | 🟡 | Buying works but roll shop is missing |
 | Friend system | 🟡 | Applying/deleting missing |
 | Quest | 🔴 | Never planned to implement soon |
-| Characters and gear | 🟡 | Built in the launcher, in-game leveling/promotion/eidolons/upgrades missing |
+| Characters and gear | 🟡 | |
 | Mail | 🔴 |  |
 | Items | 🔴 |  |
-| Currency Wars | 🔴 | Not planned for implementation soon |
+| Currency Wars | 🟡 | |
 | Achievements | 🔴 | |
 
 ## Prebuilt
@@ -49,7 +49,7 @@ Then find the outputs at `build\bin\` (`capysr.exe` and `CapyLauncher.exe`).
 
 ## Running it
 
-Supports both `CN` and `OS` client. You can get the latest client here: [CN](https://gofile.io/d/cZx9oACJ) or [OS](https://gofile.io/d/JNCX1jwh). Recommends you use 7z to extract.
+Supports both `CN` and `OS` client. You can get the latest client here: ~~[CN](https://gofile.io/d/cZx9oACJ)~~ or [OS](https://gofile.io/d/Cfaj1N1f). Recommends you use 7z to extract.
 
 ### With CapyLauncher
 

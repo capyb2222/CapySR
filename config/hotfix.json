@@ -102,5 +102,21 @@
         "ifix_version": "0",
         "lua_url": "https://autopatchos.starrails.com/lua/BetaLive/output_16927297_c46b951e256b_0abc31ea529d71",
         "lua_version": ""
+    },
+    "CNBETAWin4.7.51": {
+        "asset_bundle_url": "https://autopatchcn.bhsr.com/asb/BetaLive/output_17100438_7492adb59c20_f6bba0db9a859d",
+        "ex_resource_url": "https://autopatchcn.bhsr.com/design_data/BetaLive/output_17128507_3d20951b6e6e_d7730083273fe8",
+        "ifix_url": "https://autopatchcn.bhsr.com/ifix/BetaLive/output_17102685_d829cc7a3a68_bd5dbaa5ce3211",
+        "ifix_version": "17102685",
+        "lua_url": "https://autopatchcn.bhsr.com/lua/BetaLive/output_17099231_7f29317fb878_be37ccb5f3bbf6",
+        "lua_version": ""
+    },
+    "OSBETAWin4.7.51": {
+        "asset_bundle_url": "https://autopatchos.starrails.com/asb/BetaLive/output_17100438_7492adb59c20_603efdb7d3ab04",
+        "ex_resource_url": "https://autopatchos.starrails.com/design_data/BetaLive/output_17128507_3d20951b6e6e_97ddbb06f4034e",
+        "ifix_url": "https://autopatchos.starrails.com/ifix/BetaLive/output_17102685_d829cc7a3a68_24b26c4cab34f0",
+        "ifix_version": "17102685",
+        "lua_url": "https://autopatchos.starrails.com/lua/BetaLive/output_17099231_7f29317fb878_0101e96c57f397",
+        "lua_version": ""
     }
 }

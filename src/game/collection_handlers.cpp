@@ -103,7 +103,7 @@ void onGetNpcMessageGroup(net::Session& session, const proto::GetNpcMessageGroup
     proto::GetNpcMessageGroupScRsp rsp;
     rsp.retcode = 0;
     auto refreshed = static_cast<int64_t>(util::nowSec());
-    for (uint32_t contact : req.BJIPBBFIBPD) {
+    for (uint32_t contact : req.contact_id_list) {
         const std::vector<data::MessageGroupInfo>* groups = tables.messageGroups(contact);
         if (groups == nullptr) continue;
         for (const data::MessageGroupInfo& info : *groups) {

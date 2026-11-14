@@ -1,0 +1,80 @@
+[
+ {
+  "ID": 102007,
+  "Desc": {
+   "Hash": -1566508670,
+   "Hash64": 11336896627049444142
+  },
+  "SwitchDesc": {
+   "Hash": 1669447514,
+   "Hash64": 2470243545762576049
+  },
+  "SimpleDesc": {
+   "Hash": 930133396,
+   "Hash64": 3278390833876914989
+  },
+  "IsOCEffective": true,
+  "JsonPath": "Config/Level/GridFight/petpal/GridFightPetPalEff102007.json",
+  "EffectParamList": []
+ },
+ {
+  "ID": 110004,
+  "Desc": {
+   "Hash": -2050863498,
+   "Hash64": 12723031620428277245
+  },
+  "SwitchDesc": {
+   "Hash": -704497070,
+   "Hash64": 12809150184423432975
+  },
+  "SimpleDesc": {
+   "Hash": -990889316,
+   "Hash64": 6292823299040651809
+  },
+  "IsOCEffective": true,
+  "JsonPath": "Config/Level/GridFight/petpal/GridFightPetPalEff110004.json",
+  "EffectParamList": []
+ },
+ {
+  "ID": 112007,
+  "Desc": {
+   "Hash": -484779491,
+   "Hash64": 12997601311693399898
+  },
+  "SwitchDesc": {
+   "Hash": -301212609,
+   "Hash64": 13437873148247153569
+  },
+  "SimpleDesc": {
+   "Hash": -1394173777,
+   "Hash64": 8291547056572378372
+  },
+  "JsonPath": "Config/Level/GridFight/petpal/GridFightPetPalEff112007.json",
+  "EffectParamList": [
+   {
+    "Value": 1004
+   }
+  ]
+ },
+ {
+  "ID": 112008,
+  "Desc": {
+   "Hash": 274735396,
+   "Hash64": 13041010654303226831
+  },
+  "SwitchDesc": {
+   "Hash": 908640972,
+   "Hash64": 7891475325405634108
+  },
+  "SimpleDesc": {
+   "Hash": 1334709578,
+   "Hash64": 12146959713778594375
+  },
+  "JsonPath": "Config/Level/GridFight/petpal/GridFightPetPalEff112008.json",
+  "EffectParamList": [
+   {
+    "Value": 1005
+   }
+  ]
+ }
+]

@@ -1,0 +1,110 @@
+[
+ {
+  "ID": 20271,
+  "TurnLimit": 5,
+  "BattleTargetID": [
+   2001,
+   2002
+  ],
+  "ClearScore": 30000
+ },
+ {
+  "ID": 20272,
+  "TurnLimit": 5,
+  "BattleTargetID": [
+   2001,
+   2002
+  ],
+  "ClearScore": 30000
+ },
+ {
+  "ID": 20273,
+  "TurnLimit": 4,
+  "BattleTargetID": [
+   2001,
+   2002
+  ],
+  "ClearScore": 30000
+ },
+ {
+  "ID": 20274,
+  "TurnLimit": 4,
+  "BattleTargetID": [
+   2001,
+   2002
+  ],
+  "ClearScore": 30000
+ },
+ {
+  "ID": 20281,
+  "TurnLimit": 5,
+  "BattleTargetID": [
+   2001,
+   2002
+  ],
+  "ClearScore": 30000
+ },
+ {
+  "ID": 20282,
+  "TurnLimit": 5,
+  "BattleTargetID": [
+   2001,
+   2002
+  ],
+  "ClearScore": 30000
+ },
+ {
+  "ID": 20283,
+  "TurnLimit": 4,
+  "BattleTargetID": [
+   2001,
+   2002
+  ],
+  "ClearScore": 30000
+ },
+ {
+  "ID": 20284,
+  "TurnLimit": 4,
+  "BattleTargetID": [
+   2001,
+   2002
+  ],
+  "ClearScore": 30000
+ },
+ {
+  "ID": 20291,
+  "TurnLimit": 5,
+  "BattleTargetID": [
+   2001,
+   2002
+  ],
+  "ClearScore": 30000
+ },
+ {
+  "ID": 20292,
+  "TurnLimit": 5,
+  "BattleTargetID": [
+   2001,
+   2002
+  ],
+  "ClearScore": 30000
+ },
+ {
+  "ID": 20293,
+  "TurnLimit": 4,
+  "BattleTargetID": [
+   2001,
+   2002
+  ],
+  "ClearScore": 30000
+ },
+ {
+  "ID": 20294,
+  "TurnLimit": 4,
+  "BattleTargetID": [
+   2001,
+   2002
+  ],
+  "ClearScore": 30000
+ }
+]

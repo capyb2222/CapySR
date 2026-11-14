@@ -1,0 +1,225 @@
+[
+ {
+  "PlaneID": 20581,
+  "PlaneType": "Maze",
+  "SubType": 1,
+  "MazePoolType": 1,
+  "WorldID": 602,
+  "PlaneName": {
+   "Hash": 1210219234,
+   "Hash64": 254343709775969771
+  },
+  "StartFloorID": 20581001,
+  "FloorIDList": [
+   20581001
+  ]
+ },
+ {
+  "PlaneID": 30148,
+  "PlaneType": "Challenge",
+  "SubType": 1,
+  "MazePoolType": 2,
+  "WorldID": 999,
+  "PlaneName": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "StartFloorID": 30148001,
+  "FloorIDList": [
+   30148001,
+   30148002
+  ]
+ },
+ {
+  "PlaneID": 40581,
+  "PlaneType": "Raid",
+  "SubType": 1,
+  "MazePoolType": 1,
+  "WorldID": 100,
+  "PlaneName": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "StartFloorID": 40581002,
+  "FloorIDList": [
+   40581001,
+   40581002
+  ]
+ },
+ {
+  "PlaneID": 40445,
+  "PlaneType": "Raid",
+  "SubType": 1,
+  "MazePoolType": 1,
+  "WorldID": 101,
+  "PlaneName": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "StartFloorID": 40445001,
+  "FloorIDList": [
+   40445001
+  ]
+ },
+ {
+  "PlaneID": 40446,
+  "PlaneType": "Raid",
+  "SubType": 1,
+  "MazePoolType": 1,
+  "WorldID": 101,
+  "PlaneName": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "StartFloorID": 40446001,
+  "FloorIDList": [
+   40446001,
+   40446002
+  ]
+ },
+ {
+  "PlaneID": 40443,
+  "PlaneType": "Raid",
+  "SubType": 1,
+  "MazePoolType": 1,
+  "WorldID": 101,
+  "PlaneName": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "StartFloorID": 40443001,
+  "FloorIDList": [
+   40443001
+  ]
+ },
+ {
+  "PlaneID": 40444,
+  "PlaneType": "Raid",
+  "SubType": 1,
+  "MazePoolType": 1,
+  "WorldID": 101,
+  "PlaneName": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "StartFloorID": 40444001,
+  "FloorIDList": [
+   40444001
+  ]
+ },
+ {
+  "PlaneID": 40447,
+  "PlaneType": "Raid",
+  "SubType": 1,
+  "MazePoolType": 1,
+  "WorldID": 401,
+  "PlaneName": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "StartFloorID": 40447001,
+  "FloorIDList": [
+   40447001,
+   40447002,
+   40447003,
+   40447004,
+   40447005
+  ]
+ },
+ {
+  "PlaneID": 40448,
+  "PlaneType": "Raid",
+  "SubType": 1,
+  "MazePoolType": 1,
+  "WorldID": 401,
+  "PlaneName": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "StartFloorID": 40448001,
+  "FloorIDList": [
+   40448001,
+   40448002,
+   40448003
+  ]
+ },
+ {
+  "PlaneID": 40449,
+  "PlaneType": "Raid",
+  "SubType": 1,
+  "MazePoolType": 1,
+  "WorldID": 401,
+  "PlaneName": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "StartFloorID": 40449001,
+  "FloorIDList": [
+   40449001,
+   40449002,
+   40449003,
+   40449004
+  ]
+ },
+ {
+  "PlaneID": 40541,
+  "PlaneType": "Raid",
+  "SubType": 1,
+  "MazePoolType": 1,
+  "WorldID": 401,
+  "PlaneName": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "StartFloorID": 40541002,
+  "FloorIDList": [
+   40541001,
+   40541002
+  ]
+ },
+ {
+  "PlaneID": 40544,
+  "PlaneType": "Raid",
+  "SubType": 1,
+  "MazePoolType": 1,
+  "WorldID": 601,
+  "PlaneName": {
+   "Hash": -1471616229,
+   "Hash64": 10048597273717323701
+  },
+  "StartFloorID": 40544001,
+  "FloorIDList": [
+   40544001
+  ]
+ },
+ {
+  "PlaneID": 40542,
+  "PlaneType": "Raid",
+  "SubType": 1,
+  "MazePoolType": 1,
+  "WorldID": 601,
+  "PlaneName": {
+   "Hash": -1471616223,
+   "Hash64": 8540299179773274133
+  },
+  "StartFloorID": 40542001,
+  "FloorIDList": [
+   40542001
+  ]
+ },
+ {
+  "PlaneID": 40543,
+  "PlaneType": "Raid",
+  "SubType": 1,
+  "MazePoolType": 1,
+  "WorldID": 601,
+  "PlaneName": {
+   "Hash": -1471616222,
+   "Hash64": 5872887832195473894
+  },
+  "StartFloorID": 40543001,
+  "FloorIDList": [
+   40543001
+  ]
+ }
+]

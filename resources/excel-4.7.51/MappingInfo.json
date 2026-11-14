@@ -1,0 +1,1276 @@
+[
+ {
+  "ID": 1217,
+  "Type": "FARM_ENTRANCE",
+  "FarmType": "RELIC",
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1951052525,
+   "Hash64": 9195419661103873313
+  },
+  "Desc": {
+   "Hash": 489127753,
+   "Hash64": 15909994179064652574
+  },
+  "ShowMonsterList": [
+   8033020,
+   8032040
+  ],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 1217,
+  "WorldLevel": 1,
+  "Type": "FARM_ENTRANCE",
+  "FarmType": "RELIC",
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1951052524,
+   "Hash64": 11064325285586745651
+  },
+  "Desc": {
+   "Hash": 489127754,
+   "Hash64": 17378386017925714129
+  },
+  "ShowMonsterList": [
+   8033020,
+   8032040
+  ],
+  "DisplayItemList": [
+   {
+    "ItemID": 22,
+    "ItemNum": 200
+   },
+   {
+    "ItemID": 2
+   },
+   {
+    "ItemID": 81331
+   },
+   {
+    "ItemID": 81341
+   },
+   {
+    "ItemID": 81332
+   },
+   {
+    "ItemID": 81342
+   },
+   {
+    "ItemID": 81333
+   },
+   {
+    "ItemID": 81343
+   }
+  ]
+ },
+ {
+  "ID": 1217,
+  "WorldLevel": 2,
+  "Type": "FARM_ENTRANCE",
+  "FarmType": "RELIC",
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1951052527,
+   "Hash64": 4150970365696522236
+  },
+  "Desc": {
+   "Hash": 489127751,
+   "Hash64": 13319652523270422374
+  },
+  "ShowMonsterList": [
+   8033020,
+   8032040
+  ],
+  "DisplayItemList": [
+   {
+    "ItemID": 22,
+    "ItemNum": 200
+   },
+   {
+    "ItemID": 2
+   },
+   {
+    "ItemID": 81331
+   },
+   {
+    "ItemID": 81341
+   },
+   {
+    "ItemID": 81332
+   },
+   {
+    "ItemID": 81342
+   },
+   {
+    "ItemID": 81333
+   },
+   {
+    "ItemID": 81343
+   }
+  ]
+ },
+ {
+  "ID": 1217,
+  "WorldLevel": 3,
+  "Type": "FARM_ENTRANCE",
+  "FarmType": "RELIC",
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1951052526,
+   "Hash64": 3011298583781167489
+  },
+  "Desc": {
+   "Hash": 489127752,
+   "Hash64": 7703833410531401098
+  },
+  "ShowMonsterList": [
+   8033020,
+   8032040
+  ],
+  "DisplayItemList": [
+   {
+    "ItemID": 22,
+    "ItemNum": 200
+   },
+   {
+    "ItemID": 2
+   },
+   {
+    "ItemID": 81332
+   },
+   {
+    "ItemID": 81342
+   },
+   {
+    "ItemID": 81333
+   },
+   {
+    "ItemID": 81343
+   },
+   {
+    "ItemID": 81334
+   },
+   {
+    "ItemID": 81344
+   }
+  ]
+ },
+ {
+  "ID": 1217,
+  "WorldLevel": 4,
+  "Type": "FARM_ENTRANCE",
+  "FarmType": "RELIC",
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1951052529,
+   "Hash64": 11285964293367330811
+  },
+  "Desc": {
+   "Hash": 489127757,
+   "Hash64": 13393652183947209538
+  },
+  "ShowMonsterList": [
+   8033020,
+   8032040
+  ],
+  "DisplayItemList": [
+   {
+    "ItemID": 22,
+    "ItemNum": 200
+   },
+   {
+    "ItemID": 2
+   },
+   {
+    "ItemID": 81332
+   },
+   {
+    "ItemID": 81342
+   },
+   {
+    "ItemID": 81333
+   },
+   {
+    "ItemID": 81343
+   },
+   {
+    "ItemID": 81334
+   },
+   {
+    "ItemID": 81344
+   }
+  ]
+ },
+ {
+  "ID": 1217,
+  "WorldLevel": 5,
+  "Type": "FARM_ENTRANCE",
+  "FarmType": "RELIC",
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1951052528,
+   "Hash64": 13789142158911965453
+  },
+  "Desc": {
+   "Hash": 489127758,
+   "Hash64": 18078721151521248813
+  },
+  "ShowMonsterList": [
+   8033020,
+   8032040
+  ],
+  "DisplayItemList": [
+   {
+    "ItemID": 22,
+    "ItemNum": 200
+   },
+   {
+    "ItemID": 2
+   },
+   {
+    "ItemID": 81332
+   },
+   {
+    "ItemID": 81342
+   },
+   {
+    "ItemID": 81333
+   },
+   {
+    "ItemID": 81343
+   },
+   {
+    "ItemID": 81334
+   },
+   {
+    "ItemID": 81344
+   }
+  ]
+ },
+ {
+  "ID": 1217,
+  "WorldLevel": 6,
+  "Type": "FARM_ENTRANCE",
+  "FarmType": "RELIC",
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1951052531,
+   "Hash64": 15944557909238096043
+  },
+  "Desc": {
+   "Hash": 489127755,
+   "Hash64": 9110426956070274058
+  },
+  "ShowMonsterList": [
+   8033020,
+   8032040
+  ],
+  "DisplayItemList": [
+   {
+    "ItemID": 22,
+    "ItemNum": 200
+   },
+   {
+    "ItemID": 2
+   },
+   {
+    "ItemID": 81333
+   },
+   {
+    "ItemID": 81343
+   },
+   {
+    "ItemID": 81334
+   },
+   {
+    "ItemID": 81344
+   }
+  ]
+ },
+ {
+  "ID": 1310,
+  "Type": "FARM_ENTRANCE",
+  "FarmType": "COCOON2",
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1951051731,
+   "Hash64": 14963388477965438148
+  },
+  "Desc": {
+   "Hash": 489128811,
+   "Hash64": 9657992593766549250
+  },
+  "ShowMonsterList": [
+   5035012
+  ],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 1310,
+  "WorldLevel": 1,
+  "Type": "FARM_ENTRANCE",
+  "FarmType": "COCOON2",
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1951051730,
+   "Hash64": 1856263997397266570
+  },
+  "Desc": {
+   "Hash": 489128812,
+   "Hash64": 9257419051653267538
+  },
+  "ShowMonsterList": [
+   5035012
+  ],
+  "DisplayItemList": [
+   {
+    "ItemID": 22,
+    "ItemNum": 150
+   },
+   {
+    "ItemID": 2
+   },
+   {
+    "ItemID": 81282
+   },
+   {
+    "ItemID": 81292
+   },
+   {
+    "ItemID": 81283
+   },
+   {
+    "ItemID": 81293
+   },
+   {
+    "ItemID": 21050
+   },
+   {
+    "ItemID": 21035
+   },
+   {
+    "ItemID": 21041
+   },
+   {
+    "ItemID": 21039
+   },
+   {
+    "ItemID": 21037
+   },
+   {
+    "ItemID": 21036
+   },
+   {
+    "ItemID": 21038
+   },
+   {
+    "ItemID": 21040
+   },
+   {
+    "ItemID": 21064
+   },
+   {
+    "ItemID": 110510
+   },
+   {
+    "ItemID": 261
+   }
+  ]
+ },
+ {
+  "ID": 1310,
+  "WorldLevel": 2,
+  "Type": "FARM_ENTRANCE",
+  "FarmType": "COCOON2",
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1951051729,
+   "Hash64": 14153603479067601812
+  },
+  "Desc": {
+   "Hash": 489128813,
+   "Hash64": 452764372012045742
+  },
+  "ShowMonsterList": [
+   5035012
+  ],
+  "DisplayItemList": [
+   {
+    "ItemID": 22,
+    "ItemNum": 150
+   },
+   {
+    "ItemID": 2
+   },
+   {
+    "ItemID": 81282
+   },
+   {
+    "ItemID": 81292
+   },
+   {
+    "ItemID": 81283
+   },
+   {
+    "ItemID": 81293
+   },
+   {
+    "ItemID": 21050
+   },
+   {
+    "ItemID": 21035
+   },
+   {
+    "ItemID": 21041
+   },
+   {
+    "ItemID": 21039
+   },
+   {
+    "ItemID": 21037
+   },
+   {
+    "ItemID": 21036
+   },
+   {
+    "ItemID": 21038
+   },
+   {
+    "ItemID": 21040
+   },
+   {
+    "ItemID": 21064
+   },
+   {
+    "ItemID": 110510
+   },
+   {
+    "ItemID": 261
+   }
+  ]
+ },
+ {
+  "ID": 1310,
+  "WorldLevel": 3,
+  "Type": "FARM_ENTRANCE",
+  "FarmType": "COCOON2",
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1951051728,
+   "Hash64": 590831798939574197
+  },
+  "Desc": {
+   "Hash": 489128814,
+   "Hash64": 16711163178256087769
+  },
+  "ShowMonsterList": [
+   5035012
+  ],
+  "DisplayItemList": [
+   {
+    "ItemID": 22,
+    "ItemNum": 150
+   },
+   {
+    "ItemID": 2
+   },
+   {
+    "ItemID": 81282
+   },
+   {
+    "ItemID": 81292
+   },
+   {
+    "ItemID": 81283
+   },
+   {
+    "ItemID": 81293
+   },
+   {
+    "ItemID": 81284
+   },
+   {
+    "ItemID": 81294
+   },
+   {
+    "ItemID": 21050
+   },
+   {
+    "ItemID": 21035
+   },
+   {
+    "ItemID": 21041
+   },
+   {
+    "ItemID": 21039
+   },
+   {
+    "ItemID": 21037
+   },
+   {
+    "ItemID": 21036
+   },
+   {
+    "ItemID": 21038
+   },
+   {
+    "ItemID": 21040
+   },
+   {
+    "ItemID": 21064
+   },
+   {
+    "ItemID": 110510
+   },
+   {
+    "ItemID": 261
+   }
+  ]
+ },
+ {
+  "ID": 1310,
+  "WorldLevel": 4,
+  "Type": "FARM_ENTRANCE",
+  "FarmType": "COCOON2",
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1951051727,
+   "Hash64": 9853951845846921483
+  },
+  "Desc": {
+   "Hash": 489128807,
+   "Hash64": 18003948920781875429
+  },
+  "ShowMonsterList": [
+   5035012
+  ],
+  "DisplayItemList": [
+   {
+    "ItemID": 22,
+    "ItemNum": 150
+   },
+   {
+    "ItemID": 2
+   },
+   {
+    "ItemID": 81282
+   },
+   {
+    "ItemID": 81292
+   },
+   {
+    "ItemID": 81283
+   },
+   {
+    "ItemID": 81293
+   },
+   {
+    "ItemID": 81284
+   },
+   {
+    "ItemID": 81294
+   },
+   {
+    "ItemID": 21050
+   },
+   {
+    "ItemID": 21035
+   },
+   {
+    "ItemID": 21041
+   },
+   {
+    "ItemID": 21039
+   },
+   {
+    "ItemID": 21037
+   },
+   {
+    "ItemID": 21036
+   },
+   {
+    "ItemID": 21038
+   },
+   {
+    "ItemID": 21040
+   },
+   {
+    "ItemID": 21064
+   },
+   {
+    "ItemID": 110510
+   },
+   {
+    "ItemID": 261
+   }
+  ]
+ },
+ {
+  "ID": 1310,
+  "WorldLevel": 5,
+  "Type": "FARM_ENTRANCE",
+  "FarmType": "COCOON2",
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1951051726,
+   "Hash64": 1289462893898875085
+  },
+  "Desc": {
+   "Hash": 489128808,
+   "Hash64": 1763506185693008791
+  },
+  "ShowMonsterList": [
+   5035012
+  ],
+  "DisplayItemList": [
+   {
+    "ItemID": 22,
+    "ItemNum": 150
+   },
+   {
+    "ItemID": 2
+   },
+   {
+    "ItemID": 81282
+   },
+   {
+    "ItemID": 81292
+   },
+   {
+    "ItemID": 81283
+   },
+   {
+    "ItemID": 81293
+   },
+   {
+    "ItemID": 81284
+   },
+   {
+    "ItemID": 81294
+   },
+   {
+    "ItemID": 21050
+   },
+   {
+    "ItemID": 21035
+   },
+   {
+    "ItemID": 21041
+   },
+   {
+    "ItemID": 21039
+   },
+   {
+    "ItemID": 21037
+   },
+   {
+    "ItemID": 21036
+   },
+   {
+    "ItemID": 21038
+   },
+   {
+    "ItemID": 21040
+   },
+   {
+    "ItemID": 21064
+   },
+   {
+    "ItemID": 110510
+   },
+   {
+    "ItemID": 261
+   }
+  ]
+ },
+ {
+  "ID": 1310,
+  "WorldLevel": 6,
+  "Type": "FARM_ENTRANCE",
+  "FarmType": "COCOON2",
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1951051725,
+   "Hash64": 4156578483601680854
+  },
+  "Desc": {
+   "Hash": 489128809,
+   "Hash64": 8577324900503760126
+  },
+  "ShowMonsterList": [
+   5035012
+  ],
+  "DisplayItemList": [
+   {
+    "ItemID": 22,
+    "ItemNum": 150
+   },
+   {
+    "ItemID": 2
+   },
+   {
+    "ItemID": 81282
+   },
+   {
+    "ItemID": 81292
+   },
+   {
+    "ItemID": 81283
+   },
+   {
+    "ItemID": 81293
+   },
+   {
+    "ItemID": 81284
+   },
+   {
+    "ItemID": 81294
+   },
+   {
+    "ItemID": 21050
+   },
+   {
+    "ItemID": 21035
+   },
+   {
+    "ItemID": 21041
+   },
+   {
+    "ItemID": 21039
+   },
+   {
+    "ItemID": 21037
+   },
+   {
+    "ItemID": 21036
+   },
+   {
+    "ItemID": 21038
+   },
+   {
+    "ItemID": 21040
+   },
+   {
+    "ItemID": 21064
+   },
+   {
+    "ItemID": 110510
+   },
+   {
+    "ItemID": 261
+   }
+  ]
+ },
+ {
+  "ID": 2561,
+  "Type": "REWARD_COLLECTION_GOLDEN_CHENLING",
+  "Name": {
+   "Hash": 311878152,
+   "Hash64": 5330691541711274210
+  },
+  "Desc": {
+   "Hash": -653986370,
+   "Hash64": 5736036242520786795
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2562,
+  "Type": "REWARD_COLLECTION_GOLDEN_CHENLING",
+  "Name": {
+   "Hash": 311877989,
+   "Hash64": 1741122769404191733
+  },
+  "Desc": {
+   "Hash": -653986533,
+   "Hash64": 6811363336698272060
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2563,
+  "Type": "REWARD_COLLECTION_GOLDEN_CHENLING",
+  "Name": {
+   "Hash": 311878086,
+   "Hash64": 13340522476744241350
+  },
+  "Desc": {
+   "Hash": -653986436,
+   "Hash64": 10148287869764752531
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2574,
+  "Type": "ACTIVITY_ENTRANCE",
+  "Name": {
+   "Hash": 1615839838,
+   "Hash64": 10186538406252529144
+  },
+  "Desc": {
+   "Hash": 649975580,
+   "Hash64": 14213423096636593135
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2585,
+  "Type": "PET_PARK",
+  "Name": {
+   "Hash": -1812207710,
+   "Hash64": 1902451084023833597
+  },
+  "Desc": {
+   "Hash": -371661236,
+   "Hash64": 11802533020266466776
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2586,
+  "Name": {
+   "Hash": -1812207873,
+   "Hash64": 1092989929487862676
+  },
+  "Desc": {
+   "Hash": -371661399,
+   "Hash64": 9604736010197320741
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2587,
+  "Type": "ACTIVITY_ENTRANCE",
+  "Name": {
+   "Hash": -1812207776,
+   "Hash64": 14440499569186817649
+  },
+  "Desc": {
+   "Hash": -371661302,
+   "Hash64": 9859734135595298890
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2588,
+  "Type": "REWARD_COLLECTION_GOLDEN_CHENLING",
+  "Name": {
+   "Hash": -1812207939,
+   "Hash64": 748271825114983369
+  },
+  "Desc": {
+   "Hash": -371661729,
+   "Hash64": 10222855397122178957
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2589,
+  "Type": "ACTIVITY_ENTRANCE",
+  "Name": {
+   "Hash": -1812207842,
+   "Hash64": 6243564578063331149
+  },
+  "Desc": {
+   "Hash": -371661632,
+   "Hash64": 341920005843442436
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2590,
+  "Type": "ACTIVITY_ENTRANCE",
+  "Name": {
+   "Hash": -508245760,
+   "Hash64": 18090135990543858345
+  },
+  "Desc": {
+   "Hash": 932300450,
+   "Hash64": 7017671165849591240
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 1055107,
+  "Name": {
+   "Hash": 132748813,
+   "Hash64": 9597132927272994630
+  },
+  "Desc": {
+   "Hash": -1517360917,
+   "Hash64": 16534752819923207457
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2056100,
+  "Name": {
+   "Hash": 280522714,
+   "Hash64": 11574284493691901351
+  },
+  "Desc": {
+   "Hash": 467450424,
+   "Hash64": 4824368851948383920
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2056101,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": 1866809631,
+   "Hash64": 7797234876283072504
+  },
+  "Desc": {
+   "Hash": 2053737341,
+   "Hash64": 4275302739931851422
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2056102,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": 562847716,
+   "Hash64": 923868208336540708
+  },
+  "Desc": {
+   "Hash": 185125422,
+   "Hash64": 15225289879949519305
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2056103,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -2145832663,
+   "Hash64": 11529290493321905507
+  },
+  "Desc": {
+   "Hash": 1771412339,
+   "Hash64": 17911439304691025102
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2056104,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": 845172718,
+   "Hash64": 10647940719186890472
+  },
+  "Desc": {
+   "Hash": 1032100428,
+   "Hash64": 7199651531963459095
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2056105,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1863507661,
+   "Hash64": 4190729633442408536
+  },
+  "Desc": {
+   "Hash": -1676579951,
+   "Hash64": 14535902097746546256
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2056106,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": 1127497720,
+   "Hash64": 15183254585493387182
+  },
+  "Desc": {
+   "Hash": 749775426,
+   "Hash64": 1403824991120138194
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2056107,
+  "Name": {
+   "Hash": -1581182659,
+   "Hash64": 6332713411349852593
+  },
+  "Desc": {
+   "Hash": -1958904953,
+   "Hash64": 13748340361512935703
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2057100,
+  "Name": {
+   "Hash": 280523739,
+   "Hash64": 11735245952849132509
+  },
+  "Desc": {
+   "Hash": 467451449,
+   "Hash64": 7966610619442607834
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2057101,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": 1866810656,
+   "Hash64": 8621583847660613459
+  },
+  "Desc": {
+   "Hash": 2053738366,
+   "Hash64": 808216405598545875
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2057102,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": 562848741,
+   "Hash64": 12191564392096320734
+  },
+  "Desc": {
+   "Hash": 185126447,
+   "Hash64": 4976163771255527656
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2057103,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -2145831638,
+   "Hash64": 4866280532668627678
+  },
+  "Desc": {
+   "Hash": 1771413364,
+   "Hash64": 7748713136425710407
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2057104,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": 845173743,
+   "Hash64": 2046006167431157982
+  },
+  "Desc": {
+   "Hash": 1032101453,
+   "Hash64": 12884819508936640299
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2057105,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1863506636,
+   "Hash64": 4047147394955677677
+  },
+  "Desc": {
+   "Hash": -1676578926,
+   "Hash64": 14735936444601097857
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2057200,
+  "Name": {
+   "Hash": 926243978,
+   "Hash64": 5012266167777505960
+  },
+  "Desc": {
+   "Hash": -340409260,
+   "Hash64": 5823524658301886680
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2057201,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -2064761403,
+   "Hash64": 645276540810608124
+  },
+  "Desc": {
+   "Hash": 963552655,
+   "Hash64": 4743763837694486944
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2057202,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": 643918976,
+   "Hash64": 15448336886279227252
+  },
+  "Desc": {
+   "Hash": -58084258,
+   "Hash64": 17753785183518432615
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2057203,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": 1947880891,
+   "Hash64": 15658676250950465669
+  },
+  "Desc": {
+   "Hash": 1245877657,
+   "Hash64": 18412792500654323864
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2058100,
+  "Name": {
+   "Hash": 280511844,
+   "Hash64": 11830038736145788893
+  },
+  "Desc": {
+   "Hash": 467448250,
+   "Hash64": 8889860552502035875
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2058101,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": 1866798761,
+   "Hash64": 423017628366401851
+  },
+  "Desc": {
+   "Hash": 2053735167,
+   "Hash64": 12213549266099003862
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2058102,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": 562836846,
+   "Hash64": 2159863380978564204
+  },
+  "Desc": {
+   "Hash": 185123248,
+   "Hash64": 8561418849096263231
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2058103,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -2145843533,
+   "Hash64": 16617492562325796189
+  },
+  "Desc": {
+   "Hash": 1771410165,
+   "Hash64": 3145217365893785375
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2058104,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": 845161848,
+   "Hash64": 11208670911416295576
+  },
+  "Desc": {
+   "Hash": 1032098254,
+   "Hash64": 18206572836173632354
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2058105,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1863518531,
+   "Hash64": 17785401249048604956
+  },
+  "Desc": {
+   "Hash": -1676582125,
+   "Hash64": 15496531845008907218
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2058106,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": 1127486850,
+   "Hash64": 14082198188319021794
+  },
+  "Desc": {
+   "Hash": 749773252,
+   "Hash64": 18003154810154096818
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ },
+ {
+  "ID": 2058107,
+  "IsShowInFog": true,
+  "Name": {
+   "Hash": -1581193529,
+   "Hash64": 14570006633003234818
+  },
+  "Desc": {
+   "Hash": -1958907127,
+   "Hash64": 6328916189320211643
+  },
+  "ShowMonsterList": [],
+  "DisplayItemList": []
+ }
+]

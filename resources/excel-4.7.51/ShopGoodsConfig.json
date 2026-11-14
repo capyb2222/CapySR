@@ -1,0 +1,341 @@
+[
+ {
+  "GoodsID": 366048,
+  "ItemID": 210514,
+  "ItemCount": 1,
+  "CurrencyList": [
+   281036
+  ],
+  "CurrencyCostList": [
+   200
+  ],
+  "GoodsSortID": 34,
+  "LimitValue1List": [],
+  "LimitValue2List": [],
+  "OnShelfType1": "MainMission",
+  "OnShelfValue1List": [
+   1054705
+  ],
+  "OnShelfValue2List": [],
+  "LimitTimes": 1,
+  "ShopID": 366,
+  "ScheduleDataID": 10366048
+ },
+ {
+  "GoodsID": 366049,
+  "ItemID": 210520,
+  "ItemCount": 1,
+  "CurrencyList": [
+   281036
+  ],
+  "CurrencyCostList": [
+   200
+  ],
+  "GoodsSortID": 25,
+  "LimitValue1List": [],
+  "LimitValue2List": [],
+  "OnShelfType1": "MainMission",
+  "OnShelfValue1List": [
+   1054705
+  ],
+  "OnShelfValue2List": [],
+  "LimitTimes": 1,
+  "ShopID": 366,
+  "ScheduleDataID": 10366049
+ },
+ {
+  "GoodsID": 366050,
+  "ItemID": 210521,
+  "ItemCount": 1,
+  "CurrencyList": [
+   281036
+  ],
+  "CurrencyCostList": [
+   200
+  ],
+  "GoodsSortID": 26,
+  "LimitValue1List": [],
+  "LimitValue2List": [],
+  "OnShelfType1": "MainMission",
+  "OnShelfValue1List": [
+   1054705
+  ],
+  "OnShelfValue2List": [],
+  "LimitTimes": 1,
+  "ShopID": 366,
+  "ScheduleDataID": 10366050
+ },
+ {
+  "GoodsID": 366051,
+  "ItemID": 295134,
+  "ItemCount": 1,
+  "CurrencyList": [
+   281036
+  ],
+  "CurrencyCostList": [
+   1000
+  ],
+  "GoodsSortID": 2,
+  "LimitValue1List": [],
+  "LimitValue2List": [],
+  "OnShelfType1": "MainMission",
+  "OnShelfValue1List": [
+   1054705
+  ],
+  "OnShelfValue2List": [],
+  "LimitTimes": 1,
+  "ShopID": 366,
+  "ScheduleDataID": 10366051
+ },
+ {
+  "GoodsID": 366052,
+  "ItemID": 295132,
+  "ItemCount": 1,
+  "CurrencyList": [
+   281036
+  ],
+  "CurrencyCostList": [
+   1000
+  ],
+  "GoodsSortID": 3,
+  "LimitValue1List": [],
+  "LimitValue2List": [],
+  "OnShelfType1": "MainMission",
+  "OnShelfValue1List": [
+   1054705
+  ],
+  "OnShelfValue2List": [],
+  "LimitTimes": 1,
+  "ShopID": 366,
+  "ScheduleDataID": 10366052
+ },
+ {
+  "GoodsID": 366053,
+  "ItemID": 295133,
+  "ItemCount": 1,
+  "CurrencyList": [
+   281036
+  ],
+  "CurrencyCostList": [
+   1000
+  ],
+  "GoodsSortID": 4,
+  "LimitValue1List": [],
+  "LimitValue2List": [],
+  "OnShelfType1": "MainMission",
+  "OnShelfValue1List": [
+   1054705
+  ],
+  "OnShelfValue2List": [],
+  "LimitTimes": 1,
+  "ShopID": 366,
+  "ScheduleDataID": 10366053
+ },
+ {
+  "GoodsID": 501033,
+  "ItemID": 22007,
+  "ItemCount": 1,
+  "Level": 1,
+  "Rank": 1,
+  "CurrencyList": [
+   503
+  ],
+  "CurrencyCostList": [
+   4
+  ],
+  "GoodsSortID": 69,
+  "LimitType1": "ItemNum",
+  "LimitValue1List": [
+   1
+  ],
+  "LimitValue2List": [],
+  "OnShelfValue1List": [],
+  "OnShelfValue2List": [],
+  "LimitTimes": 1,
+  "ShopID": 501,
+  "ScheduleDataID": 10501033
+ },
+ {
+  "GoodsID": 501034,
+  "ItemID": 121007,
+  "ItemCount": 1,
+  "CurrencyList": [
+   503
+  ],
+  "CurrencyCostList": [
+   1
+  ],
+  "GoodsSortID": 70,
+  "LimitType1": "EquipmentRankUpNum",
+  "LimitValue1List": [],
+  "LimitValue2List": [],
+  "OnShelfValue1List": [],
+  "OnShelfValue2List": [],
+  "ShopID": 501,
+  "ScheduleDataID": 10501034
+ },
+ {
+  "GoodsID": 900101,
+  "ItemID": 310011,
+  "ItemCount": 1,
+  "CurrencyList": [
+   3
+  ],
+  "CurrencyCostList": [
+   330
+  ],
+  "GoodsSortID": 21,
+  "LimitValue1List": [],
+  "LimitValue2List": [],
+  "OnShelfValue1List": [],
+  "OnShelfValue2List": [],
+  "LimitTimes": 8,
+  "IsLimitedTimePurchase": true,
+  "ShopID": 900,
+  "ActivityModuleID": 5012601
+ },
+ {
+  "GoodsID": 900102,
+  "ItemID": 310010,
+  "ItemCount": 1,
+  "CurrencyList": [
+   3
+  ],
+  "CurrencyCostList": [
+   660
+  ],
+  "GoodsSortID": 22,
+  "LimitValue1List": [],
+  "LimitValue2List": [],
+  "OnShelfValue1List": [],
+  "OnShelfValue2List": [],
+  "LimitTimes": 5,
+  "IsLimitedTimePurchase": true,
+  "ShopID": 900,
+  "ActivityModuleID": 5012601
+ },
+ {
+  "GoodsID": 900105,
+  "ItemID": 310011,
+  "ItemCount": 1,
+  "CurrencyList": [
+   3
+  ],
+  "CurrencyCostList": [
+   330
+  ],
+  "GoodsSortID": 21,
+  "LimitValue1List": [],
+  "LimitValue2List": [],
+  "OnShelfValue1List": [],
+  "OnShelfValue2List": [],
+  "LimitTimes": 8,
+  "IsLimitedTimePurchase": true,
+  "ShopID": 900,
+  "ActivityModuleID": 5012701
+ },
+ {
+  "GoodsID": 900106,
+  "ItemID": 310010,
+  "ItemCount": 1,
+  "CurrencyList": [
+   3
+  ],
+  "CurrencyCostList": [
+   660
+  ],
+  "GoodsSortID": 22,
+  "LimitValue1List": [],
+  "LimitValue2List": [],
+  "OnShelfValue1List": [],
+  "OnShelfValue2List": [],
+  "LimitTimes": 5,
+  "IsLimitedTimePurchase": true,
+  "ShopID": 900,
+  "ActivityModuleID": 5012701
+ },
+ {
+  "GoodsID": 900109,
+  "ItemID": 310011,
+  "ItemCount": 1,
+  "CurrencyList": [
+   3
+  ],
+  "CurrencyCostList": [
+   330
+  ],
+  "GoodsSortID": 21,
+  "LimitValue1List": [],
+  "LimitValue2List": [],
+  "OnShelfValue1List": [],
+  "OnShelfValue2List": [],
+  "LimitTimes": 8,
+  "IsLimitedTimePurchase": true,
+  "ShopID": 900,
+  "ActivityModuleID": 5015301
+ },
+ {
+  "GoodsID": 900110,
+  "ItemID": 310010,
+  "ItemCount": 1,
+  "CurrencyList": [
+   3
+  ],
+  "CurrencyCostList": [
+   660
+  ],
+  "GoodsSortID": 22,
+  "LimitValue1List": [],
+  "LimitValue2List": [],
+  "OnShelfValue1List": [],
+  "OnShelfValue2List": [],
+  "LimitTimes": 5,
+  "IsLimitedTimePurchase": true,
+  "ShopID": 900,
+  "ActivityModuleID": 5015301
+ },
+ {
+  "GoodsID": 368026,
+  "ItemID": 210518,
+  "ItemCount": 1,
+  "CurrencyList": [
+   2
+  ],
+  "CurrencyCostList": [
+   10000
+  ],
+  "GoodsSortID": 26,
+  "LimitValue1List": [],
+  "LimitValue2List": [],
+  "OnShelfType1": "MainMission",
+  "OnShelfValue1List": [
+   1054706
+  ],
+  "OnShelfValue2List": [],
+  "LimitTimes": 1,
+  "ShopID": 368,
+  "ScheduleDataID": 10368026
+ },
+ {
+  "GoodsID": 368027,
+  "ItemID": 210519,
+  "ItemCount": 1,
+  "CurrencyList": [
+   2
+  ],
+  "CurrencyCostList": [
+   10000
+  ],
+  "GoodsSortID": 27,
+  "LimitValue1List": [],
+  "LimitValue2List": [],
+  "OnShelfType1": "MainMission",
+  "OnShelfValue1List": [
+   1054706
+  ],
+  "OnShelfValue2List": [],
+  "LimitTimes": 1,
+  "ShopID": 368,
+  "ScheduleDataID": 10368027
+ }
+]

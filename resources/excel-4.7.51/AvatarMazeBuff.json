@@ -1,0 +1,395 @@
+[
+ {
+  "ID": 150301,
+  "BuffSeries": 1,
+  "BuffRarity": 1,
+  "Lv": 1,
+  "LvMax": 1,
+  "ModifierName": "ADV_StageAbility_Maze_Pearl",
+  "InBattleBindingType": "CharacterSkill",
+  "InBattleBindingKey": "SkillMaze",
+  "ParamList": [
+   {
+    "Value": 2
+   },
+   {
+    "Value": 40
+   }
+  ],
+  "BuffDescParamByAvatarSkillID": 150307,
+  "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/Avatar/Icon1503Maze.png",
+  "BuffName": {
+   "Hash": 1017347200,
+   "Hash64": 614967796228930307
+  },
+  "BuffDesc": {
+   "Hash": 83432098,
+   "Hash64": 12895958501447552432
+  },
+  "BuffDescBattle": {
+   "Hash": 83432098,
+   "Hash64": 12895958501447552432
+  },
+  "BuffEffect": "MazeBuffEffect_150301",
+  "MazeBuffType": "Character",
+  "UseType": "AddBattleBuff",
+  "MazeBuffIconType": "Other",
+  "MazeBuffPool": 3,
+  "DisplayType": "Fixed"
+ },
+ {
+  "ID": 150302,
+  "BuffSeries": 1,
+  "BuffRarity": 1,
+  "Lv": 1,
+  "LvMax": 1,
+  "ModifierName": "ADV_StageAbility_Maze_Pearl_T",
+  "InBattleBindingKey": "",
+  "ParamList": [],
+  "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/Avatar/Icon1503Maze.png",
+  "BuffName": {
+   "Hash": 1017347201,
+   "Hash64": 17293284974430127581
+  },
+  "BuffDesc": {
+   "Hash": 83432099,
+   "Hash64": 2383634745494914550
+  },
+  "BuffDescBattle": {
+   "Hash": 83432099,
+   "Hash64": 2383634745494914550
+  },
+  "BuffEffect": "",
+  "MazeBuffType": "Character",
+  "MazeBuffIconType": "Other",
+  "DisplayType": "Extra"
+ },
+ {
+  "ID": 151101,
+  "BuffSeries": 1,
+  "BuffRarity": 1,
+  "Lv": 1,
+  "LvMax": 1,
+  "ModifierName": "ADV_StageAbility_Maze_Nihilux",
+  "InBattleBindingType": "CharacterSkill",
+  "InBattleBindingKey": "SkillMaze",
+  "ParamList": [],
+  "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/IconBuffAttackUp.png",
+  "BuffName": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "BuffDesc": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "BuffDescBattle": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "BuffEffect": "",
+  "MazeBuffType": "Character",
+  "UseType": "AddBattleBuff",
+  "MazeBuffIconType": "Other"
+ },
+ {
+  "ID": 151102,
+  "BuffSeries": 1,
+  "BuffRarity": 1,
+  "Lv": 1,
+  "LvMax": 1,
+  "ModifierName": "ADV_Modifier_Maze_Nihilux",
+  "InBattleBindingKey": "",
+  "ParamList": [],
+  "BuffDescParamByAvatarSkillID": 151107,
+  "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/Avatar/Icon1511Maze.png",
+  "BuffName": {
+   "Hash": -1973658118,
+   "Hash64": 14022106668321390924
+  },
+  "BuffDesc": {
+   "Hash": 1387394076,
+   "Hash64": 13740492283198631356
+  },
+  "BuffDescBattle": {
+   "Hash": 1387394076,
+   "Hash64": 13740492283198631356
+  },
+  "BuffEffect": "MazeBuffEffect_151102",
+  "MazeBuffType": "Character",
+  "MazeBuffIconType": "Other",
+  "MazeBuffPool": 3,
+  "DisplayType": "Fixed"
+ },
+ {
+  "ID": 151103,
+  "BuffSeries": 1,
+  "BuffRarity": 1,
+  "Lv": 1,
+  "LvMax": 1,
+  "ModifierName": "ADV_Modifier_MazeEffect_Nihilux",
+  "InBattleBindingKey": "",
+  "ParamList": [],
+  "BuffDescParamByAvatarSkillID": 151107,
+  "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/Avatar/Icon1511Maze.png",
+  "BuffName": {
+   "Hash": -1973658117,
+   "Hash64": 11935777703370755828
+  },
+  "BuffDesc": {
+   "Hash": 1387394077,
+   "Hash64": 17043331171972132089
+  },
+  "BuffDescBattle": {
+   "Hash": 1387394077,
+   "Hash64": 17043331171972132089
+  },
+  "BuffEffect": "MazeBuffEffect_151103",
+  "MazeBuffType": "Character",
+  "UseType": "SummonUnit",
+  "MazeBuffIconType": "Debuff",
+  "DisplayType": "Fixed"
+ },
+ {
+  "ID": 151104,
+  "BuffSeries": 1,
+  "BuffRarity": 1,
+  "Lv": 1,
+  "LvMax": 1,
+  "ModifierName": "ADV_GlobalSkill_Maze_Nihilux_10",
+  "InBattleBindingType": "StageAbilityBeforeCharacterBorn",
+  "InBattleBindingKey": "Avatar_GlobalSkill_Nihilux_10_Main",
+  "ParamList": [
+   {
+    "Value": 27
+   }
+  ],
+  "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/Avatar/Icon1511GlobalBuff.png",
+  "BuffName": {
+   "Hash": -1973658120,
+   "Hash64": 11996887959404752485
+  },
+  "BuffDesc": {
+   "Hash": 1387394082,
+   "Hash64": 6316055097961295606
+  },
+  "BuffDescBattle": {
+   "Hash": 1387394082,
+   "Hash64": 6316055097961295606
+  },
+  "BuffEffect": "",
+  "MazeBuffType": "Team",
+  "MazeBuffIconType": "Other",
+  "DisplayType": "Fixed"
+ },
+ {
+  "ID": 101401,
+  "BuffSeries": 1,
+  "BuffRarity": 1,
+  "Lv": 1,
+  "LvMax": 1,
+  "ModifierName": "ADV_StageAbility_Maze_Saber",
+  "InBattleBindingType": "CharacterSkill",
+  "InBattleBindingKey": "SkillMaze",
+  "ParamList": [],
+  "BuffDescParamByAvatarSkillID": 101407,
+  "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/Avatar/Icon1014Maze.png",
+  "BuffName": {
+   "Hash": -1973661347,
+   "Hash64": 13558717196216530943
+  },
+  "BuffDesc": {
+   "Hash": 1387399295,
+   "Hash64": 6038227548647645091
+  },
+  "BuffDescBattle": {
+   "Hash": 1387399295,
+   "Hash64": 6038227548647645091
+  },
+  "BuffEffect": "MazeBuffEffect_101401",
+  "MazeBuffType": "Character",
+  "UseType": "AddBattleBuff",
+  "MazeBuffIconType": "Other",
+  "MazeBuffPool": 3,
+  "DisplayType": "Fixed"
+ },
+ {
+  "ID": 101501,
+  "BuffSeries": 1,
+  "BuffRarity": 1,
+  "Lv": 1,
+  "LvMax": 1,
+  "ModifierName": "ADV_StageAbility_Maze_Archer",
+  "InBattleBindingType": "CharacterSkill",
+  "InBattleBindingKey": "SkillMaze",
+  "ParamList": [],
+  "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/IconBuffAttackUp.png",
+  "BuffName": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "BuffDesc": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "BuffDescBattle": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "BuffEffect": "",
+  "MazeBuffType": "Character",
+  "UseType": "TriggerBattle",
+  "MazeBuffIconType": "Other"
+ },
+ {
+  "ID": 150801,
+  "BuffSeries": 1,
+  "BuffRarity": 1,
+  "Lv": 1,
+  "LvMax": 1,
+  "ModifierName": "ADV_StageAbility_Maze_TohsakaRin",
+  "InBattleBindingType": "CharacterSkill",
+  "InBattleBindingKey": "SkillMaze",
+  "ParamList": [],
+  "BuffDescParamByAvatarSkillID": 150807,
+  "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/Avatar/Icon1508Maze.png",
+  "BuffName": {
+   "Hash": 1017346969,
+   "Hash64": 8706128300006143132
+  },
+  "BuffDesc": {
+   "Hash": 83431867,
+   "Hash64": 10771743506872836872
+  },
+  "BuffDescBattle": {
+   "Hash": 83431867,
+   "Hash64": 10771743506872836872
+  },
+  "BuffEffect": "MazeBuffEffect_150801",
+  "MazeBuffType": "Character",
+  "UseType": "AddBattleBuff",
+  "MazeBuffIconType": "Other",
+  "MazeBuffPool": 3,
+  "DisplayType": "Fixed"
+ },
+ {
+  "ID": 150901,
+  "BuffSeries": 1,
+  "BuffRarity": 1,
+  "Lv": 1,
+  "LvMax": 1,
+  "ModifierName": "ADV_StageAbility_Maze_Gilgamesh",
+  "InBattleBindingType": "CharacterSkill",
+  "InBattleBindingKey": "SkillMaze",
+  "ParamList": [],
+  "BuffDescParamByAvatarSkillID": 150907,
+  "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffTimeLock.png",
+  "BuffName": {
+   "Hash": 1017347002,
+   "Hash64": 119359080699303372
+  },
+  "BuffDesc": {
+   "Hash": 83431900,
+   "Hash64": 14861224283894428014
+  },
+  "BuffDescBattle": {
+   "Hash": 83431900,
+   "Hash64": 14861224283894428014
+  },
+  "BuffEffect": "MazeBuffEffect_150901",
+  "MazeBuffType": "Character",
+  "UseType": "AddBattleBuff",
+  "MazeBuffIconType": "Debuff",
+  "DisplayType": "Fixed"
+ },
+ {
+  "ID": 151401,
+  "BuffSeries": 1,
+  "BuffRarity": 1,
+  "Lv": 1,
+  "LvMax": 1,
+  "ModifierName": "ADV_StageAbility_Maze_Ellen",
+  "InBattleBindingType": "CharacterSkill",
+  "InBattleBindingKey": "SkillMaze",
+  "ParamList": [],
+  "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/Avatar/Icon1514Maze.png",
+  "BuffName": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "BuffDesc": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "BuffDescBattle": {
+   "Hash": 1354018532,
+   "Hash64": 13013349132478528449
+  },
+  "BuffEffect": "",
+  "MazeBuffType": "Character",
+  "UseType": "TriggerBattle",
+  "MazeBuffIconType": "Other"
+ },
+ {
+  "ID": 151402,
+  "BuffSeries": 1,
+  "BuffRarity": 1,
+  "Lv": 1,
+  "LvMax": 1,
+  "ModifierName": "ADV_StageAbility_Maze_Ellen",
+  "InBattleBindingType": "CharacterSkill",
+  "InBattleBindingKey": "SkillMaze",
+  "ParamList": [],
+  "BuffDescParamByAvatarSkillID": 151407,
+  "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/Avatar/Icon1514Maze.png",
+  "BuffName": {
+   "Hash": -1973658281,
+   "Hash64": 12778439217346087787
+  },
+  "BuffDesc": {
+   "Hash": 1387394177,
+   "Hash64": 11342495630267328705
+  },
+  "BuffDescBattle": {
+   "Hash": 1387394177,
+   "Hash64": 11342495630267328705
+  },
+  "BuffEffect": "MazeBuffEffect_151402",
+  "MazeBuffType": "Character",
+  "UseType": "AddBattleBuff",
+  "MazeBuffIconType": "Other",
+  "MazeBuffPool": 3,
+  "DisplayType": "Fixed"
+ },
+ {
+  "ID": 151501,
+  "BuffSeries": 1,
+  "BuffRarity": 1,
+  "Lv": 1,
+  "LvMax": 1,
+  "ModifierName": "ADV_StageAbility_Maze_Astra",
+  "InBattleBindingType": "CharacterSkill",
+  "InBattleBindingKey": "SkillMaze",
+  "ParamList": [],
+  "BuffDescParamByAvatarSkillID": 151507,
+  "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/Avatar/Icon1515Maze.png",
+  "BuffName": {
+   "Hash": -1973658247,
+   "Hash64": 69984304959345610
+  },
+  "BuffDesc": {
+   "Hash": 1387394211,
+   "Hash64": 790797253210125217
+  },
+  "BuffDescBattle": {
+   "Hash": 1387394211,
+   "Hash64": 790797253210125217
+  },
+  "BuffEffect": "MazeBuffEffect_151501",
+  "MazeBuffType": "Character",
+  "UseType": "AddBattleBuff",
+  "MazeBuffIconType": "Other",
+  "MazeBuffPool": 3,
+  "DisplayType": "Fixed"
+ }
+]

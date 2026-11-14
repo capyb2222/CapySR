@@ -1,0 +1,410 @@
+[
+ {
+  "GroupID": 2261,
+  "TutorialGuideIDList": [
+   226101,
+   226102
+  ],
+  "TutorialType": 1,
+  "CanReview": true,
+  "Order": 444,
+  "TriggerParams": [
+   {
+    "TriggerType": "TaskUnlock",
+    "TriggerParam": "Tutorial_2261"
+   }
+  ],
+  "FinishTriggerParams": [
+   {
+    "TriggerType": "FinishSubMission",
+    "TriggerParam": "105470301"
+   }
+  ],
+  "MessageText": {
+   "Hash": 1693366384,
+   "Hash64": 17901411188432866462
+  },
+  "RewardID": 201
+ },
+ {
+  "GroupID": 2262,
+  "TutorialGuideIDList": [
+   226201,
+   226202
+  ],
+  "TutorialType": 1,
+  "CanReview": true,
+  "Order": 445,
+  "TriggerParams": [
+   {
+    "TriggerType": "TaskUnlock",
+    "TriggerParam": "Tutorial_2262"
+   }
+  ],
+  "FinishTriggerParams": [
+   {
+    "TriggerType": "FinishSubMission",
+    "TriggerParam": "105470301"
+   }
+  ],
+  "MessageText": {
+   "Hash": 1693366387,
+   "Hash64": 11385289261387094810
+  },
+  "RewardID": 201
+ },
+ {
+  "GroupID": 9873,
+  "TutorialGuideIDList": [
+   987301,
+   987302,
+   987303
+  ],
+  "TutorialType": 3,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": -618935686,
+   "Hash64": 9585700412019217853
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10610,
+  "TutorialGuideIDList": [
+   1061001,
+   1061002
+  ],
+  "TutorialType": 3,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": -1697570447,
+   "Hash64": 1986563914535091044
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10611,
+  "TutorialGuideIDList": [
+   1061101,
+   1061102
+  ],
+  "TutorialType": 3,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": 1031312908,
+   "Hash64": 11445470986690633320
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10612,
+  "TutorialGuideIDList": [
+   1061201,
+   1061202
+  ],
+  "TutorialType": 3,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": -534771033,
+   "Hash64": 11423830904360243426
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10613,
+  "TutorialGuideIDList": [
+   1061301,
+   1061302
+  ],
+  "TutorialType": 3,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": -2100854974,
+   "Hash64": 6976980744899805309
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10614,
+  "TutorialGuideIDList": [
+   1061401,
+   1061402
+  ],
+  "TutorialType": 3,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": 628028381,
+   "Hash64": 2973776900045684370
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10615,
+  "TutorialGuideIDList": [
+   1061501,
+   1061502
+  ],
+  "TutorialType": 3,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": -938055560,
+   "Hash64": 5001992611636166951
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10616,
+  "TutorialGuideIDList": [
+   1061602
+  ],
+  "TutorialType": 3,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": 1790827795,
+   "Hash64": 1578187947973410415
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10617,
+  "TutorialGuideIDList": [
+   1061701,
+   1061702
+  ],
+  "TutorialType": 3,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": 224743854,
+   "Hash64": 14135589689574868537
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10618,
+  "TutorialGuideIDList": [
+   1061801,
+   1061802
+  ],
+  "TutorialType": 3,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": -1341340087,
+   "Hash64": 8832884246260358179
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10619,
+  "TutorialGuideIDList": [
+   1061901,
+   1061902,
+   1061903
+  ],
+  "TutorialType": 3,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": 1387543268,
+   "Hash64": 11184344791877639212
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10701,
+  "TutorialGuideIDList": [
+   1070101,
+   1070102
+  ],
+  "TutorialType": 3,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": 1172475410,
+   "Hash64": 15150550281175916239
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10702,
+  "TutorialGuideIDList": [
+   1070201
+  ],
+  "TutorialType": 1,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": 769190883,
+   "Hash64": 3562919996690788550
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10703,
+  "TutorialGuideIDList": [
+   1070301
+  ],
+  "TutorialType": 1,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": -1959692472,
+   "Hash64": 9911608076659007813
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10704,
+  "TutorialGuideIDList": [
+   1070401
+  ],
+  "TutorialType": 1,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": 1931990297,
+   "Hash64": 16400172021677956725
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10705,
+  "TutorialGuideIDList": [
+   1070501
+  ],
+  "TutorialType": 1,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": -796893058,
+   "Hash64": 5538000633678657522
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10706,
+  "TutorialGuideIDList": [
+   1070601
+  ],
+  "TutorialType": 1,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": -1200177585,
+   "Hash64": 5455895758643074037
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10707,
+  "TutorialGuideIDList": [
+   1070701,
+   1070702
+  ],
+  "TutorialType": 1,
+  "TutorialShowType": "AutoShow",
+  "TriggerParams": [
+   {
+    "TriggerType": "TaskUnlock",
+    "TriggerParam": "SeriesSkill1511"
+   }
+  ],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": 365906356,
+   "Hash64": 4229519950816128149
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10601,
+  "TutorialGuideIDList": [
+   1060101,
+   1060102,
+   1060103
+  ],
+  "TutorialType": 3,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": -1314224227,
+   "Hash64": 15324325867097114171
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10602,
+  "TutorialGuideIDList": [
+   1060201,
+   1060202
+  ],
+  "TutorialType": 3,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": 1414659128,
+   "Hash64": 7162079301353897883
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10603,
+  "TutorialGuideIDList": [
+   1060301,
+   1060302
+  ],
+  "TutorialType": 3,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": -151424813,
+   "Hash64": 4502355665508124555
+  },
+  "RewardID": 100
+ },
+ {
+  "GroupID": 10604,
+  "TutorialGuideIDList": [
+   1060401,
+   1060402
+  ],
+  "TutorialType": 3,
+  "TutorialShowType": "NonTutorial",
+  "TriggerParams": [],
+  "FinishTriggerParams": [],
+  "MessageText": {
+   "Hash": -2073739114,
+   "Hash64": 66829374643502051
+  },
+  "RewardID": 100
+ }
+]

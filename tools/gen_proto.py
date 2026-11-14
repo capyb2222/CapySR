@@ -49,6 +49,15 @@ WT = {
     F.TYPE_SINT64: 0, F.TYPE_ENUM: 0, F.TYPE_MESSAGE: 2, F.TYPE_GROUP: 3,
 }
 
+KINDS = {
+    F.TYPE_DOUBLE: "Double", F.TYPE_FLOAT: "Float", F.TYPE_INT64: "Int64",
+    F.TYPE_UINT64: "UInt64", F.TYPE_INT32: "Int32", F.TYPE_FIXED64: "Fixed64",
+    F.TYPE_FIXED32: "Fixed32", F.TYPE_BOOL: "Bool", F.TYPE_STRING: "String",
+    F.TYPE_BYTES: "Bytes", F.TYPE_UINT32: "UInt32", F.TYPE_SFIXED32: "SFixed32",
+    F.TYPE_SFIXED64: "SFixed64", F.TYPE_SINT32: "SInt32", F.TYPE_SINT64: "SInt64",
+    F.TYPE_ENUM: "Enum", F.TYPE_MESSAGE: "Message", F.TYPE_GROUP: "Group",
+}
+
 PACKABLE = {
     F.TYPE_DOUBLE, F.TYPE_FLOAT, F.TYPE_INT64, F.TYPE_UINT64, F.TYPE_INT32, F.TYPE_FIXED64,
     F.TYPE_FIXED32, F.TYPE_BOOL, F.TYPE_UINT32, F.TYPE_SFIXED32, F.TYPE_SFIXED64,
@@ -58,6 +67,25 @@ PACKABLE = {
 
 def cpp_name(proto_full_name):
     return proto_full_name.lstrip(".").replace(".", "_")
+
+
+def case_name(oneof):
+    """The member that says which field of a oneof is set.
+
+    The client calls its oneofs FooCase, so those are foo_case; any other name gets _case added.
+    """
+    named = re.fullmatch(r"([A-Z][A-Za-z0-9]*?)Case", oneof)
+    if named and not re.fullmatch(r"[A-Z]+", oneof):
+        return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", named.group(1)).lower() + "_case"
+    return oneof + "_case"
+
+
+def by_number(d):
+    """A message's fields in field-number order, which is the order protoc writes them in.
+
+    A dump lists them in whatever order the client stores them, and that changes between builds.
+    """
+    return sorted(d.field, key=lambda fld: fld.number)
 
 
 def field_name(name):
@@ -219,16 +247,16 @@ def gen_header(index, ordered, enums, ns):
     for name in ordered:
         d = index.messages[name]
         cn = cpp_name(name)
-        fields = [Field(index, f, ordered) for f in d.field]
+        fields = [Field(index, f, ordered) for f in by_number(d)]
         w(f"struct {cn} {{")
         w(f'    static constexpr const char* kName = "{cn}";')
         for f in fields:
             w(f"    {f.decl_type()} {f.name}{f.initializer()};")
         for i, o in enumerate(d.oneof_decl):
             members = [f for f in fields if f.oneof == i]
-            w(f"    enum {o.name}_case_t : int32_t {{ {o.name}_NOT_SET = 0, " +
+            w(f"    enum {case_name(o.name)}_t : int32_t {{ {o.name}_NOT_SET = 0, " +
               ", ".join(f"k_{m.name} = {m.number}" for m in members) + " };")
-            w(f"    int32_t {o.name}_case{{}};")
+            w(f"    int32_t {case_name(o.name)}{{}};")
         w("    void encode(pb::Writer& w) const;")
         w("    bool decode(pb::Reader& r);")
         w("    void fill(int depth = 1);")
@@ -285,7 +313,7 @@ def gen_source(index, names, ns):
     for name in names:
         d = index.messages[name]
         cn = cpp_name(name)
-        fields = [Field(index, f, names) for f in d.field]
+        fields = [Field(index, f, names) for f in by_number(d)]
 
         subs = [f for f in fields
                 if f.type in (F.TYPE_MESSAGE, F.TYPE_GROUP)
@@ -338,8 +366,8 @@ def gen_source(index, names, ns):
             elif f.type in (F.TYPE_MESSAGE, F.TYPE_GROUP):
                 w(f"    if ({f.name}) {{ pbw.writeTag({f.tag()}u); pbw.writeMessage(*{f.name}); }}")
             elif f.oneof is not None:
-                oname = d.oneof_decl[f.oneof].name
-                w(f"    if ({oname}_case == {f.number}) {{ pbw.writeTag({f.tag()}u); ")
+                oname = case_name(d.oneof_decl[f.oneof].name)
+                w(f"    if ({oname} == {f.number}) {{ pbw.writeTag({f.tag()}u); ")
                 emit_write_value(w, f, f.name, 8)
                 w("    }")
             else:
@@ -403,13 +431,13 @@ def gen_source(index, names, ns):
                 w(f"        case {f.tag()}u:")
                 w(f"            if (!pbr.readMessage({f.name}.emplace())) return false;")
                 if f.oneof is not None:
-                    w(f"            {d.oneof_decl[f.oneof].name}_case = {f.number};")
+                    w(f"            {case_name(d.oneof_decl[f.oneof].name)} = {f.number};")
                 w("            break;")
             else:
                 w(f"        case {f.tag()}u:")
                 emit_read_value(w, f, f.name, 12)
                 if f.oneof is not None:
-                    w(f"            {d.oneof_decl[f.oneof].name}_case = {f.number};")
+                    w(f"            {case_name(d.oneof_decl[f.oneof].name)} = {f.number};")
                 w("            break;")
         w("        default:")
         w("            if (!pbr.skip(pbTag)) return false;")
@@ -420,6 +448,142 @@ def gen_source(index, names, ns):
         w("}")
         w("")
 
+    w("}")
+    w("")
+    return "\n".join(out)
+
+
+def gen_fields_header(ns):
+    return "\n".join([
+        "#pragma once",
+        "#include <cstddef>",
+        "#include <cstdint>",
+        "#include <string_view>",
+        "",
+        f"namespace {ns} {{",
+        "",
+        "enum class FieldKind : uint8_t {",
+        "    Double, Float, Int64, UInt64, Int32, Fixed64, Fixed32, Bool, String, Bytes,",
+        "    UInt32, SFixed32, SFixed64, SInt32, SInt64, Enum, Message, Group,",
+        "};",
+        "",
+        "struct FieldInfo {",
+        "    uint32_t number;",
+        "    FieldKind kind;",
+        "    bool repeated;",
+        "    const char* name;",
+        "    const char* type;",
+        "};",
+        "",
+        "struct EnumValue {",
+        "    int32_t number;",
+        "    const char* name;",
+        "};",
+        "",
+        "struct MessageTable {",
+        "    const char* name;",
+        "    const FieldInfo* fields;",
+        "    uint32_t count;",
+        "};",
+        "",
+        "struct EnumTable {",
+        "    const char* name;",
+        "    const EnumValue* values;",
+        "    uint32_t count;",
+        "};",
+        "",
+        "const MessageTable* findMessage(std::string_view name);",
+        "const EnumTable* findEnum(std::string_view name);",
+        "size_t messageTableCount();",
+        "",
+        "}",
+        "",
+    ])
+
+
+def gen_fields_source(index, msgs, enums, ns):
+    out = []
+    w = out.append
+    w('#include "proto/gen/fields.h"')
+    w("")
+    w("#include <algorithm>")
+    w("#include <iterator>")
+    w("")
+    w(f"namespace {ns} {{")
+    w("namespace {")
+    w("")
+
+    messages = []
+    for name in msgs:
+        d = index.messages[name]
+        cn = cpp_name(name)
+        if not d.field:
+            messages.append((cn, "nullptr", 0))
+            continue
+        w(f"const FieldInfo kF_{cn}[] = {{")
+        for fld in by_number(d):
+            kind = KINDS[fld.type]
+            repeated = "true" if fld.label == F.LABEL_REPEATED else "false"
+            if fld.type in (F.TYPE_MESSAGE, F.TYPE_GROUP, F.TYPE_ENUM):
+                type_name = f'"{cpp_name(fld.type_name)}"'
+            else:
+                type_name = "nullptr"
+            w(f'    {{{fld.number}, FieldKind::{kind}, {repeated}, "{fld.name}", {type_name}}},')
+        w("};")
+        messages.append((cn, f"kF_{cn}", len(d.field)))
+    w("")
+
+    values = []
+    for name in enums:
+        e = index.enums[name]
+        cn = cpp_name(name)
+        seen = set()
+        items = []
+        for v in e.value:
+            if v.number in seen:
+                continue
+            seen.add(v.number)
+            items.append(v)
+        if not items:
+            values.append((cn, "nullptr", 0))
+            continue
+        w(f"const EnumValue kE_{cn}[] = {{")
+        for v in items:
+            w(f'    {{{v.number}, "{v.name}"}},')
+        w("};")
+        values.append((cn, f"kE_{cn}", len(items)))
+    w("")
+
+    w("const MessageTable kMessages[] = {")
+    for cn, ptr, count in sorted(messages):
+        w(f'    {{"{cn}", {ptr}, {count}}},')
+    w("};")
+    w("")
+    w("const EnumTable kEnums[] = {")
+    for cn, ptr, count in sorted(values):
+        w(f'    {{"{cn}", {ptr}, {count}}},')
+    w("};")
+    w("")
+    w("template <class T>")
+    w("const T* lookup(const T* first, const T* last, std::string_view name) {")
+    w("    const T* it = std::lower_bound(first, last, name, [](const T& e, std::string_view n) {")
+    w("        return std::string_view(e.name) < n;")
+    w("    });")
+    w("    return it != last && std::string_view(it->name) == name ? it : nullptr;")
+    w("}")
+    w("")
+    w("}")
+    w("")
+    w("const MessageTable* findMessage(std::string_view name) {")
+    w("    return lookup(std::begin(kMessages), std::end(kMessages), name);")
+    w("}")
+    w("")
+    w("const EnumTable* findEnum(std::string_view name) {")
+    w("    return lookup(std::begin(kEnums), std::end(kEnums), name);")
+    w("}")
+    w("")
+    w("size_t messageTableCount() { return std::size(kMessages); }")
+    w("")
     w("}")
     w("")
     return "\n".join(out)
@@ -443,6 +607,7 @@ def main():
     ap.add_argument("--protoc", default="protoc")
     ap.add_argument("--shards", type=int, default=8)
     ap.add_argument("--namespace", default="proto")
+    ap.add_argument("--tables", choices=["seeded", "all"], default="seeded")
     args = ap.parse_args()
 
     protos = sorted(f for f in os.listdir(args.proto_dir) if f.endswith(".proto"))
@@ -475,6 +640,31 @@ def main():
     for i, names in enumerate(shards):
         src = gen_source(index, names, args.namespace)
         write_if_changed(os.path.join(args.out_dir, f"protos_{i}.cpp"), src)
+
+    if args.tables == "all":
+        table_msgs = list(index.messages)
+        table_enums = list(index.enums)
+    else:
+        table_msgs = list(ordered)
+        table_enums = list(enums)
+    table_msgs = dedupe_by_cpp_name(table_msgs)
+    table_enums = dedupe_by_cpp_name(table_enums)
+    print(f"  field tables for {len(table_msgs)} messages, {len(table_enums)} enums")
+
+    write_if_changed(os.path.join(args.out_dir, "fields.h"), gen_fields_header(args.namespace))
+    fields = gen_fields_source(index, table_msgs, table_enums, args.namespace)
+    write_if_changed(os.path.join(args.out_dir, "fields.cpp"), fields)
+
+
+def dedupe_by_cpp_name(names):
+    out, seen = [], set()
+    for name in sorted(names, key=cpp_name):
+        cn = cpp_name(name)
+        if cn in seen:
+            continue
+        seen.add(cn)
+        out.append(name)
+    return out
 
 
 def write_if_changed(path, text):
