@@ -1,0 +1,1690 @@
+[
+  {
+    "ConstValueName": "GridFight_AvatarRarity",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 1
+        },
+        {
+          "IntValue": 2
+        },
+        {
+          "IntValue": 3
+        },
+        {
+          "IntValue": 4
+        },
+        {
+          "IntValue": 5
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarRarityColor",
+    "Value": {
+      "ArrayValue": [
+        {
+          "StringValue": "#676767"
+        },
+        {
+          "StringValue": "#009547"
+        },
+        {
+          "StringValue": "#216AA8"
+        },
+        {
+          "StringValue": "#5C44B2"
+        },
+        {
+          "StringValue": "#D68F23"
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CardNumberPerRefresh",
+    "Value": {
+      "IntValue": 5
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarSnippetSellGoldStar1",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 1
+        },
+        {
+          "IntValue": 2
+        },
+        {
+          "IntValue": 3
+        },
+        {
+          "IntValue": 4
+        },
+        {
+          "IntValue": 5
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarSnippetSellGoldStar2",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 3
+        },
+        {
+          "IntValue": 5
+        },
+        {
+          "IntValue": 8
+        },
+        {
+          "IntValue": 11
+        },
+        {
+          "IntValue": 14
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarSnippetSellGoldStar3",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 9
+        },
+        {
+          "IntValue": 17
+        },
+        {
+          "IntValue": 26
+        },
+        {
+          "IntValue": 35
+        },
+        {
+          "IntValue": 44
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_LotteryRefreshGold",
+    "Value": {
+      "IntValue": 2
+    }
+  },
+  {
+    "ConstValueName": "GridFight_DepositPerInterest",
+    "Value": {
+      "IntValue": 10
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GainInterestMax",
+    "Value": {
+      "IntValue": 5
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GainExpWhenWaveEnd",
+    "Value": {
+      "IntValue": 2
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GainExpWhenBossWaveEnd",
+    "Value": {
+      "IntValue": 10
+    }
+  },
+  {
+    "ConstValueName": "GridFight_LevelUpGold",
+    "Value": {
+      "IntValue": 4
+    }
+  },
+  {
+    "ConstValueName": "GridFight_LevelUpExp",
+    "Value": {
+      "IntValue": 4
+    }
+  },
+  {
+    "ConstValueName": "GridFight_LotteryShopStartLevel",
+    "Value": {
+      "IntValue": 3
+    }
+  },
+  {
+    "ConstValueName": "GridFight_InitRandomBonusPool",
+    "Value": {
+      "IntValue": 80001
+    }
+  },
+  {
+    "ConstValueName": "GridFight_InitRandomBonusPoolList",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 80001
+        },
+        {
+          "IntValue": 3000102
+        },
+        {
+          "IntValue": 2000103
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GlobalAvatarAdditionProperties",
+    "Value": {
+      "MapValue": {
+        "HPDelta": {
+          "IntValue": 0
+        },
+        "ExtraHealAddedRatio": {
+          "IntValue": 0
+        },
+        "ExtraShieldAddedRatio": {
+          "IntValue": 0
+        }
+      }
+    }
+  },
+  {
+    "ConstValueName": "GridFight_InitGlobalPlayerHP",
+    "Value": {
+      "IntValue": 100
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Bench_AvatarNum",
+    "Value": {
+      "IntValue": 9
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Bench_OverFlow_AvatarNum",
+    "Value": {
+      "IntValue": 100
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Front_AvatarMaxNum",
+    "Value": {
+      "IntValue": 4
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Front_AvatarMinNum",
+    "Value": {
+      "IntValue": 1
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Back_AvatarMaxNum",
+    "Value": {
+      "IntValue": 9
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Back_AvatarInitialNum",
+    "Value": {
+      "IntValue": 6
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarDressEquipNum",
+    "Value": {
+      "IntValue": 3
+    }
+  },
+  {
+    "ConstValueName": "GridFight_SpecialAvatarWorldLevel",
+    "Value": {
+      "IntValue": 6
+    }
+  },
+  {
+    "ConstValueName": "GridFight_BossCostPoorAdjustment",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 70
+        },
+        {
+          "IntValue": 90
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_BossCostStandardAdjustment",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 100
+        },
+        {
+          "IntValue": 120
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_BossCostAffluentAdjustment",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 140
+        },
+        {
+          "IntValue": 160
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CoinItemID",
+    "Value": {
+      "IntValue": 281031
+    }
+  },
+  {
+    "ConstValueName": "GridFight_TalentPointItemID",
+    "Value": {
+      "IntValue": 281032
+    }
+  },
+  {
+    "ConstValueName": "GridFight_MaxTraitTrackNum",
+    "Value": {
+      "IntValue": 3
+    }
+  },
+  {
+    "ConstValueName": "GridFight_MaxEquipTrackNum",
+    "Value": {
+      "IntValue": 3
+    }
+  },
+  {
+    "ConstValueName": "GridFight_SettleRankHpConfig",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 1
+        },
+        {
+          "IntValue": 40
+        },
+        {
+          "IntValue": 70
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_SettleRankDivisionUpConfig",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 1
+        },
+        {
+          "IntValue": 2
+        },
+        {
+          "IntValue": 3
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_OfferingKey",
+    "Value": {
+      "IntValue": 11
+    }
+  },
+  {
+    "ConstValueName": "GridFight_TutorialStageList",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 1
+        },
+        {
+          "IntValue": 2
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_StageBaseExP",
+    "Value": {
+      "IntValue": 2000
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Season_ID",
+    "Value": {
+      "IntValue": 2
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Sub_Season_ID",
+    "Value": {
+      "IntValue": 2
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Sp_Update",
+    "Value": {
+      "IntValue": 0
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CraftableThiefGloveEquipCount",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 3
+        },
+        {
+          "IntValue": 4
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_RadiantThiefGloveEquipCount",
+    "Value": {
+      "IntValue": 4
+    }
+  },
+  {
+    "ConstValueName": "GridFight_History_MaxNum",
+    "Value": {
+      "IntValue": 10
+    }
+  },
+  {
+    "ConstValueName": "GridFight_History_Collection_MaxNum",
+    "Value": {
+      "IntValue": 20
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Exp_Resource_ID",
+    "Value": {
+      "IntValue": 1
+    }
+  },
+  {
+    "ConstValueName": "GridFight_FreeRefesh_Resource_ID",
+    "Value": {
+      "IntValue": 2
+    }
+  },
+  {
+    "ConstValueName": "GridFight_RoleSet_SpecialTip_Trait_ID",
+    "Value": {
+      "IntValue": 1009
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CombatPower_WeightBar",
+    "Value": {
+      "DoubleValue": 0.6
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CombatPower_Star",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 1
+        },
+        {
+          "IntValue": 2
+        },
+        {
+          "IntValue": 4
+        },
+        {
+          "IntValue": 8
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CombatPower_Cost",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 1
+        },
+        {
+          "DoubleValue": 1.5
+        },
+        {
+          "IntValue": 2
+        },
+        {
+          "DoubleValue": 2.5
+        },
+        {
+          "IntValue": 3
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CombatPower_BasicEquip",
+    "Value": {
+      "DoubleValue": 1.07
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CombatPower_ForgeEquip",
+    "Value": {
+      "DoubleValue": 1.4
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CombatPower_EnhanceEquip",
+    "Value": {
+      "DoubleValue": 1.8
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CombatPower_TraitUnit",
+    "Value": {
+      "ArrayValue": [
+        {
+          "DoubleValue": 1.2
+        },
+        {
+          "DoubleValue": 1.4
+        },
+        {
+          "DoubleValue": 1.8
+        },
+        {
+          "IntValue": 3
+        },
+        {
+          "IntValue": 1
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CombatPower_WrongPlacePenalty",
+    "Value": {
+      "DoubleValue": 0.9
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CombatPower_Place",
+    "Value": {
+      "DoubleValue": 1.4
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CombatPower_SpotLight",
+    "Value": {
+      "DoubleValue": 1.4
+    }
+  },
+  {
+    "ConstValueName": "GridFight_BaseSupplyRoleNum",
+    "Value": {
+      "IntValue": 4
+    }
+  },
+  {
+    "ConstValueName": "GridFight_MainPage_EmptyHint",
+    "Value": {
+      "IntValue": 1001
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_StarScore",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 1
+        },
+        {
+          "IntValue": 2
+        },
+        {
+          "IntValue": 4
+        },
+        {
+          "IntValue": 8
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_CostScore",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 1
+        },
+        {
+          "DoubleValue": 1.5
+        },
+        {
+          "IntValue": 2
+        },
+        {
+          "DoubleValue": 2.5
+        },
+        {
+          "IntValue": 3
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_MainCarryMark",
+    "Value": {
+      "DoubleValue": 1.5
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_NoMainCarryMark",
+    "Value": {
+      "IntValue": 1
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_TraitActiveScore",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 2
+        },
+        {
+          "IntValue": 4
+        },
+        {
+          "IntValue": 8
+        },
+        {
+          "IntValue": 8
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_TraitActiveScore_Default",
+    "Value": {
+      "IntValue": 1
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_TraitTargetScore",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 1
+        },
+        {
+          "DoubleValue": 1.2
+        },
+        {
+          "DoubleValue": 1.4
+        },
+        {
+          "DoubleValue": 1.4
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_TraitTargetScore_Default",
+    "Value": {
+      "IntValue": 0
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_Emblem_TraitTargetScore",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 1
+        },
+        {
+          "IntValue": 3
+        },
+        {
+          "IntValue": 10
+        },
+        {
+          "IntValue": 50
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_Emblem_TraitTargetScore_Default",
+    "Value": {
+      "IntValue": 0
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_TutorialCastoriceScore",
+    "Value": {
+      "IntValue": 500
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_OldRefScore",
+    "Value": {
+      "DoubleValue": 0.9
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_OutOfDateRefScore",
+    "Value": {
+      "DoubleValue": 0.7
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_RecentlyOrder",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 1
+        },
+        {
+          "IntValue": 1
+        },
+        {
+          "DoubleValue": 0.1
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_RecentlyOrder_OldRefRatio",
+    "Value": {
+      "DoubleValue": 0.9
+    }
+  },
+  {
+    "ConstValueName": "GridFight_MappingInfoID",
+    "Value": {
+      "IntValue": 2517
+    }
+  },
+  {
+    "ConstValueName": "GridFight_EntranceID",
+    "Value": {
+      "IntValue": 2032202
+    }
+  },
+  {
+    "ConstValueName": "GridFight_ExtraSeasonExp_Limit",
+    "Value": {
+      "IntValue": 1500
+    }
+  },
+  {
+    "ConstValueName": "GridFight_ExtraSeasonExp_Ratio",
+    "Value": {
+      "IntValue": 150
+    }
+  },
+  {
+    "ConstValueName": "GridFight_ExtraSeasonExp_RefreshDay",
+    "Value": {
+      "IntValue": 7
+    }
+  },
+  {
+    "ConstValueName": "GridFight_ExtraSeasonExp_StartDate",
+    "Value": {
+      "StringValue": "2025-08-18 04:00:00"
+    }
+  },
+  {
+    "ConstValueName": "GridFight_OCSeasonWeeklyScoreRatio",
+    "Value": {
+      "IntValue": 100
+    }
+  },
+  {
+    "ConstValueName": "GridFight_OCSeasonExpRatio",
+    "Value": {
+      "IntValue": 60
+    }
+  },
+  {
+    "ConstValueName": "GridFight_OCTalentPointRatio",
+    "Value": {
+      "IntValue": 60
+    }
+  },
+  {
+    "ConstValueName": "GridFight_OCGainExpWhenWaveEndList",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 6
+        },
+        {
+          "IntValue": 8
+        },
+        {
+          "IntValue": 12
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_OCGainExpWhenBossWaveEndList",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 10
+        },
+        {
+          "IntValue": 12
+        },
+        {
+          "IntValue": 16
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_OCGainInterestMax",
+    "Value": {
+      "IntValue": 0
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_FilteredRole_Max",
+    "Value": {
+      "IntValue": 4
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_FilteredTrait_Max",
+    "Value": {
+      "IntValue": 1
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_Favoured_Max",
+    "Value": {
+      "IntValue": 20
+    }
+  },
+  {
+    "ConstValueName": "GridFight_WholeSeason_ActivityModuleID",
+    "Value": {
+      "IntValue": 7100101
+    }
+  },
+  {
+    "ConstValueName": "GridFight_WeeklyScore_Refresh",
+    "Value": {
+      "IntValue": 14
+    }
+  },
+  {
+    "ConstValueName": "GridFight_WeeklyScore_StartDate",
+    "Value": {
+      "StringValue": "2025-08-18 04:00:00"
+    }
+  },
+  {
+    "ConstValueName": "GridFight_WeeklyScore_PreEndDate",
+    "Value": {
+      "StringValue": "2026-04-22 06:00:00"
+    }
+  },
+  {
+    "ConstValueName": "GridFight_SeasonName",
+    "Value": {
+      "StringValue": "UIText_GridFight_SeasonName"
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AugmentDesc",
+    "Value": {
+      "StringValue": "NodeDesc_Augment"
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AugmentIcon",
+    "Value": {
+      "StringValue": "SpriteOutput/GridFight/ProgressIcon/GridFightProgressIconBuff.png"
+    }
+  },
+  {
+    "ConstValueName": "GridFight_TutorialStage_AddRank",
+    "Value": {
+      "MapValue": {
+        "1": {
+          "IntValue": 1
+        },
+        "2": {
+          "IntValue": 4
+        }
+      }
+    }
+  },
+  {
+    "ConstValueName": "GridFight_OC_UnlockQuest",
+    "Value": {
+      "IntValue": 7302115
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AssistantMessage_Time",
+    "Value": {
+      "IntValue": 3000
+    }
+  },
+  {
+    "ConstValueName": "GridFight_TutorialStage_BackTo3C",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 1
+        },
+        {
+          "IntValue": 2
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_TraitEffect_1003",
+    "Value": {
+      "IntValue": 10031
+    }
+  },
+  {
+    "ConstValueName": "GridFight_TraitEffect_1008",
+    "Value": {
+      "IntValue": 10081
+    }
+  },
+  {
+    "ConstValueName": "GridFight_TraitEffect_1012",
+    "Value": {
+      "IntValue": 10121
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameRef_TermLevelList",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 5
+        },
+        {
+          "IntValue": 7
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_FirstPlay_JsonPath",
+    "Value": {
+      "StringValue": "Config/Level/GridFight/Tutorial/GridFightTutorial3.json"
+    }
+  },
+  {
+    "ConstValueName": "GridFight_ADPage_IsShowUpdate",
+    "Value": {
+      "IntValue": 0
+    }
+  },
+  {
+    "ConstValueName": "GridFight_ADPage_IsShowTimeOverHint",
+    "Value": {
+      "IntValue": 0
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Preview_Division",
+    "Value": {
+      "IntValue": -1
+    }
+  },
+  {
+    "ConstValueName": "GridFight_FirstPlay_StageRouteID",
+    "Value": {
+      "IntValue": 803
+    }
+  },
+  {
+    "ConstValueName": "GridFight_FirstPlay_GameRef",
+    "Value": {
+      "StringValue": "68becc31b2a042c42439446e"
+    }
+  },
+  {
+    "ConstValueName": "GridFight_ContentID",
+    "Value": {
+      "IntValue": 171002
+    }
+  },
+  {
+    "ConstValueName": "GridFight_OrbKeepTime",
+    "Value": {
+      "IntValue": 700
+    }
+  },
+  {
+    "ConstValueName": "GridFight_PhainonEquipPreset",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 350202
+        },
+        {
+          "IntValue": 35030606
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_WeeklyScore_DestroyItemList",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 110
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_girl_hero_special_avatar_id_map",
+    "Value": {
+      "MapValue": {
+        "8008": {
+          "IntValue": 3708008
+        },
+        "8010": {
+          "IntValue": 3708010
+        },
+        "8012": {
+          "IntValue": 3708012
+        }
+      }
+    }
+  },
+  {
+    "ConstValueName": "GridFight_InitialExceptRoleIdList",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 15062
+        },
+        {
+          "IntValue": 15063
+        },
+        {
+          "IntValue": 12041
+        },
+        {
+          "IntValue": 12042
+        },
+        {
+          "IntValue": 141402
+        },
+        {
+          "IntValue": 151122
+        },
+        {
+          "IntValue": 151132
+        },
+        {
+          "IntValue": 160102
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Elation_AhaPic",
+    "Value": {
+      "StringValue": "SpriteOutput/AvatarIcon/NPC/GridFightNpc_Aha.png"
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Elation_AhaPicSmall",
+    "Value": {
+      "StringValue": "SpriteOutput/AvatarRoundIcon/BattleEvent_Elation.png"
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Elation_AhaName",
+    "Value": {
+      "StringValue": "UIText_GridFight_Elation_AhaName"
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Elation_NotRecommendEquip",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 47030105
+        },
+        {
+          "IntValue": 47030108
+        },
+        {
+          "IntValue": 35030308
+        },
+        {
+          "IntValue": 47030408
+        },
+        {
+          "IntValue": 35030506
+        },
+        {
+          "IntValue": 35030808
+        },
+        {
+          "IntValue": 47040105
+        },
+        {
+          "IntValue": 47040108
+        },
+        {
+          "IntValue": 35040308
+        },
+        {
+          "IntValue": 47040408
+        },
+        {
+          "IntValue": 35040506
+        },
+        {
+          "IntValue": 35040808
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Hack_Rank3",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 352301
+        },
+        {
+          "IntValue": 352302
+        },
+        {
+          "IntValue": 352303
+        },
+        {
+          "IntValue": 352304
+        },
+        {
+          "IntValue": 353301
+        },
+        {
+          "IntValue": 353302
+        },
+        {
+          "IntValue": 353303
+        },
+        {
+          "IntValue": 353304
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Hack_Rank4",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 352401
+        },
+        {
+          "IntValue": 352402
+        },
+        {
+          "IntValue": 352404
+        },
+        {
+          "IntValue": 352405
+        },
+        {
+          "IntValue": 352406
+        },
+        {
+          "IntValue": 353401
+        },
+        {
+          "IntValue": 353402
+        },
+        {
+          "IntValue": 353403
+        },
+        {
+          "IntValue": 353404
+        },
+        {
+          "IntValue": 353405
+        },
+        {
+          "IntValue": 353406
+        },
+        {
+          "IntValue": 353407
+        },
+        {
+          "IntValue": 353408
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Hack_Rank5",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 352501
+        },
+        {
+          "IntValue": 352502
+        },
+        {
+          "IntValue": 352503
+        },
+        {
+          "IntValue": 352504
+        },
+        {
+          "IntValue": 352505
+        },
+        {
+          "IntValue": 352506
+        },
+        {
+          "IntValue": 352507
+        },
+        {
+          "IntValue": 353501
+        },
+        {
+          "IntValue": 353502
+        },
+        {
+          "IntValue": 353503
+        },
+        {
+          "IntValue": 353504
+        },
+        {
+          "IntValue": 353505
+        },
+        {
+          "IntValue": 353506
+        },
+        {
+          "IntValue": 353507
+        },
+        {
+          "IntValue": 353508
+        },
+        {
+          "IntValue": 353601
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Enhance_SpEffect_RoleList",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 1307
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Elation_GoldTrashOrb",
+    "Value": {
+      "IntValue": 122007
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Hero_FrontChangeHint",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 8007
+        },
+        {
+          "StringValue": "UIText_GridFight_MainCharacter_Change"
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Hero_BackChangeHint",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 8009
+        },
+        {
+          "StringValue": "UIText_GridFight_MainCharacter_Change2"
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameFormation_Title_Max",
+    "Value": {
+      "IntValue": 100
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameFormation_Detail_Max",
+    "Value": {
+      "IntValue": 1000
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameFormation_Code_Max",
+    "Value": {
+      "IntValue": 650
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Ref_Id_Str_Max_Length",
+    "Value": {
+      "IntValue": 24
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameFormation_Slot_Num",
+    "Value": {
+      "IntValue": 10
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameFormation_Save_Time",
+    "Value": {
+      "IntValue": 300
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameFormation_Role_DragAngle",
+    "Value": {
+      "IntValue": 50
+    }
+  },
+  {
+    "ConstValueName": "GridFight_GameFormation_Equip_DragAngle",
+    "Value": {
+      "IntValue": 60
+    }
+  },
+  {
+    "ConstValueName": "GridFight_FateEquip_Normal",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 352601
+        },
+        {
+          "IntValue": 352602
+        },
+        {
+          "IntValue": 352603
+        },
+        {
+          "IntValue": 352604
+        },
+        {
+          "IntValue": 352605
+        },
+        {
+          "IntValue": 352607
+        },
+        {
+          "IntValue": 352608
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_FateEquip_Error",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 352701
+        },
+        {
+          "IntValue": 352702
+        },
+        {
+          "IntValue": 352703
+        },
+        {
+          "IntValue": 352704
+        },
+        {
+          "IntValue": 352705
+        },
+        {
+          "IntValue": 352706
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_FateEquip_Excellent",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 352801
+        },
+        {
+          "IntValue": 352802
+        },
+        {
+          "IntValue": 352803
+        },
+        {
+          "IntValue": 352804
+        },
+        {
+          "IntValue": 352606
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_SeasonUpdate_DescSwitch",
+    "Value": {
+      "MapValue": {
+        "7110501": {
+          "StringValue": "UIText_GridFightActivityPanel_SeasonUpdatedModuleSwitch"
+        }
+      }
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarDressImplantsNum",
+    "Value": {
+      "IntValue": 1
+    }
+  },
+  {
+    "ConstValueName": "GridFightS2_SpotLightReplace_Resource_ID",
+    "Value": {
+      "IntValue": 3
+    }
+  },
+  {
+    "ConstValueName": "GridFight_IsDoubleSeasonExp",
+    "Value": {
+      "IntValue": 0
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Tutorial_Main_Mission_Id",
+    "Value": {
+      "IntValue": 8037100
+    }
+  },
+  {
+    "ConstValueName": "GridFight_DefaultPlayerLevelMax",
+    "Value": {
+      "IntValue": 10
+    }
+  },
+  {
+    "ConstValueName": "GridFightS2_TraitblazeCoin_Resource_ID",
+    "Value": {
+      "IntValue": 4
+    }
+  },
+  {
+    "ConstValueName": "GridFight_ShowSubTraitName_TraitList",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 100302
+        },
+        {
+          "IntValue": 200502
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_TanTao_Level",
+    "Value": {
+      "IntValue": 3
+    }
+  },
+  {
+    "ConstValueName": "GridFight_TanTao_AffixList",
+    "Value": {
+      "MapValue": {}
+    }
+  },
+  {
+    "ConstValueName": "GridFight_FeiYingSimpleDescList_1",
+    "Value": {
+      "ArrayValue": [
+        {
+          "StringValue": "UIText_GridFightS2_FeiYingSimpleDesc_Front1"
+        },
+        {
+          "StringValue": "UIText_GridFightS2_FeiYingSimpleDesc_Back1"
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_FeiYingSimpleDescList_2",
+    "Value": {
+      "ArrayValue": [
+        {
+          "StringValue": "UIText_GridFightS2_FeiYingSimpleDesc_Front2"
+        },
+        {
+          "StringValue": "UIText_GridFightS2_FeiYingSimpleDesc_Back2"
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_FeiYingSimpleDescList_3",
+    "Value": {
+      "ArrayValue": [
+        {
+          "StringValue": "UIText_GridFightS2_FeiYingSimpleDesc_Front3"
+        },
+        {
+          "StringValue": "UIText_GridFightS2_FeiYingSimpleDesc_Back3"
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_TanTao_ProgressValueList",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 2
+        },
+        {
+          "IntValue": 3
+        },
+        {
+          "IntValue": 10
+        },
+        {
+          "IntValue": 15
+        },
+        {
+          "IntValue": 20
+        },
+        {
+          "IntValue": 25
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_TanTao_HPProgressValueList",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 0
+        },
+        {
+          "IntValue": 0
+        },
+        {
+          "IntValue": 0
+        },
+        {
+          "IntValue": 0
+        },
+        {
+          "IntValue": 100
+        },
+        {
+          "IntValue": 100
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Aha_Level_SavedValueKey",
+    "Value": {
+      "StringValue": "GP_Avatar_S2_Aha_00"
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Aha_No_Star_Role_IDList",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 151112
+        },
+        {
+          "IntValue": 151122
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_EquipAtlas_BanList",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 350112
+        },
+        {
+          "IntValue": 350113
+        },
+        {
+          "IntValue": 350114
+        },
+        {
+          "IntValue": 350115
+        },
+        {
+          "IntValue": 350116
+        },
+        {
+          "IntValue": 350117
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_SevenPriceRoleIdList",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 151132
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Default_Emblem_List",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 355200502
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_S1_Tutorial_Quest_List",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 7303101
+        },
+        {
+          "IntValue": 7303102
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_NewTutorial_Quest_List",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 7303201
+        },
+        {
+          "IntValue": 7303202
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_Trait_Emblem_List",
+    "Value": {
+      "MapValue": {
+        "2005021": {
+          "IntValue": 355200502
+        },
+        "2005022": {
+          "IntValue": 3552005022
+        }
+      }
+    }
+  }
+]

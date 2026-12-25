@@ -4900,6 +4900,115 @@
 				151501
 			]
 		},
+		"1601": {
+			"avatar_id": 1601,
+			"level": 80,
+			"promotion": 6,
+			"sp_max": 100,
+			"sp_value": 100,
+			"techniques": [
+				160101,
+				160102
+			],
+			"data": {
+				"rank": 6,
+				"skills": {
+					"1601001": 6,
+					"1601002": 10,
+					"1601003": 10,
+					"1601004": 10,
+					"1601007": 1,
+					"1601101": 1,
+					"1601102": 1,
+					"1601103": 1,
+					"1601201": 1,
+					"1601202": 1,
+					"1601203": 1,
+					"1601204": 1,
+					"1601205": 1,
+					"1601206": 1,
+					"1601207": 1,
+					"1601208": 1,
+					"1601209": 1,
+					"1601210": 1,
+					"1601428": 10
+				},
+				"skills_by_anchor_type": {
+					"1": 6,
+					"2": 10,
+					"3": 10,
+					"4": 10,
+					"5": 1,
+					"6": 1,
+					"7": 1,
+					"8": 1,
+					"9": 1,
+					"10": 1,
+					"11": 1,
+					"12": 1,
+					"13": 1,
+					"14": 1,
+					"15": 1,
+					"16": 1,
+					"17": 1,
+					"18": 1,
+					"24": 10
+				}
+			}
+		},
+		"1602": {
+			"avatar_id": 1602,
+			"level": 80,
+			"promotion": 6,
+			"sp_max": 220,
+			"sp_value": 220,
+			"techniques": [
+				160201
+			],
+			"data": {
+				"rank": 6,
+				"skills": {
+					"1602001": 6,
+					"1602002": 10,
+					"1602003": 10,
+					"1602004": 10,
+					"1602007": 1,
+					"1602101": 1,
+					"1602102": 1,
+					"1602103": 1,
+					"1602201": 1,
+					"1602202": 1,
+					"1602203": 1,
+					"1602204": 1,
+					"1602205": 1,
+					"1602206": 1,
+					"1602207": 1,
+					"1602208": 1,
+					"1602209": 1,
+					"1602210": 1
+				},
+				"skills_by_anchor_type": {
+					"1": 6,
+					"2": 10,
+					"3": 10,
+					"4": 10,
+					"5": 1,
+					"6": 1,
+					"7": 1,
+					"8": 1,
+					"9": 1,
+					"10": 1,
+					"11": 1,
+					"12": 1,
+					"13": 1,
+					"14": 1,
+					"15": 1,
+					"16": 1,
+					"17": 1,
+					"18": 1
+				}
+			}
+		},
 		"8001": {
 			"avatar_id": 8001,
 			"data": {
@@ -5443,6 +5552,116 @@
 				800901,
 				800902
 			]
+		},
+		"8011": {
+			"avatar_id": 8011,
+			"level": 80,
+			"promotion": 6,
+			"sp_max": 110,
+			"sp_value": 110,
+			"techniques": [
+				801101
+			],
+			"data": {
+				"rank": 6,
+				"skills": {
+					"8011001": 6,
+					"8011002": 10,
+					"8011003": 10,
+					"8011004": 10,
+					"8011007": 1,
+					"8011101": 1,
+					"8011102": 1,
+					"8011103": 1,
+					"8011201": 1,
+					"8011202": 1,
+					"8011203": 1,
+					"8011204": 1,
+					"8011205": 1,
+					"8011206": 1,
+					"8011207": 1,
+					"8011208": 1,
+					"8011209": 1,
+					"8011210": 1,
+					"8011428": 10
+				},
+				"skills_by_anchor_type": {
+					"1": 6,
+					"2": 10,
+					"3": 10,
+					"4": 10,
+					"5": 1,
+					"6": 1,
+					"7": 1,
+					"8": 1,
+					"9": 1,
+					"10": 1,
+					"11": 1,
+					"12": 1,
+					"13": 1,
+					"14": 1,
+					"15": 1,
+					"16": 1,
+					"17": 1,
+					"18": 1,
+					"24": 10
+				}
+			}
+		},
+		"8012": {
+			"avatar_id": 8012,
+			"level": 80,
+			"promotion": 6,
+			"sp_max": 110,
+			"sp_value": 110,
+			"techniques": [
+				801101
+			],
+			"data": {
+				"rank": 6,
+				"skills": {
+					"8012001": 6,
+					"8012002": 10,
+					"8012003": 10,
+					"8012004": 10,
+					"8012007": 1,
+					"8012101": 1,
+					"8012102": 1,
+					"8012103": 1,
+					"8012201": 1,
+					"8012202": 1,
+					"8012203": 1,
+					"8012204": 1,
+					"8012205": 1,
+					"8012206": 1,
+					"8012207": 1,
+					"8012208": 1,
+					"8012209": 1,
+					"8012210": 1,
+					"8012428": 10
+				},
+				"skills_by_anchor_type": {
+					"1": 6,
+					"2": 10,
+					"3": 10,
+					"4": 10,
+					"5": 1,
+					"6": 1,
+					"7": 1,
+					"8": 1,
+					"9": 1,
+					"10": 1,
+					"11": 1,
+					"12": 1,
+					"13": 1,
+					"14": 1,
+					"15": 1,
+					"16": 1,
+					"17": 1,
+					"18": 1,
+					"24": 10
+				}
+			}
 		}
 	},
 	"relics": [
@@ -42110,6 +42329,726 @@
 			"relic_id": 63176,
 			"main_affix_id": 2,
 			"relic_set_id": 317
+		},
+		{
+			"level": 15,
+			"relic_id": 61361,
+			"relic_set_id": 136,
+			"main_affix_id": 1,
+			"equip_avatar": 1601,
+			"internal_uid": 1286,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 8,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 9,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 2
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 61362,
+			"relic_set_id": 136,
+			"main_affix_id": 1,
+			"equip_avatar": 1601,
+			"internal_uid": 1287,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 9,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 8,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 2
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 61363,
+			"relic_set_id": 136,
+			"main_affix_id": 4,
+			"equip_avatar": 1601,
+			"internal_uid": 1288,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 9,
+					"count": 3,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 12,
+					"count": 2,
+					"step": 2
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 61364,
+			"relic_set_id": 136,
+			"main_affix_id": 4,
+			"equip_avatar": 1601,
+			"internal_uid": 1289,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 8,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 9,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 12,
+					"count": 2,
+					"step": 1
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 63315,
+			"relic_set_id": 331,
+			"main_affix_id": 5,
+			"equip_avatar": 1601,
+			"internal_uid": 1290,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 8,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 9,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 2
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 63316,
+			"relic_set_id": 331,
+			"main_affix_id": 1,
+			"equip_avatar": 1601,
+			"internal_uid": 1291,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 9,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 8,
+					"count": 2,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 1
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 61361,
+			"relic_set_id": 136,
+			"main_affix_id": 1,
+			"equip_avatar": 1602,
+			"internal_uid": 1292,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 7,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 11,
+					"count": 2,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 9,
+					"count": 2,
+					"step": 1
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 61362,
+			"relic_set_id": 136,
+			"main_affix_id": 1,
+			"equip_avatar": 1602,
+			"internal_uid": 1293,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 5,
+					"count": 3,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 9,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 11,
+					"count": 2,
+					"step": 2
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 61363,
+			"relic_set_id": 136,
+			"main_affix_id": 2,
+			"equip_avatar": 1602,
+			"internal_uid": 1294,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 7,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 11,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 9,
+					"count": 2,
+					"step": 1
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 61364,
+			"relic_set_id": 136,
+			"main_affix_id": 4,
+			"equip_avatar": 1602,
+			"internal_uid": 1295,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 9,
+					"count": 2,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 11,
+					"count": 2,
+					"step": 1
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 63325,
+			"relic_set_id": 332,
+			"main_affix_id": 2,
+			"equip_avatar": 1602,
+			"internal_uid": 1296,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 5,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 11,
+					"count": 2,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 9,
+					"count": 2,
+					"step": 1
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 63326,
+			"relic_set_id": 332,
+			"main_affix_id": 2,
+			"equip_avatar": 1602,
+			"internal_uid": 1297,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 7,
+					"count": 3,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 9,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 11,
+					"count": 2,
+					"step": 2
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 61361,
+			"relic_set_id": 136,
+			"main_affix_id": 1,
+			"equip_avatar": 8011,
+			"internal_uid": 1298,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 8,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 9,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 2
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 61362,
+			"relic_set_id": 136,
+			"main_affix_id": 1,
+			"equip_avatar": 8011,
+			"internal_uid": 1299,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 9,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 8,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 2
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 61363,
+			"relic_set_id": 136,
+			"main_affix_id": 4,
+			"equip_avatar": 8011,
+			"internal_uid": 1300,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 9,
+					"count": 3,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 12,
+					"count": 2,
+					"step": 2
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 61364,
+			"relic_set_id": 136,
+			"main_affix_id": 4,
+			"equip_avatar": 8011,
+			"internal_uid": 1301,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 8,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 9,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 12,
+					"count": 2,
+					"step": 1
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 63325,
+			"relic_set_id": 332,
+			"main_affix_id": 8,
+			"equip_avatar": 8011,
+			"internal_uid": 1302,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 8,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 9,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 2
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 63326,
+			"relic_set_id": 332,
+			"main_affix_id": 4,
+			"equip_avatar": 8011,
+			"internal_uid": 1303,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 9,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 8,
+					"count": 2,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 1
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 61361,
+			"relic_set_id": 136,
+			"main_affix_id": 1,
+			"equip_avatar": 8012,
+			"internal_uid": 1304,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 8,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 9,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 2
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 61362,
+			"relic_set_id": 136,
+			"main_affix_id": 1,
+			"equip_avatar": 8012,
+			"internal_uid": 1305,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 9,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 8,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 2
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 61363,
+			"relic_set_id": 136,
+			"main_affix_id": 4,
+			"equip_avatar": 8012,
+			"internal_uid": 1306,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 9,
+					"count": 3,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 12,
+					"count": 2,
+					"step": 2
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 61364,
+			"relic_set_id": 136,
+			"main_affix_id": 4,
+			"equip_avatar": 8012,
+			"internal_uid": 1307,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 8,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 9,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 12,
+					"count": 2,
+					"step": 1
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 63325,
+			"relic_set_id": 332,
+			"main_affix_id": 8,
+			"equip_avatar": 8012,
+			"internal_uid": 1308,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 8,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 9,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 2
+				}
+			]
+		},
+		{
+			"level": 15,
+			"relic_id": 63326,
+			"relic_set_id": 332,
+			"main_affix_id": 4,
+			"equip_avatar": 8012,
+			"internal_uid": 1309,
+			"sub_affixes": [
+				{
+					"sub_affix_id": 9,
+					"count": 3,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 8,
+					"count": 2,
+					"step": 2
+				},
+				{
+					"sub_affix_id": 7,
+					"count": 2,
+					"step": 1
+				},
+				{
+					"sub_affix_id": 5,
+					"count": 2,
+					"step": 1
+				}
+			]
 		}
 	],
 	"lightcones": [
@@ -43784,6 +44723,38 @@
 			"level": 80,
 			"promotion": 6,
 			"rank": 5
+		},
+		{
+			"level": 80,
+			"item_id": 23068,
+			"equip_avatar": 1601,
+			"rank": 5,
+			"promotion": 6,
+			"internal_uid": 210
+		},
+		{
+			"level": 80,
+			"item_id": 23067,
+			"equip_avatar": 1602,
+			"rank": 5,
+			"promotion": 6,
+			"internal_uid": 211
+		},
+		{
+			"level": 80,
+			"item_id": 23070,
+			"equip_avatar": 8011,
+			"rank": 5,
+			"promotion": 6,
+			"internal_uid": 212
+		},
+		{
+			"level": 80,
+			"item_id": 23070,
+			"equip_avatar": 8012,
+			"rank": 5,
+			"promotion": 6,
+			"internal_uid": 213
 		}
 	],
 	"battle_config": {

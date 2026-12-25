@@ -963,28 +963,32 @@ bool Tables::load(const std::vector<std::string>& sources) {
         challengeFloors("ChallengeStoryMazeConfig.json", ChallengeKind::Story);
         challengeFloors("ChallengeBossMazeConfig.json", ChallengeKind::Boss);
 
-        for (const json* row : table("ChallengeMazeTierceConfig.json")) {
-            uint32_t id = u32(*row, "ID");
-            if (id == 0 || challengeTierces_.count(id) != 0) continue;
-            ChallengeTierceInfo info;
-            info.id = id;
-            info.preChallengeId = u32(*row, "PreChallengeMazeID");
-            info.mapEntranceId = u32(*row, "MapEntranceID");
-            info.mazeGroupId = u32(*row, "MazeGroupID");
-            info.roundLimit = u32(*row, "GNOOAGPBNLD");
-            info.targetIds = u32List(*row, "ChallengeTargetID");
-            std::vector<uint32_t> configs = u32List(*row, "ConfigList");
-            std::vector<uint32_t> npcs = u32List(*row, "NpcMonsterIDList");
-            std::vector<uint32_t> events = u32List(*row, "EventIDList");
-            for (size_t i = 0; i < configs.size(); ++i) {
-                ChallengeMonster monster;
-                monster.configId = configs[i];
-                monster.npcMonsterId = i < npcs.size() ? npcs[i] : 0;
-                monster.eventId = i < events.size() ? events[i] : 0;
-                info.monsters.push_back(monster);
+        auto challengeTierces = [&](const char* file) {
+            for (const json* row : table(file)) {
+                uint32_t id = u32(*row, "ID");
+                if (id == 0 || challengeTierces_.count(id) != 0) continue;
+                ChallengeTierceInfo info;
+                info.id = id;
+                info.preChallengeId = u32(*row, "PreChallengeMazeID");
+                info.mapEntranceId = u32(*row, "MapEntranceID");
+                info.mazeGroupId = u32(*row, "MazeGroupID");
+                info.roundLimit = u32(*row, "GNOOAGPBNLD");
+                info.targetIds = u32List(*row, "ChallengeTargetID");
+                std::vector<uint32_t> configs = u32List(*row, "ConfigList");
+                std::vector<uint32_t> npcs = u32List(*row, "NpcMonsterIDList");
+                std::vector<uint32_t> events = u32List(*row, "EventIDList");
+                for (size_t i = 0; i < configs.size(); ++i) {
+                    ChallengeMonster monster;
+                    monster.configId = configs[i];
+                    monster.npcMonsterId = i < npcs.size() ? npcs[i] : 0;
+                    monster.eventId = i < events.size() ? events[i] : 0;
+                    info.monsters.push_back(monster);
+                }
+                if (info.preChallengeId != 0) challengeTierces_.emplace(id, std::move(info));
             }
-            if (info.preChallengeId != 0) challengeTierces_.emplace(id, std::move(info));
-        }
+        };
+        challengeTierces("ChallengeMazeTierce.json");
+        challengeTierces("ChallengeMazeTierceConfig.json");
 
         for (const json* row : table("ChallengeStoryMazeExtra.json")) {
             uint32_t id = u32(*row, "ID");

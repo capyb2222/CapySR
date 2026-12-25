@@ -24,9 +24,19 @@ bool flag(const json& row, const char* key) {
     return it->is_boolean() ? it->get<bool>() : (it->is_number() && it->get<double>() != 0);
 }
 
-std::string str(const json& row, const char* key) {
+const json* unwrapValue(const json& value) {
+    if (!value.is_object()) return &value;
+    for (const char* key : {"IntValue", "DoubleValue", "FloatValue", "StringValue", "BoolValue",
+                            "ArrayValue", "MapValue"}) {
+        auto it = value.find(key);
+        if (it != value.end()) return &*it;
+    }
+    return &value;
+}
+
+std::string str(const json& row, const char* key, const char* fallback = "") {
     auto it = row.find(key);
-    return it != row.end() && it->is_string() ? it->get<std::string>() : std::string();
+    return it != row.end() && it->is_string() ? it->get<std::string>() : std::string(fallback);
 }
 
 std::vector<uint32_t> u32List(const json& row, const char* key) {
@@ -177,10 +187,10 @@ const GridFightDivision* GridFight::highestDivision() const {
 }
 
 uint32_t GridFight::routeFor(const GridFightDivision& division) const {
-    if (standardRouteId_ != 0) return standardRouteId_;
     uint32_t tier = division.level > 0 ? division.level - 1 : 0;
     uint32_t routeId = division.seasonId * 1000 + tier * 100;
     if (routes_.count(routeId) != 0) return routeId;
+    if (standardRouteId_ != 0) return standardRouteId_;
     uint32_t fallback = division.seasonId * 1000;
     return routes_.count(fallback) != 0 ? fallback : 0;
 }
@@ -213,12 +223,16 @@ bool GridFight::load(const std::vector<std::string>& sources) {
             auto key = row.find("ConstValueName");
             auto value = row.find("Value");
             if (key == row.end() || value == row.end() || !key->is_string()) continue;
+            const json& resolved = *unwrapValue(*value);
             std::vector<uint32_t> numbers;
-            if (value->is_number()) {
-                numbers.push_back(value->get<double>() > 0 ? value->get<uint32_t>() : 0);
-            } else if (value->is_array()) {
-                for (const json& e : *value) {
-                    if (e.is_number()) numbers.push_back(e.get<double>() > 0 ? e.get<uint32_t>() : 0);
+            if (resolved.is_number()) {
+                numbers.push_back(resolved.get<double>() > 0 ? resolved.get<uint32_t>() : 0);
+            } else if (resolved.is_array()) {
+                for (const json& e : resolved) {
+                    const json& item = *unwrapValue(e);
+                    if (item.is_number()) {
+                        numbers.push_back(item.get<double>() > 0 ? item.get<uint32_t>() : 0);
+                    }
                 }
             } else {
                 continue;
@@ -279,9 +293,9 @@ bool GridFight::load(const std::vector<std::string>& sources) {
         GridFightEquipment equipment;
         equipment.id = u32(row, "ID");
         equipment.category = str(row, "EquipCategory");
-        equipment.type = str(row, "EquipType");
-        equipment.dressRule = str(row, "DressRule");
-        equipment.equipFunc = str(row, "EquipFunc");
+        equipment.type = str(row, "EquipType", "Normal");
+        equipment.dressRule = str(row, "DressRule", "DressRuleNotUnique");
+        equipment.equipFunc = str(row, "EquipFunc", "None");
         equipment.dressRuleParams = u32List(row, "DressRuleParamList");
         equipment.equipFuncParams = u32List(row, "EquipFuncParamList");
         equipment.tags = u32List(row, "EquipmentTagList");
@@ -358,7 +372,7 @@ bool GridFight::load(const std::vector<std::string>& sources) {
     excludedRoutes.push_back(constant("GridFight_FirstPlay_StageRouteID"));
     size_t bestNodeCount = 0;
     for (const auto& [id, nodes] : routes_) {
-        if (nodes.empty()) continue;
+        if (nodes.empty() || id / 1000 != season_) continue;
         if (std::find(excludedRoutes.begin(), excludedRoutes.end(), id) != excludedRoutes.end()) continue;
         if (nodes.size() > bestNodeCount ||
             (nodes.size() == bestNodeCount && id > standardRouteId_)) {
@@ -369,7 +383,7 @@ bool GridFight::load(const std::vector<std::string>& sources) {
     if (standardRouteId_ == 0) {
         bestNodeCount = 0;
         for (const auto& [id, nodes] : routes_) {
-            if (nodes.empty()) continue;
+            if (nodes.empty() || id / 1000 != season_) continue;
             if (nodes.size() > bestNodeCount ||
                 (nodes.size() == bestNodeCount && id > standardRouteId_)) {
                 bestNodeCount = nodes.size();

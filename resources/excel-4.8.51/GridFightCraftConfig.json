@@ -1,0 +1,785 @@
+[
+  {
+    "CraftID": 1,
+    "ID": 35030101,
+    "CraftEquipID": 35030101,
+    "CostEquipList": [
+      350201,
+      350201
+    ]
+  },
+  {
+    "CraftID": 2,
+    "ID": 35030102,
+    "CraftEquipID": 35030102,
+    "CostEquipList": [
+      350202,
+      350201
+    ]
+  },
+  {
+    "CraftID": 3,
+    "ID": 35030103,
+    "CraftEquipID": 35030103,
+    "CostEquipList": [
+      350203,
+      350201
+    ]
+  },
+  {
+    "CraftID": 4,
+    "ID": 35030104,
+    "CraftEquipID": 35030104,
+    "CostEquipList": [
+      350204,
+      350201
+    ]
+  },
+  {
+    "CraftID": 5,
+    "ID": 35030105,
+    "CraftEquipID": 35030105,
+    "CostEquipList": [
+      350205,
+      350201
+    ]
+  },
+  {
+    "CraftID": 6,
+    "ID": 35030106,
+    "CraftEquipID": 35030106,
+    "CostEquipList": [
+      350206,
+      350201
+    ]
+  },
+  {
+    "CraftID": 7,
+    "ID": 35030107,
+    "CraftEquipID": 35030107,
+    "CostEquipList": [
+      350207,
+      350201
+    ]
+  },
+  {
+    "CraftID": 8,
+    "ID": 35030108,
+    "CraftEquipID": 35030108,
+    "CostEquipList": [
+      350208,
+      350201
+    ]
+  },
+  {
+    "CraftID": 9,
+    "ID": 35030202,
+    "CraftEquipID": 35030202,
+    "CostEquipList": [
+      350202,
+      350202
+    ]
+  },
+  {
+    "CraftID": 10,
+    "ID": 35030203,
+    "CraftEquipID": 35030203,
+    "CostEquipList": [
+      350203,
+      350202
+    ]
+  },
+  {
+    "CraftID": 11,
+    "ID": 35030204,
+    "CraftEquipID": 35030204,
+    "CostEquipList": [
+      350204,
+      350202
+    ]
+  },
+  {
+    "CraftID": 12,
+    "ID": 35030205,
+    "CraftEquipID": 35030205,
+    "CostEquipList": [
+      350205,
+      350202
+    ]
+  },
+  {
+    "CraftID": 13,
+    "ID": 35030206,
+    "CraftEquipID": 35030206,
+    "CostEquipList": [
+      350206,
+      350202
+    ]
+  },
+  {
+    "CraftID": 14,
+    "ID": 35030207,
+    "CraftEquipID": 35030207,
+    "CostEquipList": [
+      350207,
+      350202
+    ]
+  },
+  {
+    "CraftID": 15,
+    "ID": 35030208,
+    "CraftEquipID": 35030208,
+    "CostEquipList": [
+      350208,
+      350202
+    ]
+  },
+  {
+    "CraftID": 16,
+    "ID": 35030303,
+    "CraftEquipID": 35030303,
+    "CostEquipList": [
+      350203,
+      350203
+    ]
+  },
+  {
+    "CraftID": 17,
+    "ID": 35030304,
+    "CraftEquipID": 35030304,
+    "CostEquipList": [
+      350204,
+      350203
+    ]
+  },
+  {
+    "CraftID": 18,
+    "ID": 35030305,
+    "CraftEquipID": 35030305,
+    "CostEquipList": [
+      350205,
+      350203
+    ]
+  },
+  {
+    "CraftID": 19,
+    "ID": 35030306,
+    "CraftEquipID": 35030306,
+    "CostEquipList": [
+      350206,
+      350203
+    ]
+  },
+  {
+    "CraftID": 20,
+    "ID": 35030307,
+    "CraftEquipID": 35030307,
+    "CostEquipList": [
+      350207,
+      350203
+    ]
+  },
+  {
+    "CraftID": 21,
+    "ID": 35030308,
+    "CraftEquipID": 35030308,
+    "CostEquipList": [
+      350208,
+      350203
+    ]
+  },
+  {
+    "CraftID": 22,
+    "ID": 35030404,
+    "CraftEquipID": 35030404,
+    "CostEquipList": [
+      350204,
+      350204
+    ]
+  },
+  {
+    "CraftID": 23,
+    "ID": 35030405,
+    "CraftEquipID": 35030405,
+    "CostEquipList": [
+      350205,
+      350204
+    ]
+  },
+  {
+    "CraftID": 24,
+    "ID": 35030406,
+    "CraftEquipID": 35030406,
+    "CostEquipList": [
+      350206,
+      350204
+    ]
+  },
+  {
+    "CraftID": 25,
+    "ID": 35030407,
+    "CraftEquipID": 35030407,
+    "CostEquipList": [
+      350207,
+      350204
+    ]
+  },
+  {
+    "CraftID": 26,
+    "ID": 35030408,
+    "CraftEquipID": 35030408,
+    "CostEquipList": [
+      350208,
+      350204
+    ]
+  },
+  {
+    "CraftID": 27,
+    "ID": 35030505,
+    "CraftEquipID": 35030505,
+    "CostEquipList": [
+      350205,
+      350205
+    ]
+  },
+  {
+    "CraftID": 28,
+    "ID": 35030506,
+    "CraftEquipID": 35030506,
+    "CostEquipList": [
+      350206,
+      350205
+    ]
+  },
+  {
+    "CraftID": 29,
+    "ID": 35030507,
+    "CraftEquipID": 35030507,
+    "CostEquipList": [
+      350207,
+      350205
+    ]
+  },
+  {
+    "CraftID": 30,
+    "ID": 35030508,
+    "CraftEquipID": 35030508,
+    "CostEquipList": [
+      350208,
+      350205
+    ]
+  },
+  {
+    "CraftID": 31,
+    "ID": 35030606,
+    "CraftEquipID": 35030606,
+    "CostEquipList": [
+      350206,
+      350206
+    ]
+  },
+  {
+    "CraftID": 32,
+    "ID": 35030607,
+    "CraftEquipID": 35030607,
+    "CostEquipList": [
+      350207,
+      350206
+    ]
+  },
+  {
+    "CraftID": 33,
+    "ID": 35030608,
+    "CraftEquipID": 35030608,
+    "CostEquipList": [
+      350208,
+      350206
+    ]
+  },
+  {
+    "CraftID": 34,
+    "ID": 35030707,
+    "CraftEquipID": 35030707,
+    "CostEquipList": [
+      350207,
+      350207
+    ]
+  },
+  {
+    "CraftID": 35,
+    "ID": 35030708,
+    "CraftEquipID": 35030708,
+    "CostEquipList": [
+      350208,
+      350207
+    ]
+  },
+  {
+    "CraftID": 36,
+    "ID": 35030808,
+    "CraftEquipID": 35030808,
+    "CostEquipList": [
+      350208,
+      350208
+    ]
+  },
+  {
+    "CraftID": 37,
+    "ID": 350701,
+    "CraftEquipID": 350701,
+    "CostEquipList": [
+      350601,
+      350601
+    ]
+  },
+  {
+    "CraftID": 38,
+    "ID": 350701,
+    "CraftEquipID": 350701,
+    "CostEquipList": [
+      350601,
+      350602
+    ]
+  },
+  {
+    "CraftID": 39,
+    "ID": 350701,
+    "CraftEquipID": 350701,
+    "CostEquipList": [
+      350602,
+      350602
+    ]
+  },
+  {
+    "CraftID": 41,
+    "ID": 35051003,
+    "CraftEquipID": 35051003,
+    "CostEquipList": [
+      350601,
+      350208
+    ]
+  },
+  {
+    "CraftID": 42,
+    "ID": 35051005,
+    "CraftEquipID": 35051005,
+    "CostEquipList": [
+      350601,
+      350206
+    ]
+  },
+  {
+    "CraftID": 43,
+    "ID": 35051006,
+    "CraftEquipID": 35051006,
+    "CostEquipList": [
+      350601,
+      350207
+    ]
+  },
+  {
+    "CraftID": 44,
+    "ID": 35051007,
+    "CraftEquipID": 35051007,
+    "CostEquipList": [
+      350601,
+      350202
+    ]
+  },
+  {
+    "CraftID": 45,
+    "ID": 35051008,
+    "CraftEquipID": 35051008,
+    "CostEquipList": [
+      350601,
+      350205
+    ]
+  },
+  {
+    "CraftID": 46,
+    "ID": 35051010,
+    "CraftEquipID": 35051010,
+    "CostEquipList": [
+      350601,
+      350204
+    ]
+  },
+  {
+    "CraftID": 47,
+    "ID": 35051011,
+    "CraftEquipID": 35051011,
+    "CostEquipList": [
+      350601,
+      350201
+    ]
+  },
+  {
+    "CraftID": 48,
+    "ID": 35051012,
+    "CraftEquipID": 35051012,
+    "CostEquipList": [
+      350601,
+      350203
+    ]
+  },
+  {
+    "CraftID": 49,
+    "ID": 35052001,
+    "CraftEquipID": 35052001,
+    "CostEquipList": [
+      350602,
+      350201
+    ]
+  },
+  {
+    "CraftID": 50,
+    "ID": 35052002,
+    "CraftEquipID": 35052002,
+    "CostEquipList": [
+      350602,
+      350207
+    ]
+  },
+  {
+    "CraftID": 51,
+    "ID": 35052003,
+    "CraftEquipID": 35052003,
+    "CostEquipList": [
+      350602,
+      350204
+    ]
+  },
+  {
+    "CraftID": 52,
+    "ID": 35052004,
+    "CraftEquipID": 35052004,
+    "CostEquipList": [
+      350602,
+      350208
+    ]
+  },
+  {
+    "CraftID": 53,
+    "ID": 35052008,
+    "CraftEquipID": 35052008,
+    "CostEquipList": [
+      350602,
+      350206
+    ]
+  },
+  {
+    "CraftID": 54,
+    "ID": 35052006,
+    "CraftEquipID": 35052006,
+    "CostEquipList": [
+      350602,
+      350205
+    ]
+  },
+  {
+    "CraftID": 55,
+    "ID": 35052007,
+    "CraftEquipID": 35052007,
+    "CostEquipList": [
+      350602,
+      350203
+    ]
+  },
+  {
+    "CraftID": 56,
+    "ID": 35052011,
+    "CraftEquipID": 35052011,
+    "CostEquipList": [
+      350602,
+      350202
+    ]
+  },
+  {
+    "CraftID": 57,
+    "CraftEquipID": 35052012,
+    "CostEquipList": [
+      350602,
+      352101
+    ]
+  },
+  {
+    "CraftID": 58,
+    "CraftEquipID": 35052012,
+    "CostEquipList": [
+      350601,
+      352101
+    ]
+  },
+  {
+    "CraftID": 59,
+    "CraftEquipID": 355100202,
+    "CostEquipList": [
+      350601,
+      350201
+    ]
+  },
+  {
+    "CraftID": 60,
+    "CraftEquipID": 355100102,
+    "CostEquipList": [
+      350601,
+      350202
+    ]
+  },
+  {
+    "CraftID": 61,
+    "CraftEquipID": 355100302,
+    "CostEquipList": [
+      350601,
+      350203
+    ]
+  },
+  {
+    "CraftID": 62,
+    "CraftEquipID": 355100902,
+    "CostEquipList": [
+      350601,
+      350204
+    ]
+  },
+  {
+    "CraftID": 63,
+    "CraftEquipID": 355101002,
+    "CostEquipList": [
+      350601,
+      350205
+    ]
+  },
+  {
+    "CraftID": 64,
+    "CraftEquipID": 355100802,
+    "CostEquipList": [
+      350601,
+      350206
+    ]
+  },
+  {
+    "CraftID": 65,
+    "CraftEquipID": 355100402,
+    "CostEquipList": [
+      350601,
+      350207
+    ]
+  },
+  {
+    "CraftID": 66,
+    "CraftEquipID": 355100502,
+    "CostEquipList": [
+      350601,
+      350208
+    ]
+  },
+  {
+    "CraftID": 69,
+    "CraftEquipID": 355200102,
+    "CostEquipList": [
+      350602,
+      350201
+    ]
+  },
+  {
+    "CraftID": 70,
+    "CraftEquipID": 355200402,
+    "CostEquipList": [
+      350602,
+      350202
+    ]
+  },
+  {
+    "CraftID": 71,
+    "CraftEquipID": 355200802,
+    "CostEquipList": [
+      350602,
+      350203
+    ]
+  },
+  {
+    "CraftID": 72,
+    "CraftEquipID": 355200302,
+    "CostEquipList": [
+      350602,
+      350204
+    ]
+  },
+  {
+    "CraftID": 73,
+    "CraftEquipID": 355200602,
+    "CostEquipList": [
+      350602,
+      350205
+    ]
+  },
+  {
+    "CraftID": 74,
+    "CraftEquipID": 355200202,
+    "CostEquipList": [
+      350602,
+      350206
+    ]
+  },
+  {
+    "CraftID": 75,
+    "CraftEquipID": 355200502,
+    "CostEquipList": [
+      350602,
+      350207
+    ]
+  },
+  {
+    "CraftID": 76,
+    "CraftEquipID": 355200902,
+    "CostEquipList": [
+      350602,
+      350208
+    ]
+  },
+  {
+    "CraftID": 77,
+    "CraftEquipID": 355200702,
+    "CostEquipList": [
+      350602,
+      352101
+    ]
+  },
+  {
+    "CraftID": 78,
+    "CraftEquipID": 355200702,
+    "CostEquipList": [
+      350601,
+      352101
+    ]
+  },
+  {
+    "CraftID": 79,
+    "CraftEquipID": 47030103,
+    "CostEquipList": [
+      350203,
+      350201
+    ]
+  },
+  {
+    "CraftID": 80,
+    "CraftEquipID": 47030105,
+    "CostEquipList": [
+      350205,
+      350201
+    ]
+  },
+  {
+    "CraftID": 81,
+    "CraftEquipID": 47030106,
+    "CostEquipList": [
+      350206,
+      350201
+    ]
+  },
+  {
+    "CraftID": 82,
+    "CraftEquipID": 47030202,
+    "CostEquipList": [
+      350202,
+      350202
+    ]
+  },
+  {
+    "CraftID": 83,
+    "CraftEquipID": 47030205,
+    "CostEquipList": [
+      350205,
+      350202
+    ]
+  },
+  {
+    "CraftID": 84,
+    "CraftEquipID": 47030207,
+    "CostEquipList": [
+      350207,
+      350202
+    ]
+  },
+  {
+    "CraftID": 85,
+    "CraftEquipID": 47030208,
+    "CostEquipList": [
+      350208,
+      350202
+    ]
+  },
+  {
+    "CraftID": 86,
+    "CraftEquipID": 47030303,
+    "CostEquipList": [
+      350203,
+      350203
+    ]
+  },
+  {
+    "CraftID": 87,
+    "CraftEquipID": 47030306,
+    "CostEquipList": [
+      350206,
+      350203
+    ]
+  },
+  {
+    "CraftID": 88,
+    "CraftEquipID": 47030307,
+    "CostEquipList": [
+      350207,
+      350203
+    ]
+  },
+  {
+    "CraftID": 89,
+    "CraftEquipID": 47030406,
+    "CostEquipList": [
+      350206,
+      350204
+    ]
+  },
+  {
+    "CraftID": 90,
+    "CraftEquipID": 47030408,
+    "CostEquipList": [
+      350208,
+      350204
+    ]
+  },
+  {
+    "CraftID": 91,
+    "CraftEquipID": 47030108,
+    "CostEquipList": [
+      350208,
+      350201
+    ]
+  },
+  {
+    "CraftID": 92,
+    "CraftEquipID": 47030101,
+    "CostEquipList": [
+      350201,
+      350201
+    ]
+  },
+  {
+    "CraftID": 93,
+    "CraftEquipID": 47030102,
+    "CostEquipList": [
+      350201,
+      350202
+    ]
+  },
+  {
+    "CraftID": 94,
+    "CraftEquipID": 47030508,
+    "CostEquipList": [
+      350208,
+      350205
+    ]
+  }
+]

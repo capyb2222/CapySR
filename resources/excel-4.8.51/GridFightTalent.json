@@ -1,0 +1,358 @@
+[
+  {
+    "ID": 1011,
+    "NextTalentIDList": [],
+    "PreTalentIDList": [],
+    "Cost": 20,
+    "IconPath": "SpriteOutput/GridFight/AttributeIcon/WhiteIcon/GridFightSkillS1.png",
+    "JsonPath": "Config/Level/GridFight/Talent/GridFightTalent1011.json",
+    "EffectParamList": [],
+    "IsOCEffective": 1,
+    "EffectTag": {
+      "Hash": -1035081380,
+      "Hash64": 13879380692996673792
+    },
+    "EffectTitle": {
+      "Hash": 836181950,
+      "Hash64": 17117565562455911775
+    },
+    "EffectDesc": {
+      "Hash": 264245753,
+      "Hash64": 1539424656315782912
+    }
+  },
+  {
+    "ID": 1021,
+    "NextTalentIDList": [],
+    "PreTalentIDList": [
+      1011
+    ],
+    "Cost": 20,
+    "IconPath": "SpriteOutput/UI/Avatar/Icon/IconAttack.png",
+    "JsonPath": "Config/Level/GridFight/Talent/GridFightTalent1021.json",
+    "EffectParamList": [
+      {
+        "Value": 0.12000000011175871
+      }
+    ],
+    "IsOCEffective": 1,
+    "EffectTag": {
+      "Hash": -1035081379,
+      "Hash64": 7172677676988127323
+    },
+    "EffectTitle": {
+      "Hash": 836181947,
+      "Hash64": 9247229455863475320
+    },
+    "EffectDesc": {
+      "Hash": -1301838188,
+      "Hash64": 14764262663293004569
+    }
+  },
+  {
+    "ID": 1022,
+    "NextTalentIDList": [],
+    "PreTalentIDList": [
+      1011
+    ],
+    "Cost": 20,
+    "IconPath": "SpriteOutput/UI/Avatar/Icon/IconMaxHP.png",
+    "JsonPath": "Config/Level/GridFight/Talent/GridFightTalent1022.json",
+    "EffectParamList": [
+      {
+        "Value": 0.060000000055879354
+      }
+    ],
+    "IsOCEffective": 1,
+    "EffectTag": {
+      "Hash": -1438365906,
+      "Hash64": 7932342659169243535
+    },
+    "EffectTitle": {
+      "Hash": 432897420,
+      "Hash64": 6659484635797928480
+    },
+    "EffectDesc": {
+      "Hash": -1301838191,
+      "Hash64": 13493167173304498454
+    }
+  },
+  {
+    "ID": 1031,
+    "NextTalentIDList": [],
+    "PreTalentIDList": [
+      1021,
+      1022
+    ],
+    "Cost": 60,
+    "IconPath": "SpriteOutput/GridFight/AttributeIcon/WhiteIcon/GridFightSkillS1.png",
+    "JsonPath": "Config/Level/GridFight/Talent/GridFightTalent1031.json",
+    "EffectParamList": [
+      {
+        "Value": 2
+      }
+    ],
+    "IsOCEffective": 1,
+    "EffectTag": {
+      "Hash": -1035081378,
+      "Hash64": 3201184735478622777
+    },
+    "EffectTitle": {
+      "Hash": 836181948,
+      "Hash64": 2355443644492814030
+    },
+    "EffectDesc": {
+      "Hash": 1427045167,
+      "Hash64": 598371081593461132
+    }
+  },
+  {
+    "ID": 1041,
+    "NextTalentIDList": [],
+    "PreTalentIDList": [
+      1031
+    ],
+    "Cost": 20,
+    "IconPath": "SpriteOutput/UI/Avatar/Icon/IconCriticalChance.png",
+    "JsonPath": "Config/Level/GridFight/Talent/GridFightTalent1041.json",
+    "EffectParamList": [
+      {
+        "Value": 0.060000000055879354
+      }
+    ],
+    "IsOCEffective": 1,
+    "EffectTag": {
+      "Hash": -1035081385,
+      "Hash64": 9972621779557982336
+    },
+    "EffectTitle": {
+      "Hash": 836181953,
+      "Hash64": 5384744490140066519
+    },
+    "EffectDesc": {
+      "Hash": -495269134,
+      "Hash64": 15532337086554810241
+    }
+  },
+  {
+    "ID": 1042,
+    "NextTalentIDList": [],
+    "PreTalentIDList": [
+      1031
+    ],
+    "Cost": 20,
+    "IconPath": "SpriteOutput/UI/Avatar/Icon/IconDefence.png",
+    "JsonPath": "Config/Level/GridFight/Talent/GridFightTalent1042.json",
+    "EffectParamList": [
+      {
+        "Value": 0.0800000000745058
+      }
+    ],
+    "IsOCEffective": 1,
+    "EffectTag": {
+      "Hash": -1438365912,
+      "Hash64": 11406054556084944866
+    },
+    "EffectTitle": {
+      "Hash": 432897426,
+      "Hash64": 16180542319750726332
+    },
+    "EffectDesc": {
+      "Hash": -495269137,
+      "Hash64": 8731758586040224776
+    }
+  },
+  {
+    "ID": 1051,
+    "NextTalentIDList": [],
+    "PreTalentIDList": [
+      1031
+    ],
+    "Cost": 20,
+    "IconPath": "SpriteOutput/UI/Avatar/Icon/IconCriticalDamage.png",
+    "JsonPath": "Config/Level/GridFight/Talent/GridFightTalent1051.json",
+    "EffectParamList": [
+      {
+        "Value": 0.12000000011175871
+      }
+    ],
+    "IsOCEffective": 1,
+    "EffectTag": {
+      "Hash": -1035081384,
+      "Hash64": 1526195488630680590
+    },
+    "EffectTitle": {
+      "Hash": 836181954,
+      "Hash64": 4563662816380581943
+    },
+    "EffectDesc": {
+      "Hash": -2061353075,
+      "Hash64": 1293688566740405765
+    }
+  },
+  {
+    "ID": 1061,
+    "NextTalentIDList": [],
+    "PreTalentIDList": [
+      1041
+    ],
+    "Cost": 60,
+    "IconPath": "SpriteOutput/GridFight/AttributeIcon/WhiteIcon/GridFightSkillS1.png",
+    "JsonPath": "Config/Level/GridFight/Talent/GridFightTalent1061.json",
+    "EffectParamList": [],
+    "IsOCEffective": 1,
+    "EffectTag": {
+      "Hash": -1035081383,
+      "Hash64": 13186988771968517861
+    },
+    "EffectTitle": {
+      "Hash": 836181951,
+      "Hash64": 6474260029853799365
+    },
+    "EffectDesc": {
+      "Hash": 667530280,
+      "Hash64": 9044103227280243115
+    }
+  },
+  {
+    "ID": 1062,
+    "NextTalentIDList": [],
+    "PreTalentIDList": [
+      1042
+    ],
+    "Cost": 60,
+    "IconPath": "SpriteOutput/GridFight/AttributeIcon/WhiteIcon/GridFightSkillS1.png",
+    "JsonPath": "Config/Level/GridFight/Talent/GridFightTalent1062.json",
+    "EffectParamList": [],
+    "IsOCEffective": 1,
+    "EffectTag": {
+      "Hash": -1438365910,
+      "Hash64": 603446115080946428
+    },
+    "EffectTitle": {
+      "Hash": 432897424,
+      "Hash64": 10115911422050986458
+    },
+    "EffectDesc": {
+      "Hash": 667530277,
+      "Hash64": 7019669524520146811
+    }
+  },
+  {
+    "ID": 1071,
+    "NextTalentIDList": [],
+    "PreTalentIDList": [
+      1061
+    ],
+    "Cost": 20,
+    "IconPath": "SpriteOutput/UI/Avatar/Icon/IconBreakUp.png",
+    "JsonPath": "Config/Level/GridFight/Talent/GridFightTalent1071.json",
+    "EffectParamList": [
+      {
+        "Value": 0.1500000001396984
+      }
+    ],
+    "IsOCEffective": 1,
+    "EffectTag": {
+      "Hash": -1035081382,
+      "Hash64": 3800036217123217903
+    },
+    "EffectTitle": {
+      "Hash": 836181952,
+      "Hash64": 15571688663735260875
+    },
+    "EffectDesc": {
+      "Hash": -898553661,
+      "Hash64": 3430670592062764852
+    }
+  },
+  {
+    "ID": 1072,
+    "NextTalentIDList": [],
+    "PreTalentIDList": [
+      1051
+    ],
+    "Cost": 60,
+    "IconPath": "SpriteOutput/GridFight/AttributeIcon/WhiteIcon/GridFightSkillS1.png",
+    "JsonPath": "Config/Level/GridFight/Talent/GridFightTalent1072.json",
+    "EffectParamList": [],
+    "IsOCEffective": 1,
+    "EffectTag": {
+      "Hash": -1438365909,
+      "Hash64": 16718253167788378895
+    },
+    "EffectTitle": {
+      "Hash": 432897425,
+      "Hash64": 9132673474200039844
+    },
+    "EffectDesc": {
+      "Hash": -898553664,
+      "Hash64": 15180782615651355335
+    }
+  },
+  {
+    "ID": 1073,
+    "NextTalentIDList": [],
+    "PreTalentIDList": [
+      1062
+    ],
+    "Cost": 20,
+    "IconPath": "SpriteOutput/UI/Avatar/Icon/IconStatusResistance.png",
+    "JsonPath": "Config/Level/GridFight/Talent/GridFightTalent1073.json",
+    "EffectParamList": [
+      {
+        "Value": 0.0800000000745058
+      }
+    ],
+    "IsOCEffective": 1,
+    "EffectTag": {
+      "Hash": 127718032,
+      "Hash64": 11830196632344625110
+    },
+    "EffectTitle": {
+      "Hash": 1998981366,
+      "Hash64": 2655629479414475931
+    },
+    "EffectDesc": {
+      "Hash": -898553663,
+      "Hash64": 8321331862375017646
+    }
+  },
+  {
+    "ID": 1081,
+    "IsImportant": 1,
+    "NextTalentIDList": [],
+    "PreTalentIDList": [
+      1071,
+      1072,
+      1073
+    ],
+    "Cost": 100,
+    "IconPath": "SpriteOutput/GridFight/AttributeIcon/WhiteIcon/GridFightSkillS1.png",
+    "JsonPath": "Config/Level/GridFight/Talent/GridFightTalent1081.json",
+    "EffectParamList": [
+      {
+        "Value": 5
+      },
+      {
+        "Value": 1
+      },
+      {
+        "Value": 2
+      }
+    ],
+    "IsOCEffective": 1,
+    "EffectTag": {
+      "Hash": -1035081389,
+      "Hash64": 17813942254761243975
+    },
+    "EffectTitle": {
+      "Hash": 836181941,
+      "Hash64": 3456827756606110399
+    },
+    "EffectDesc": {
+      "Hash": -2108407242,
+      "Hash64": 162552047449503043
+    }
+  }
+]

@@ -1,8 +1,8 @@
 # CapySR
 
-A server reimplementation written in C++ for a certain anime game with star and rails. Targets the `4.8 beta v1` (`4.7.51`, usually the latest one).
+A server reimplementation written in C++ for a certain anime game with star and rails. Targets the `5.0 beta v1` (`4.8.51`, usually the latest one).
 
-![Screenshot](astra.png)
+![Screenshot](firefly.png)
 
 ## Feature progress
 
@@ -25,7 +25,7 @@ A server reimplementation written in C++ for a certain anime game with star and 
 | Characters and gear | 🟡 | |
 | Mail | 🔴 |  |
 | Items | 🔴 |  |
-| Currency Wars | 🟡 | |
+| Currency Wars | 🔴 | |
 | Achievements | 🔴 | |
 
 ## Prebuilt
@@ -49,13 +49,13 @@ Then find the outputs at `build\bin\` (`capysr.exe` and `CapyLauncher.exe`).
 
 ## Running it
 
-Supports both `CN` and `OS` client. You can get the latest client here: ~~[CN](https://gofile.io/d/cZx9oACJ)~~ or [OS](https://gofile.io/d/Cfaj1N1f). Recommends you use 7z to extract.
+Supports both `CN` and `OS` client, as long as you update your config and have the corresponding client. You can get the `OS` client here: [4.8.51](https://gofile.io/d/gv417nDS). Recommends you use 7z to extract.
 
 ### With CapyLauncher
 
 1. Open `CapyLauncher.exe`.
 2. Press **Browse** under Game and pick `StarRail.exe` inside your client folder.
-3. Press **Play**. It starts the server, copies `launcher.exe` and `hkrpg.dll` into your client folder if needed (Thank you Reversed Rooms), then starts the game. Accept the admin prompt.
+3. Press **Play**. (Accept the admin prompt if one pop up)
 4. Log in with any account name and password.
 
 Closing the launcher stops the server and saves your progress. Use **Fresh start** if you want to start over.
@@ -75,7 +75,7 @@ You can edit your characters in the **Builds** tab of the launcher.
 
 Press **Save** when you're done, then relog in game if you're already in. The supported game version is shown at the top of the Builds tab.
 
-## srtools
+## srtools (outdated)
 
 The server also supports <https://srtools.neonteam.dev/>!
 
@@ -89,7 +89,7 @@ The server also supports <https://srtools.neonteam.dev/>!
 
 ## Note
 
-If you use code from this project, please credit [capyb22222](https://github.com/capyb22222) somewhere in your project.
+If you use code from this project, please credit [capyb2222](https://github.com/capyb2222) somewhere in your project.
 
 ## Support
 

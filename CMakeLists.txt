@@ -40,23 +40,23 @@ endforeach()
 
 add_custom_command(
     OUTPUT ${PROTO_GEN_SOURCES}
-    COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/gen_proto.py
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/scripts/gen_proto.py
             --proto-dir ${PROTO_DIR}
             --seeds ${PROTO_DIR}/seeds.txt
             --out-dir ${PROTO_GEN_DIR}
             --protoc ${PROTOC_EXECUTABLE}
             --shards ${PROTO_SHARDS}
             --tables ${CAPYSR_FIELD_TABLES}
-    DEPENDS ${CMAKE_SOURCE_DIR}/tools/gen_proto.py ${PROTO_DIR}/seeds.txt ${PROTO_FILES}
+    DEPENDS ${CMAKE_SOURCE_DIR}/scripts/gen_proto.py ${PROTO_DIR}/seeds.txt ${PROTO_FILES}
     COMMENT "Generating protocol structs"
     VERBATIM)
 
 set(CMDID_GEN_SOURCES ${CMAKE_SOURCE_DIR}/src/net/cmd_ids.h ${CMAKE_SOURCE_DIR}/src/net/cmd_ids.cpp)
 add_custom_command(
     OUTPUT ${CMDID_GEN_SOURCES}
-    COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/gen_cmdids.py
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/scripts/gen_cmdids.py
             --input ${PROTO_DIR}/cmdids.txt --out-dir ${CMAKE_SOURCE_DIR}/src/net
-    DEPENDS ${CMAKE_SOURCE_DIR}/tools/gen_cmdids.py ${PROTO_DIR}/cmdids.txt
+    DEPENDS ${CMAKE_SOURCE_DIR}/scripts/gen_cmdids.py ${PROTO_DIR}/cmdids.txt
     COMMENT "Generating command ids"
     VERBATIM)
 

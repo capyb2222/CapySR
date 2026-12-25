@@ -1,0 +1,3640 @@
+[
+  {
+    "ID": 2001,
+    "Type": "PassTarget",
+    "AbilityName": "BattleTarget_FantasticStoryBattleScore1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 30000,
+    "HintStep": [
+      0,
+      30000
+    ],
+    "TargetName": {
+      "Hash": -1687625818,
+      "Hash64": 3905298046439386743
+    },
+    "TargetNameSimple": {
+      "Hash": -1189776312,
+      "Hash64": 14910763374163119994
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1,
+    "SkipWhenSuccessOnEnterBattle": true
+  },
+  {
+    "ID": 2002,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_FantasticStoryBattleScore2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 60000,
+    "HintStep": [
+      0,
+      60000
+    ],
+    "TargetName": {
+      "Hash": -2090910345,
+      "Hash64": 6744543520332274301
+    },
+    "TargetNameSimple": {
+      "Hash": 376307629,
+      "Hash64": 8921082900758266229
+    },
+    "MultiTarget": [
+      40000,
+      50000
+    ],
+    "MultiTargetIconType": [],
+    "ShowInScoreCounter": true,
+    "IconNum": 1
+  },
+  {
+    "ID": 3000,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_DeathCount",
+    "ParamType": "LessEqual",
+    "HintStep": [],
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": 1041257568,
+      "Hash64": 2308537234688475763
+    },
+    "TargetNameSimple": {
+      "Hash": 1539107074,
+      "Hash64": 416801068008964878
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 3001,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_TurnLimit_PeakBattle_1",
+    "ParamType": "LessEqual",
+    "TargetParam": 4,
+    "HintStep": [],
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": -1687625787,
+      "Hash64": 12967210961986691944
+    },
+    "TargetNameSimple": {
+      "Hash": -1189776281,
+      "Hash64": 17636594696964316813
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 3002,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_TurnLimit_PeakBattle_2",
+    "ParamType": "LessEqual",
+    "TargetParam": 2,
+    "HintStep": [],
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": -2090910314,
+      "Hash64": 6566380338945159645
+    },
+    "TargetNameSimple": {
+      "Hash": 376307660,
+      "Hash64": 8929056333450102954
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 3003,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_TurnLimit_PeakBattle_3",
+    "ParamType": "LessEqual",
+    "TargetParam": 6,
+    "HintStep": [],
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": -524826373,
+      "Hash64": 13550969154333397837
+    },
+    "TargetNameSimple": {
+      "Hash": 1942391601,
+      "Hash64": 9853585102760118124
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "PeakBossStar",
+    "IconNum": 1
+  },
+  {
+    "ID": 3004,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_TurnLimit_PeakBattle_4",
+    "ParamType": "LessEqual",
+    "TargetParam": 4,
+    "HintStep": [],
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": -928110900,
+      "Hash64": 14482168213018670964
+    },
+    "TargetNameSimple": {
+      "Hash": -430261394,
+      "Hash64": 7652010642851841971
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "PeakBossStar",
+    "IconNum": 1
+  },
+  {
+    "ID": 3005,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_TurnLimit_PeakBattle_5",
+    "ParamType": "LessEqual",
+    "TargetParam": 2,
+    "HintStep": [],
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": 637973041,
+      "Hash64": 2827694259035707914
+    },
+    "TargetNameSimple": {
+      "Hash": 1135822547,
+      "Hash64": 8602243776645601474
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "PeakBossStar",
+    "IconNum": 1
+  },
+  {
+    "ID": 3007,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_TurnLimit_PeakBattle_7",
+    "ParamType": "LessEqual",
+    "TargetParam": 2,
+    "HintStep": [],
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": 1800772455,
+      "Hash64": 4060858115664570856
+    },
+    "TargetNameSimple": {
+      "Hash": -26976867,
+      "Hash64": 8906849980921721819
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "PeakDifficultyBossStar",
+    "IconNum": 1
+  },
+  {
+    "ID": 5000401,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -293001425,
+      "Hash64": 6881200019983030074
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450255,
+      "Hash64": 2028811929720375796
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5000402,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -293001424,
+      "Hash64": 3604633674370696295
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450254,
+      "Hash64": 5952413462460717987
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5000403,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -293001423,
+      "Hash64": 15366205856306283313
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450253,
+      "Hash64": 8731914379058155818
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5000404,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -293001422,
+      "Hash64": 5037365117288553737
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450260,
+      "Hash64": 7980737149739744397
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5000405,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -293001421,
+      "Hash64": 17794916324952071335
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450259,
+      "Hash64": 448374855079350874
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5000501,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 55000,
+    "HintStep": [
+      0,
+      55000
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -293001458,
+      "Hash64": 4205798198472088100
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450288,
+      "Hash64": 12875711038683545706
+    },
+    "MultiTarget": [
+      30000,
+      40000
+    ],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5000502,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 40000,
+    "HintStep": [
+      0,
+      40000
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -293001455,
+      "Hash64": 2444753579187655617
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450285,
+      "Hash64": 11042129790935049701
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5000503,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 60000,
+    "HintStep": [
+      0,
+      60000
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -293001456,
+      "Hash64": 1150889592934595685
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450286,
+      "Hash64": 14188539087501040680
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 50006011,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_EnemyActionEventCount",
+    "ParamType": "LessEqual",
+    "TargetParam": 2,
+    "HintStep": [
+      0,
+      1,
+      2
+    ],
+    "IsShowProgress": 1,
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": 300373062,
+      "Hash64": 16807441565462865417
+    },
+    "TargetNameSimple": {
+      "Hash": -1355493528,
+      "Hash64": 95703367058269140
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 50006012,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_EnemyActionEventCount",
+    "ParamType": "LessEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "IsShowProgress": 1,
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": -102911465,
+      "Hash64": 2277435545022395660
+    },
+    "TargetNameSimple": {
+      "Hash": 210590413,
+      "Hash64": 1562701526441337473
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5000602,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_DeathCount",
+    "ParamType": "LessEqual",
+    "HintStep": [],
+    "IsShowProgress": 1,
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": -293001362,
+      "Hash64": 18108901680642365048
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450192,
+      "Hash64": 11545577081472244244
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 50006071,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_TurnLimit",
+    "ParamType": "LessEqual",
+    "TargetParam": 4,
+    "HintStep": [
+      1,
+      2,
+      3
+    ],
+    "IsShowProgress": 1,
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": 300373064,
+      "Hash64": 9266028996336486615
+    },
+    "TargetNameSimple": {
+      "Hash": -1355493534,
+      "Hash64": 4037903976969371679
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 50006072,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_TurnLimit",
+    "ParamType": "LessEqual",
+    "TargetParam": 4,
+    "HintStep": [
+      1,
+      2,
+      3
+    ],
+    "IsShowProgress": 1,
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": -102911463,
+      "Hash64": 1397920266105075979
+    },
+    "TargetNameSimple": {
+      "Hash": 210590407,
+      "Hash64": 7126106397835563235
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 50006073,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_TurnLimit",
+    "ParamType": "LessEqual",
+    "TargetParam": 5,
+    "HintStep": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "IsShowProgress": 1,
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": 1463172478,
+      "Hash64": 14652034920639003667
+    },
+    "TargetNameSimple": {
+      "Hash": 1776674348,
+      "Hash64": 9529588292707772948
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 50006074,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_TurnLimit",
+    "ParamType": "LessEqual",
+    "TargetParam": 5,
+    "HintStep": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "IsShowProgress": 1,
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": 1059887951,
+      "Hash64": 1943880303521276389
+    },
+    "TargetNameSimple": {
+      "Hash": -595978647,
+      "Hash64": 18363945224232310805
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5000701,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 80000,
+    "HintStep": [
+      0,
+      80000
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -293001392,
+      "Hash64": 3793524022957560485
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450222,
+      "Hash64": 9905043729659666160
+    },
+    "MultiTarget": [
+      30000,
+      40000,
+      60000
+    ],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5000702,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 80000,
+    "HintStep": [
+      0,
+      80000
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -293001393,
+      "Hash64": 6630106019280357537
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450223,
+      "Hash64": 9919255380511114648
+    },
+    "MultiTarget": [
+      40000,
+      60000
+    ],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5000703,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 5,
+    "HintStep": [
+      0,
+      5
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -293001394,
+      "Hash64": 9679029446678671993
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450224,
+      "Hash64": 5033801715681220823
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5000704,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 20,
+    "HintStep": [
+      0,
+      20
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -293001387,
+      "Hash64": 2800079342465892333
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450225,
+      "Hash64": 16616157353615892166
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5000705,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 12,
+    "HintStep": [
+      0,
+      12
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -293001388,
+      "Hash64": 2148628156155453760
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450226,
+      "Hash64": 3250735700290597127
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5000706,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 4,
+    "HintStep": [
+      0,
+      4
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -293001389,
+      "Hash64": 13750936108691464972
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450227,
+      "Hash64": 11385267689843648323
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5000800,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_FeverTime_Fever",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -293001030,
+      "Hash64": 8696128170921362578
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450652,
+      "Hash64": 10602662082162214768
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5000801,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_FeverTime_Wave1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -293001029,
+      "Hash64": 17371736991361007158
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450651,
+      "Hash64": 2775820777438050073
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5000802,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_FeverTime_Wave2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -293001028,
+      "Hash64": 667350545277643229
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450650,
+      "Hash64": 14488778517359456429
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5000803,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_FeverTime_Wave3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -293001027,
+      "Hash64": 5429183869940754066
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450649,
+      "Hash64": 17314580798799244568
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5000901,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -293001062,
+      "Hash64": 5125229851431738271
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450684,
+      "Hash64": 15383718358409494224
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5000902,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -293001059,
+      "Hash64": 3428437110911120131
+    },
+    "TargetNameSimple": {
+      "Hash": -1164450681,
+      "Hash64": 12978432840311785622
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001001,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1500,
+    "HintStep": [
+      0,
+      1500
+    ],
+    "TargetName": {
+      "Hash": -1596963208,
+      "Hash64": 4194272609578472350
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554994,
+      "Hash64": 15569442839411252146
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "ShowInScoreCounter": true,
+    "IconNum": 1
+  },
+  {
+    "ID": 5001002,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 15,
+    "HintStep": [
+      0,
+      15
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -1596963207,
+      "Hash64": 11139664180723473784
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554995,
+      "Hash64": 1222034312875077748
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001003,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 500,
+    "HintStep": [
+      0,
+      500
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -1596963206,
+      "Hash64": 12551534217977347283
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554996,
+      "Hash64": 3990488313593419595
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001004,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 4000,
+    "HintStep": [
+      0,
+      4000
+    ],
+    "TargetName": {
+      "Hash": -1596963213,
+      "Hash64": 1331969619130350296
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554997,
+      "Hash64": 2975691311588509303
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "ShowInScoreCounter": true,
+    "IconNum": 1
+  },
+  {
+    "ID": 5001005,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 10000,
+    "HintStep": [
+      0,
+      10000
+    ],
+    "TargetName": {
+      "Hash": -1596963212,
+      "Hash64": 4606715456547805530
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554998,
+      "Hash64": 7858874545803033532
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "ShowInScoreCounter": true,
+    "IconNum": 1
+  },
+  {
+    "ID": 5001101,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_StarBattle_1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963241,
+      "Hash64": 12216551316904207344
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554961,
+      "Hash64": 17484094871850580871
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001102,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_StarBattle_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963238,
+      "Hash64": 7966958501190092690
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554964,
+      "Hash64": 14800620641831200451
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001103,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_StarBattle_3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963239,
+      "Hash64": 8704462699682247215
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554963,
+      "Hash64": 15589156652100470213
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001104,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_StarBattle_Easy",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963244,
+      "Hash64": 12236963677119141558
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554966,
+      "Hash64": 3212849236284928124
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001201,
+    "Type": "ChallengeTarget",
+    "AbilityName": "ActivitySummon_BattleTarget_Easy",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963142,
+      "Hash64": 15377773865524713786
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555060,
+      "Hash64": 9426270717814335430
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001202,
+    "Type": "ChallengeTarget",
+    "AbilityName": "ActivitySummon_BattleTarget_LifeCount",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963145,
+      "Hash64": 14407448704746945481
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555057,
+      "Hash64": 864877893559869820
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001203,
+    "Type": "ChallengeTarget",
+    "AbilityName": "ActivitySummon_BattleTarget_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 5,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963144,
+      "Hash64": 700217779533173729
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555058,
+      "Hash64": 4312564028128912039
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001204,
+    "Type": "ChallengeTarget",
+    "AbilityName": "ActivitySummon_BattleTarget_3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 5,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963147,
+      "Hash64": 12800093997977428191
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555063,
+      "Hash64": 13002936710413429799
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001205,
+    "Type": "ChallengeTarget",
+    "AbilityName": "ActivitySummon_BattleTarget_Upgrade",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963146,
+      "Hash64": 18037898428585046394
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555064,
+      "Hash64": 15588780345517940025
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001206,
+    "Type": "ChallengeTarget",
+    "AbilityName": "ActivitySummon_BattleTarget_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 5,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963149,
+      "Hash64": 1398294826421209310
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555061,
+      "Hash64": 8440099882002413015
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001207,
+    "Type": "ChallengeTarget",
+    "AbilityName": "ActivitySummon_BattleTarget_3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 5,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963148,
+      "Hash64": 7542087951357623233
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555062,
+      "Hash64": 11819922079914425851
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001208,
+    "Type": "ChallengeTarget",
+    "AbilityName": "ActivitySummon_BattleTarget_LifeCount",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 2,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963135,
+      "Hash64": 16008664571081764345
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555051,
+      "Hash64": 17040477494426065328
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001209,
+    "Type": "ChallengeTarget",
+    "AbilityName": "ActivitySummon_BattleTarget_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 5,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963134,
+      "Hash64": 2083862365872522226
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555052,
+      "Hash64": 16880208927563820600
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001210,
+    "Type": "ChallengeTarget",
+    "AbilityName": "ActivitySummon_BattleTarget_3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 5,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920212,
+      "Hash64": 5902324255499095329
+    },
+    "TargetNameSimple": {
+      "Hash": 260471118,
+      "Hash64": 16933529080469400597
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001211,
+    "Type": "ChallengeTarget",
+    "AbilityName": "ActivitySummon_BattleTarget_Upgrade",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920213,
+      "Hash64": 2369330245152490625
+    },
+    "TargetNameSimple": {
+      "Hash": 260471119,
+      "Hash64": 3625668328315320434
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001212,
+    "Type": "ChallengeTarget",
+    "AbilityName": "ActivitySummon_BattleTarget_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 5,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920210,
+      "Hash64": 7445179315618996251
+    },
+    "TargetNameSimple": {
+      "Hash": 260471116,
+      "Hash64": 13184933073335427294
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001213,
+    "Type": "ChallengeTarget",
+    "AbilityName": "ActivitySummon_BattleTarget_3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 5,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920211,
+      "Hash64": 10935737064431763570
+    },
+    "TargetNameSimple": {
+      "Hash": 260471117,
+      "Hash64": 11135816648328389941
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001214,
+    "Type": "ChallengeTarget",
+    "AbilityName": "ActivitySummon_BattleTarget_BombCount",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920208,
+      "Hash64": 9081221707281081228
+    },
+    "TargetNameSimple": {
+      "Hash": 260471122,
+      "Hash64": 11319714593327163323
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001215,
+    "Type": "ChallengeTarget",
+    "AbilityName": "ActivitySummon_BattleTarget_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 5,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920209,
+      "Hash64": 11291371468113494472
+    },
+    "TargetNameSimple": {
+      "Hash": 260471123,
+      "Hash64": 11235863655655128952
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001216,
+    "Type": "ChallengeTarget",
+    "AbilityName": "ActivitySummon_BattleTarget_3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 5,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920206,
+      "Hash64": 14985635447132753249
+    },
+    "TargetNameSimple": {
+      "Hash": 260471120,
+      "Hash64": 6331992592507758851
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001301,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_FightFest_Wave1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963175,
+      "Hash64": 15368791489867502994
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555027,
+      "Hash64": 4986294665802029848
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001302,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_FightFest_Wave2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963176,
+      "Hash64": 10022529479098329100
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555026,
+      "Hash64": 4970097280956532690
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001303,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_FightFest_Wave3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963177,
+      "Hash64": 4500329664742347267
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555025,
+      "Hash64": 6574858500657964509
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001304,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_FightFest_Fever",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963178,
+      "Hash64": 10097133000467338464
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555032,
+      "Hash64": 10012854678997722510
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001401,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_RogueMagic_MiddleElite_1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963340,
+      "Hash64": 16206235615048520014
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555126,
+      "Hash64": 10343582123249034589
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001402,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_RogueMagic_MiddleElite_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963339,
+      "Hash64": 1742796214702237618
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555127,
+      "Hash64": 9668204848268955969
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001501,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 80000,
+    "HintStep": [
+      0,
+      80000
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -1596963373,
+      "Hash64": 3043250864471676525
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555093,
+      "Hash64": 16725102208533726816
+    },
+    "MultiTarget": [
+      30000,
+      40000,
+      60000
+    ],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001502,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 80000,
+    "HintStep": [
+      0,
+      80000
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -1596963370,
+      "Hash64": 17957823643174004548
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555096,
+      "Hash64": 10809206506358773707
+    },
+    "MultiTarget": [
+      40000,
+      60000
+    ],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001503,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 10,
+    "HintStep": [
+      0,
+      5
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -1596963371,
+      "Hash64": 8242704958628062478
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555095,
+      "Hash64": 17320975880826126313
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001504,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 8,
+    "HintStep": [
+      0,
+      5
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -1596963368,
+      "Hash64": 12149723124177863662
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555090,
+      "Hash64": 2207322469146436781
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001505,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 15,
+    "HintStep": [
+      0,
+      5
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -1596963369,
+      "Hash64": 7838831789259568194
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555089,
+      "Hash64": 3650501607778099605
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001506,
+    "Type": "ChallengeTarget",
+    "AbilityName": "",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 8,
+    "HintStep": [
+      0,
+      5
+    ],
+    "IsShowProgress": 1,
+    "TargetName": {
+      "Hash": -1596963366,
+      "Hash64": 7278034537646549384
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555092,
+      "Hash64": 10317853730409561987
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001601,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_Rogue_S4_Wave1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963274,
+      "Hash64": 16299296114375302692
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555192,
+      "Hash64": 8457471412319419789
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001602,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_Rogue_S4_Wave2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963277,
+      "Hash64": 14031199866764804630
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555189,
+      "Hash64": 15957442993432465995
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001603,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_Rogue_S4_Wave3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 450,
+    "HintStep": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450
+    ],
+    "IsShowProgress": 1,
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": -1596963276,
+      "Hash64": 9497549301399240731
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555190,
+      "Hash64": 4086785696825748296
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001701,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_StarBattle_S3_1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963307,
+      "Hash64": 5206645158580957405
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555159,
+      "Hash64": 2073056623308261392
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001702,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_StarBattle_S3_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963308,
+      "Hash64": 13476624717786147030
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555158,
+      "Hash64": 11201356711951017862
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001703,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_StarBattle_S3_3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963309,
+      "Hash64": 1302600069651823193
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555157,
+      "Hash64": 12306907279874550903
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001704,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_StarBattle_S3_Easy",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596963302,
+      "Hash64": 12416979893416594630
+    },
+    "TargetNameSimple": {
+      "Hash": 1826555156,
+      "Hash64": 3101291478469477957
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001801,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S1_1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596962944,
+      "Hash64": 2505912396531388531
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554730,
+      "Hash64": 6510391765857641337
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001802,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S1_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 6,
+    "HintStep": [
+      0,
+      6
+    ],
+    "TargetName": {
+      "Hash": -1596962943,
+      "Hash64": 8886050419746395955
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554731,
+      "Hash64": 14546212789155209457
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001803,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S1_3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 10,
+    "HintStep": [
+      0,
+      10
+    ],
+    "TargetName": {
+      "Hash": -1596962942,
+      "Hash64": 2517798172985101471
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554732,
+      "Hash64": 13529211314955216098
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001804,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S1_4",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596962949,
+      "Hash64": 8217417516882358780
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554733,
+      "Hash64": 5582744699439696710
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001805,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S1_5",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596962948,
+      "Hash64": 15793242507509829632
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554734,
+      "Hash64": 6646381824511495579
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001806,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S2_1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596962947,
+      "Hash64": 17229639697994901143
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554735,
+      "Hash64": 6705720220914988777
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001807,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S2_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 2,
+    "HintStep": [
+      0,
+      2
+    ],
+    "TargetName": {
+      "Hash": -1596962946,
+      "Hash64": 5807334259458314312
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554736,
+      "Hash64": 8978714744323330572
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001808,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S2_3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      3
+    ],
+    "TargetName": {
+      "Hash": -1596962953,
+      "Hash64": 12449504833131134873
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554737,
+      "Hash64": 585073457428680205
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001809,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S2_4",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -1596962952,
+      "Hash64": 5518636783038221389
+    },
+    "TargetNameSimple": {
+      "Hash": 1826554738,
+      "Hash64": 12477111017370921781
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001810,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S2_5",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920410,
+      "Hash64": 3248451802898785875
+    },
+    "TargetNameSimple": {
+      "Hash": 260470788,
+      "Hash64": 17278552249932556785
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001811,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S3_1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920411,
+      "Hash64": 8463616762893949456
+    },
+    "TargetNameSimple": {
+      "Hash": 260470789,
+      "Hash64": 656375604034956554
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001812,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S3_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 18000,
+    "HintStep": [
+      0,
+      18000
+    ],
+    "TargetName": {
+      "Hash": 1131920412,
+      "Hash64": 8740488404566548831
+    },
+    "TargetNameSimple": {
+      "Hash": 260470790,
+      "Hash64": 2413335473354156903
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001813,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S3_3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 10000,
+    "HintStep": [
+      0,
+      10000
+    ],
+    "TargetName": {
+      "Hash": 1131920413,
+      "Hash64": 6165554330991627937
+    },
+    "TargetNameSimple": {
+      "Hash": 260470791,
+      "Hash64": 9467060094214148262
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001814,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S3_4",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920406,
+      "Hash64": 16044191140418787394
+    },
+    "TargetNameSimple": {
+      "Hash": 260470792,
+      "Hash64": 1354646771874035774
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001815,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S3_5",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920407,
+      "Hash64": 17722610974499015305
+    },
+    "TargetNameSimple": {
+      "Hash": 260470793,
+      "Hash64": 8971135687650414362
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001816,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S4_1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920408,
+      "Hash64": 7298496525195251884
+    },
+    "TargetNameSimple": {
+      "Hash": 260470794,
+      "Hash64": 13627263317835308391
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001817,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S4_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 2,
+    "HintStep": [
+      0,
+      2
+    ],
+    "TargetName": {
+      "Hash": 1131920409,
+      "Hash64": 4692427881088697631
+    },
+    "TargetNameSimple": {
+      "Hash": 260470795,
+      "Hash64": 11211341985720627092
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001818,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S4_3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920402,
+      "Hash64": 8914344164515233675
+    },
+    "TargetNameSimple": {
+      "Hash": 260470796,
+      "Hash64": 17355705311573686685
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001819,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S4_4",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920403,
+      "Hash64": 5431777812316176626
+    },
+    "TargetNameSimple": {
+      "Hash": 260470797,
+      "Hash64": 3086986972130558646
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001820,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S4_5",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -434163531,
+      "Hash64": 10971991231217959038
+    },
+    "TargetNameSimple": {
+      "Hash": 663755315,
+      "Hash64": 207911363544518243
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001821,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S5_1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -434163530,
+      "Hash64": 5685013396058959904
+    },
+    "TargetNameSimple": {
+      "Hash": 663755316,
+      "Hash64": 2863502708993132000
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001822,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S5_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      3
+    ],
+    "TargetName": {
+      "Hash": -434163529,
+      "Hash64": 366418788997299534
+    },
+    "TargetNameSimple": {
+      "Hash": 663755317,
+      "Hash64": 748135811501611929
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001823,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S5_3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 2,
+    "HintStep": [
+      0,
+      2
+    ],
+    "TargetName": {
+      "Hash": -434163528,
+      "Hash64": 17422756036069694230
+    },
+    "TargetNameSimple": {
+      "Hash": 663755318,
+      "Hash64": 6631079861054403256
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001824,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S5_4",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -434163535,
+      "Hash64": 3666988409305735520
+    },
+    "TargetNameSimple": {
+      "Hash": 663755319,
+      "Hash64": 3356599912021222073
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001825,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S5_5",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -434163534,
+      "Hash64": 18017756522359218126
+    },
+    "TargetNameSimple": {
+      "Hash": 663755320,
+      "Hash64": 10355269380596322700
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001826,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S1_6",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -434163533,
+      "Hash64": 18384004134569106841
+    },
+    "TargetNameSimple": {
+      "Hash": 663755321,
+      "Hash64": 9761000499274608303
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001827,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S1_7",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -434163532,
+      "Hash64": 5931014312423765256
+    },
+    "TargetNameSimple": {
+      "Hash": 663755322,
+      "Hash64": 10012460296629136331
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001828,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S2_6",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 2,
+    "HintStep": [
+      0,
+      2
+    ],
+    "TargetName": {
+      "Hash": -434163539,
+      "Hash64": 6637665170893049470
+    },
+    "TargetNameSimple": {
+      "Hash": 663755323,
+      "Hash64": 9357205717958173648
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001829,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S2_7",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      3
+    ],
+    "TargetName": {
+      "Hash": -434163538,
+      "Hash64": 16933954780462545670
+    },
+    "TargetNameSimple": {
+      "Hash": 663755324,
+      "Hash64": 8638465603382016824
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001830,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S3_6",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 18000,
+    "HintStep": [
+      0,
+      18000
+    ],
+    "TargetName": {
+      "Hash": -2000247472,
+      "Hash64": 8865908159817970903
+    },
+    "TargetNameSimple": {
+      "Hash": -902328626,
+      "Hash64": 6493351210595952541
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001831,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S3_7",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 10000,
+    "HintStep": [
+      0,
+      10000
+    ],
+    "TargetName": {
+      "Hash": -2000247471,
+      "Hash64": 4283082779591756883
+    },
+    "TargetNameSimple": {
+      "Hash": -902328625,
+      "Hash64": 17247383566739219628
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001832,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S4_6",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 2,
+    "HintStep": [
+      0,
+      2
+    ],
+    "TargetName": {
+      "Hash": -2000247470,
+      "Hash64": 554112936481230484
+    },
+    "TargetNameSimple": {
+      "Hash": -902328624,
+      "Hash64": 7073044475446900030
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001833,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S4_7",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -2000247469,
+      "Hash64": 5526712503994512525
+    },
+    "TargetNameSimple": {
+      "Hash": -902328623,
+      "Hash64": 11984435000495714218
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001834,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S5_6",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      3
+    ],
+    "TargetName": {
+      "Hash": -2000247476,
+      "Hash64": 5702424416630938474
+    },
+    "TargetNameSimple": {
+      "Hash": -902328622,
+      "Hash64": 5585094662044861658
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001835,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_LocalLegend_S5_7",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 2,
+    "HintStep": [
+      0,
+      2
+    ],
+    "TargetName": {
+      "Hash": -2000247475,
+      "Hash64": 8529815504467985733
+    },
+    "TargetNameSimple": {
+      "Hash": -902328621,
+      "Hash64": 887169410138503390
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001911,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Energy5",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 5,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920378,
+      "Hash64": 3978136682955893272
+    },
+    "TargetNameSimple": {
+      "Hash": 260470756,
+      "Hash64": 6105044097227567284
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001912,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Wave2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920381,
+      "Hash64": 7926571140639842018
+    },
+    "TargetNameSimple": {
+      "Hash": 260470759,
+      "Hash64": 1470436582908016664
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001913,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Wave3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1131920380,
+      "Hash64": 13147914677421965731
+    },
+    "TargetNameSimple": {
+      "Hash": 260470758,
+      "Hash64": 3244751804969998742
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001921,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Energy10",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 10,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -434163563,
+      "Hash64": 9371790192858351791
+    },
+    "TargetNameSimple": {
+      "Hash": 663755283,
+      "Hash64": 17879377877838713450
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001922,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Wave4",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -434163560,
+      "Hash64": 2064273947630952470
+    },
+    "TargetNameSimple": {
+      "Hash": 663755286,
+      "Hash64": 15772472330149811698
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001923,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Wave5",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -434163561,
+      "Hash64": 15423642258669467806
+    },
+    "TargetNameSimple": {
+      "Hash": 663755285,
+      "Hash64": 8433954398264929546
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001931,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Energy10",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 10,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -2000247504,
+      "Hash64": 5390563468877957621
+    },
+    "TargetNameSimple": {
+      "Hash": -902328658,
+      "Hash64": 5262785587823619602
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001932,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Wave4",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -2000247501,
+      "Hash64": 14449267102992893712
+    },
+    "TargetNameSimple": {
+      "Hash": -902328655,
+      "Hash64": 13980798628234826811
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001933,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Wave5",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -2000247502,
+      "Hash64": 6816958751992050942
+    },
+    "TargetNameSimple": {
+      "Hash": -902328656,
+      "Hash64": 16806461335250749242
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001941,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Energy10",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 10,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 728635851,
+      "Hash64": 11352233239714406415
+    },
+    "TargetNameSimple": {
+      "Hash": -142813771,
+      "Hash64": 8307523645418315217
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001942,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Wave4",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 728635854,
+      "Hash64": 9672129393883440282
+    },
+    "TargetNameSimple": {
+      "Hash": -142813768,
+      "Hash64": 17046549577072155267
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001943,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Wave5",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 728635853,
+      "Hash64": 41535820970213426
+    },
+    "TargetNameSimple": {
+      "Hash": -142813769,
+      "Hash64": 3670954551255927855
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001951,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Energy10",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 10,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -837448090,
+      "Hash64": 10310313944476810619
+    },
+    "TargetNameSimple": {
+      "Hash": -1708897712,
+      "Hash64": 10333467493028736994
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001952,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Wave4",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -837448087,
+      "Hash64": 9374796005107264751
+    },
+    "TargetNameSimple": {
+      "Hash": -1708897709,
+      "Hash64": 13851109885923635894
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001953,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Wave5",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -837448088,
+      "Hash64": 7994443845882141894
+    },
+    "TargetNameSimple": {
+      "Hash": -1708897710,
+      "Hash64": 8291314726267198821
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001961,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Energy10",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 10,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1891435265,
+      "Hash64": 9296786456911725318
+    },
+    "TargetNameSimple": {
+      "Hash": -1305613185,
+      "Hash64": 12585220168873414165
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001962,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Wave4",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1891435268,
+      "Hash64": 1003972634834117736
+    },
+    "TargetNameSimple": {
+      "Hash": -1305613182,
+      "Hash64": 9627882370331862813
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001963,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Wave5",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1891435267,
+      "Hash64": 8474568445755163680
+    },
+    "TargetNameSimple": {
+      "Hash": -1305613183,
+      "Hash64": 11521315919637369206
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001971,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Energy20",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 20,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 325351324,
+      "Hash64": 554302151233899615
+    },
+    "TargetNameSimple": {
+      "Hash": 1423270170,
+      "Hash64": 8487250245346813713
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001972,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Wave4",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 325351327,
+      "Hash64": 15626755773012373928
+    },
+    "TargetNameSimple": {
+      "Hash": 1423270173,
+      "Hash64": 6136192441002002315
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5001973,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_ElationBattle_Wave5",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 325351326,
+      "Hash64": 16871055056985110817
+    },
+    "TargetNameSimple": {
+      "Hash": 1423270172,
+      "Hash64": 3982418434000327090
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5002001,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_FinalityBattle_Wave3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 2,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -575326295,
+      "Hash64": 3488503399102829466
+    },
+    "TargetNameSimple": {
+      "Hash": -882125385,
+      "Hash64": 795477627100919555
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5002002,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_FinalityBattle_Wave1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 2,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -575326294,
+      "Hash64": 7232610113853280002
+    },
+    "TargetNameSimple": {
+      "Hash": -882125384,
+      "Hash64": 2973407787516347292
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5002003,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_FinalityBattle_Wave2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 2,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -575326293,
+      "Hash64": 2208228521831408206
+    },
+    "TargetNameSimple": {
+      "Hash": -882125383,
+      "Hash64": 3030339732790504573
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 5002004,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_FinalityBattle_Fever",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": -575326300,
+      "Hash64": 16374830310252781159
+    },
+    "TargetNameSimple": {
+      "Hash": -882125382,
+      "Hash64": 5454665232717998728
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 6006011,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_Cassette_EX_1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 426145691,
+      "Hash64": 18025114432800805557
+    },
+    "TargetNameSimple": {
+      "Hash": 119346601,
+      "Hash64": 2085617186886907991
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 6006012,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_Cassette_EX_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 2,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 426145690,
+      "Hash64": 15685303076000850249
+    },
+    "TargetNameSimple": {
+      "Hash": 119346600,
+      "Hash64": 4880986034425503275
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 6006013,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_Cassette_EX_3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 426145689,
+      "Hash64": 2352706399990337796
+    },
+    "TargetNameSimple": {
+      "Hash": 119346599,
+      "Hash64": 12964414742319256894
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 6006031,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_Claymore_EX_1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -736653723,
+      "Hash64": 16852855425617775061
+    },
+    "TargetNameSimple": {
+      "Hash": 1282146015,
+      "Hash64": 1339141445901217016
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 6006032,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_Claymore_EX_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 2,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -736653724,
+      "Hash64": 4065478320560716719
+    },
+    "TargetNameSimple": {
+      "Hash": 1282146014,
+      "Hash64": 8278900643816579526
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 6006033,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_Claymore_EX_3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -736653725,
+      "Hash64": 11793204492468194428
+    },
+    "TargetNameSimple": {
+      "Hash": 1282146013,
+      "Hash64": 13396625970640558488
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 6006021,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_Eater_EX_1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1992229632,
+      "Hash64": 10950110538298019892
+    },
+    "TargetNameSimple": {
+      "Hash": -283937926,
+      "Hash64": 17699016378979008895
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 6006022,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_Eater_EX_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 2,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1992229631,
+      "Hash64": 8011254776610582116
+    },
+    "TargetNameSimple": {
+      "Hash": -283937927,
+      "Hash64": 12064703234208588960
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 6006023,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_Eater_EX_3",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1992229630,
+      "Hash64": 4624554275046764583
+    },
+    "TargetNameSimple": {
+      "Hash": -283937928,
+      "Hash64": 18025734907084780529
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 9000101,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_DeathCount",
+    "ParamType": "Less",
+    "TargetParam": 2,
+    "HintStep": [
+      0,
+      1
+    ],
+    "IsShowProgress": 1,
+    "IsFixableHeight": true,
+    "TargetName": {
+      "Hash": -292857578,
+      "Hash64": 15829303620483240231
+    },
+    "TargetNameSimple": {
+      "Hash": -1164594168,
+      "Hash64": 9688904964797465039
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconNum": 1
+  },
+  {
+    "ID": 4001,
+    "Type": "PassTarget",
+    "AbilityName": "BattleTarget_FantasticStoryBattleScore1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 45000,
+    "HintStep": [
+      0,
+      45000
+    ],
+    "TargetName": {
+      "Hash": -1687625752,
+      "Hash64": 6778816188620750127
+    },
+    "TargetNameSimple": {
+      "Hash": -1189776510,
+      "Hash64": 6877659900573690611
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "IconType": "Round",
+    "IconNum": 1,
+    "SkipWhenSuccessOnEnterBattle": true
+  },
+  {
+    "ID": 4002,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_FantasticStoryBattleScore2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 99000,
+    "HintStep": [
+      0,
+      99000
+    ],
+    "TargetName": {
+      "Hash": -2090910279,
+      "Hash64": 5477307618121511606
+    },
+    "TargetNameSimple": {
+      "Hash": 376307431,
+      "Hash64": 2745708625220876639
+    },
+    "MultiTarget": [
+      60000,
+      75000,
+      90000
+    ],
+    "MultiTargetIconType": [
+      "Star",
+      "Star",
+      "Star"
+    ],
+    "ShowInScoreCounter": true,
+    "IconType": "TierceSpecialStar",
+    "IconNum": 1
+  },
+  {
+    "ID": 5001,
+    "Type": "PassTarget",
+    "AbilityName": "BattleTarget_HorizontalBattle_Turnlimit_1",
+    "ParamType": "LessEqual",
+    "TargetParam": 3,
+    "HintStep": [],
+    "TargetName": {
+      "Hash": -1687625721,
+      "Hash64": 12077184718255638440
+    },
+    "TargetNameSimple": {
+      "Hash": -1189776479,
+      "Hash64": 6577679339624388957
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "ShowInScoreCounter": true,
+    "IconType": "Round",
+    "IconNum": 1,
+    "SkipWhenSuccessOnEnterBattle": true
+  },
+  {
+    "ID": 5002,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_HorizontalBattle_Turnlimit_2",
+    "ParamType": "LessEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": -2090910248,
+      "Hash64": 8029876826423822758
+    },
+    "TargetNameSimple": {
+      "Hash": 376307462,
+      "Hash64": 3904144731249257304
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "ShowInScoreCounter": true,
+    "IconType": "TierceSpecialStar",
+    "IconNum": 1
+  },
+  {
+    "ID": 5003,
+    "Type": "PassTarget",
+    "AbilityName": "BattleTarget_HorizontalBattle_Wave_1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 3,
+    "HintStep": [
+      0,
+      3
+    ],
+    "TargetName": {
+      "Hash": -524826307,
+      "Hash64": 14922636986425795387
+    },
+    "TargetNameSimple": {
+      "Hash": 1942391403,
+      "Hash64": 7164074400038207797
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "ShowInScoreCounter": true,
+    "IconType": "Round",
+    "IconNum": 1,
+    "SkipWhenSuccessOnEnterBattle": true
+  },
+  {
+    "ID": 5004,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_HorizontalBattle_Wave_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 5,
+    "HintStep": [
+      0,
+      5
+    ],
+    "TargetName": {
+      "Hash": -928110834,
+      "Hash64": 5201876619397562103
+    },
+    "TargetNameSimple": {
+      "Hash": -430261592,
+      "Hash64": 4340655180009788764
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "ShowInScoreCounter": true,
+    "IconType": "TierceSpecialStar",
+    "IconNum": 1
+  },
+  {
+    "ID": 5005,
+    "Type": "PassTarget",
+    "AbilityName": "BattleTarget_HorizontalBattle_Unlimited_1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 1,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 637973107,
+      "Hash64": 6380328701599333120
+    },
+    "TargetNameSimple": {
+      "Hash": 1135822349,
+      "Hash64": 12495829580415832767
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "ShowInScoreCounter": true,
+    "IconType": "Round",
+    "IconNum": 1,
+    "SkipWhenSuccessOnEnterBattle": true
+  },
+  {
+    "ID": 5006,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_HorizontalBattle_Unlimited_2",
+    "ParamType": "LessEqual",
+    "TargetParam": 2,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 234688580,
+      "Hash64": 17932390074737994701
+    },
+    "TargetNameSimple": {
+      "Hash": -1593061006,
+      "Hash64": 10438380179514736363
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "ShowInScoreCounter": true,
+    "IconType": "TierceSpecialStar",
+    "IconNum": 1
+  },
+  {
+    "ID": 5007,
+    "Type": "PassTarget",
+    "AbilityName": "BattleTarget_HorizontalBattle_Fiction_1",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 24000,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 1800772521,
+      "Hash64": 1141991525197796378
+    },
+    "TargetNameSimple": {
+      "Hash": -26977065,
+      "Hash64": 616828281486172548
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "ShowInScoreCounter": true,
+    "IconType": "Round",
+    "IconNum": 1,
+    "SkipWhenSuccessOnEnterBattle": true
+  },
+  {
+    "ID": 5008,
+    "Type": "ChallengeTarget",
+    "AbilityName": "BattleTarget_HorizontalBattle_Fiction_2",
+    "ParamType": "GreaterEqual",
+    "TargetParam": 40000,
+    "HintStep": [
+      0,
+      1
+    ],
+    "TargetName": {
+      "Hash": 685027274,
+      "Hash64": 5810056171347796244
+    },
+    "TargetNameSimple": {
+      "Hash": 1182876516,
+      "Hash64": 1140027609840737736
+    },
+    "MultiTarget": [],
+    "MultiTargetIconType": [],
+    "ShowInScoreCounter": true,
+    "IconType": "TierceSpecialStar",
+    "IconNum": 1
+  }
+]

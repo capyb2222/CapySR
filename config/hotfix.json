@@ -118,5 +118,13 @@
         "ifix_version": "17102685",
         "lua_url": "https://autopatchos.starrails.com/lua/BetaLive/output_17099231_7f29317fb878_0101e96c57f397",
         "lua_version": ""
+    },
+    "OSBETAWin4.8.51": {
+        "asset_bundle_url": "https://autopatchos.starrails.com/asb/BetaLive/output_17658851_b64604b8683a_07ce3148725d2d",
+        "ex_resource_url": "https://autopatchos.starrails.com/design_data/BetaLive/output_17713515_842ce0c21fbd_e0ba89f35e2664",
+        "ifix_url": "https://autopatchos.starrails.com/ifix/BetaLive/output_0_40d2ce0253_6d871f8bca6eb4",
+        "ifix_version": "0",
+        "lua_url": "https://autopatchos.starrails.com/lua/BetaLive/output_17658920_fde650f08026_1b97150953314b",
+        "lua_version": "17658920"
     }
 }

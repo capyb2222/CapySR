@@ -52,6 +52,7 @@
     "srtools_file": "data/freesr-data.json",
     "player_file": "data/player.json",
     "data_sources": [
+      "resources/excel-4.8.51",
       "resources/excel",
       "resources/excel-4.6.51",
       "resources/excel-4.6.53",

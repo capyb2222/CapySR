@@ -1,0 +1,435 @@
+[
+  {
+    "ConstValueName": "GridFight_CardWeight_Lv1",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 100
+        },
+        {
+          "IntValue": 0
+        },
+        {
+          "IntValue": 0
+        },
+        {
+          "IntValue": 0
+        },
+        {
+          "IntValue": 0
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CardWeight_Lv2",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 100
+        },
+        {
+          "IntValue": 0
+        },
+        {
+          "IntValue": 0
+        },
+        {
+          "IntValue": 0
+        },
+        {
+          "IntValue": 0
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CardWeight_Lv3",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 75
+        },
+        {
+          "IntValue": 25
+        },
+        {
+          "IntValue": 0
+        },
+        {
+          "IntValue": 0
+        },
+        {
+          "IntValue": 0
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CardWeight_Lv4",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 55
+        },
+        {
+          "IntValue": 30
+        },
+        {
+          "IntValue": 15
+        },
+        {
+          "IntValue": 0
+        },
+        {
+          "IntValue": 0
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CardWeight_Lv5",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 45
+        },
+        {
+          "IntValue": 33
+        },
+        {
+          "IntValue": 20
+        },
+        {
+          "IntValue": 2
+        },
+        {
+          "IntValue": 0
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CardWeight_Lv6",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 30
+        },
+        {
+          "IntValue": 40
+        },
+        {
+          "IntValue": 25
+        },
+        {
+          "IntValue": 5
+        },
+        {
+          "IntValue": 0
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CardWeight_Lv7",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 19
+        },
+        {
+          "IntValue": 30
+        },
+        {
+          "IntValue": 40
+        },
+        {
+          "IntValue": 10
+        },
+        {
+          "IntValue": 1
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CardWeight_Lv8",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 18
+        },
+        {
+          "IntValue": 25
+        },
+        {
+          "IntValue": 32
+        },
+        {
+          "IntValue": 22
+        },
+        {
+          "IntValue": 3
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CardWeight_Lv9",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 15
+        },
+        {
+          "IntValue": 20
+        },
+        {
+          "IntValue": 25
+        },
+        {
+          "IntValue": 30
+        },
+        {
+          "IntValue": 10
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CardWeight_Lv10",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 5
+        },
+        {
+          "IntValue": 10
+        },
+        {
+          "IntValue": 20
+        },
+        {
+          "IntValue": 40
+        },
+        {
+          "IntValue": 25
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_CardPoolNumber",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 30
+        },
+        {
+          "IntValue": 25
+        },
+        {
+          "IntValue": 18
+        },
+        {
+          "IntValue": 10
+        },
+        {
+          "IntValue": 9
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarOptionInitWeight",
+    "Value": {
+      "IntValue": 100
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarOptionLowerWeight",
+    "Value": {
+      "IntValue": 70
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarOptionUpperWeight",
+    "Value": {
+      "IntValue": 140
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarOptionBuyOrSellWeightDelta",
+    "Value": {
+      "IntValue": 20
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarOptionRefreshWeightDelta",
+    "Value": {
+      "IntValue": 10
+    }
+  },
+  {
+    "ConstValueName": "GridFight_MaxRarityStolenSameCardLimit",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 10
+        },
+        {
+          "IntValue": 8
+        },
+        {
+          "IntValue": 6
+        },
+        {
+          "IntValue": 3
+        },
+        {
+          "IntValue": 3
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "GridFight_StolenPoolRefundParamFromInitialPurchase",
+    "Value": {
+      "IntValue": 4
+    }
+  },
+  {
+    "ConstValueName": "GridFight_StolenPoolRefundParamFromSell",
+    "Value": {
+      "IntValue": 2
+    }
+  },
+  {
+    "ConstValueName": "GridFight_StolenPoolRefundParamFromHold",
+    "Value": {
+      "IntValue": 2
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarStar2lnfluenceProperties",
+    "Value": {
+      "MapValue": {
+        "ExtraHPAddedRatio2": {
+          "DoubleValue": 0.3
+        },
+        "ExtraHealAddedRatio": {
+          "DoubleValue": 0.1
+        },
+        "ExtraShieldAddedRatio": {
+          "DoubleValue": 0.2
+        },
+        "BaseSpeed": {
+          "IntValue": 10
+        }
+      }
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarStar3lnfluenceProperties",
+    "Value": {
+      "MapValue": {
+        "ExtraHPAddedRatio2": {
+          "DoubleValue": 0.7
+        },
+        "ExtraHealAddedRatio": {
+          "DoubleValue": 0.2
+        },
+        "ExtraShieldAddedRatio": {
+          "DoubleValue": 0.4
+        },
+        "BaseSpeed": {
+          "IntValue": 20
+        }
+      }
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarStar4lnfluenceProperties",
+    "Value": {
+      "MapValue": {
+        "ExtraHPAddedRatio2": {
+          "DoubleValue": 0.7
+        },
+        "ExtraHealAddedRatio": {
+          "DoubleValue": 0.2
+        },
+        "ExtraShieldAddedRatio": {
+          "DoubleValue": 0.4
+        },
+        "BaseSpeed": {
+          "IntValue": 20
+        }
+      }
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarRarity2InfluenceProperties",
+    "Value": {
+      "MapValue": {
+        "ExtraHPAddedRatio3": {
+          "DoubleValue": 0.15
+        },
+        "ExtraHealAddedRatio": {
+          "DoubleValue": 0.05
+        },
+        "ExtraShieldAddedRatio": {
+          "DoubleValue": 0.1
+        }
+      }
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarRarity3InfluenceProperties",
+    "Value": {
+      "MapValue": {
+        "ExtraHPAddedRatio3": {
+          "DoubleValue": 0.3
+        },
+        "ExtraHealAddedRatio": {
+          "DoubleValue": 0.1
+        },
+        "ExtraShieldAddedRatio": {
+          "DoubleValue": 0.2
+        }
+      }
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarRarity4InfluenceProperties",
+    "Value": {
+      "MapValue": {
+        "ExtraHPAddedRatio3": {
+          "DoubleValue": 0.45
+        },
+        "ExtraHealAddedRatio": {
+          "DoubleValue": 0.15
+        },
+        "ExtraShieldAddedRatio": {
+          "DoubleValue": 0.3
+        }
+      }
+    }
+  },
+  {
+    "ConstValueName": "GridFight_AvatarRarity5InfluenceProperties",
+    "Value": {
+      "MapValue": {
+        "ExtraHPAddedRatio3": {
+          "DoubleValue": 0.6
+        },
+        "ExtraHealAddedRatio": {
+          "DoubleValue": 0.2
+        },
+        "ExtraShieldAddedRatio": {
+          "DoubleValue": 0.4
+        }
+      }
+    }
+  }
+]

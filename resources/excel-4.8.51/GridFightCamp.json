@@ -1,0 +1,860 @@
+[
+  {
+    "ID": 1,
+    "InitialRandomCode": 1,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_1004010.png",
+    "CampName": {
+      "Hash": 1984840352,
+      "Hash64": 9407187405023584149
+    },
+    "MonsterList": [
+      100203025,
+      100204030,
+      100205028,
+      100301039,
+      1004016,
+      100401201,
+      102202029,
+      800301021,
+      800302025,
+      800303021,
+      800304017,
+      501204001
+    ],
+    "BattleAreaList": [
+      2011101,
+      2013201
+    ]
+  },
+  {
+    "ID": 2,
+    "InitialRandomCode": 1,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_1004020.png",
+    "CampName": {
+      "Hash": 1581555825,
+      "Hash64": 8698809423069150552
+    },
+    "MonsterList": [
+      100203025,
+      100204030,
+      100205028,
+      100301039,
+      1004028,
+      100402301,
+      102202029,
+      800301021,
+      800302025,
+      800303021,
+      800304017,
+      100402302
+    ],
+    "BattleAreaList": [
+      2011101,
+      2013201
+    ]
+  },
+  {
+    "ID": 4,
+    "InitialRandomCode": 2,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_1014010.png",
+    "CampName": {
+      "Hash": -1550612057,
+      "Hash64": 2612533532061572344
+    },
+    "MonsterList": [
+      101201023,
+      101202113,
+      101203019,
+      101301027,
+      101302037,
+      1014016,
+      101401201,
+      102301021,
+      102302009
+    ],
+    "BattleAreaList": [
+      2012301,
+      2012302
+    ]
+  },
+  {
+    "ID": 5,
+    "InitialRandomCode": 2,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_3024020.png",
+    "CampName": {
+      "Hash": 15471884,
+      "Hash64": 1710833621805425667
+    },
+    "MonsterList": [
+      101201023,
+      101203019,
+      102301021,
+      102302009,
+      300201010,
+      300203016,
+      300301009,
+      300302009,
+      302402204,
+      302402301
+    ],
+    "BattleAreaList": [
+      2012301,
+      2012302
+    ],
+    "BossBattleArea": 2031102
+  },
+  {
+    "ID": 6,
+    "InitialRandomCode": 3,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_2004020.png",
+    "CampName": {
+      "Hash": -387812643,
+      "Hash64": 12443839821456862950
+    },
+    "MonsterList": [
+      200201014,
+      200203009,
+      200402403,
+      200402202,
+      201101005,
+      201102005,
+      201201013,
+      201301103,
+      201302014,
+      202302016
+    ],
+    "BattleAreaList": [
+      1020204,
+      2021101,
+      2023101
+    ]
+  },
+  {
+    "ID": 8,
+    "InitialRandomCode": 4,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_2024010.png",
+    "CampName": {
+      "Hash": 62526051,
+      "Hash64": 13460091850581045481
+    },
+    "MonsterList": [
+      202201016,
+      202202012,
+      202204006,
+      202205008,
+      202206014,
+      202211011,
+      202301015,
+      202302016,
+      202303018,
+      202401012,
+      202401203,
+      501205001
+    ],
+    "BattleAreaList": [
+      2021101,
+      2023101,
+      2022301
+    ],
+    "BossBattleArea": 2022202
+  },
+  {
+    "ID": 10,
+    "InitialRandomCode": 5,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_3004010.png",
+    "CampName": {
+      "Hash": 1363101200,
+      "Hash64": 6924987012083114092
+    },
+    "MonsterList": [
+      300101007,
+      300102007,
+      300201010,
+      300203016,
+      300301009,
+      300302009,
+      300401003,
+      300401101,
+      300303009,
+      300304003,
+      300305008,
+      300303103,
+      300304104,
+      300305103,
+      300303301,
+      300304301,
+      300305301,
+      501201001,
+      501203002
+    ],
+    "BattleAreaList": [
+      2033202,
+      2031101,
+      2033203
+    ],
+    "BossBattleArea": 2033202
+  },
+  {
+    "ID": 11,
+    "InitialRandomCode": 5,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_3004020.png",
+    "CampName": {
+      "Hash": 1363101199,
+      "Hash64": 9519548052221583569
+    },
+    "MonsterList": [
+      300101007,
+      300102007,
+      300201010,
+      300203016,
+      300301009,
+      300302009,
+      300303009,
+      300304003,
+      300305008,
+      300402004,
+      300402201,
+      501201001,
+      501203002
+    ],
+    "BattleAreaList": [
+      2033203,
+      2031101,
+      2033101
+    ]
+  },
+  {
+    "ID": 12,
+    "InitialRandomCode": 6,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_3024010.png",
+    "CampName": {
+      "Hash": 1363101202,
+      "Hash64": 16283735181816256729
+    },
+    "MonsterList": [
+      302401011,
+      302401104,
+      800201022,
+      800301021,
+      800302025,
+      800303021,
+      800305021,
+      801201034,
+      801202016,
+      801203011
+    ],
+    "BattleAreaList": [
+      1000001,
+      2033101,
+      2000401
+    ]
+  },
+  {
+    "ID": 13,
+    "InitialRandomCode": 6,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_2004010.png",
+    "CampName": {
+      "Hash": 1363101201,
+      "Hash64": 4039106562829658824
+    },
+    "MonsterList": [
+      200401202,
+      2004015,
+      800201022,
+      800301021,
+      800302025,
+      800304017,
+      800305021,
+      801201034,
+      801202016,
+      801203011,
+      501206001
+    ],
+    "BattleAreaList": [
+      2021101,
+      2000201,
+      2023101
+    ]
+  },
+  {
+    "ID": 15,
+    "InitialRandomCode": 7,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_4014010.png",
+    "CampName": {
+      "Hash": 1363101195,
+      "Hash64": 18419909674476077807
+    },
+    "MonsterList": [
+      401201014,
+      401202007,
+      401203007,
+      401204004,
+      401301007,
+      401401501,
+      401402003,
+      402201002,
+      402301004,
+      402302003
+    ],
+    "BattleAreaList": [
+      2041103,
+      1040101,
+      2041101
+    ]
+  },
+  {
+    "ID": 16,
+    "InitialRandomCode": 7,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_4014030.png",
+    "CampName": {
+      "Hash": 1363101198,
+      "Hash64": 16336173760435108055
+    },
+    "MonsterList": [
+      401201014,
+      401202007,
+      401203007,
+      401204004,
+      401301007,
+      401403001,
+      402201002,
+      402301004,
+      402302003,
+      401403101
+    ],
+    "BattleAreaList": [
+      2048102,
+      2043103,
+      1040401
+    ],
+    "BossBattleArea": 2042303
+  },
+  {
+    "ID": 17,
+    "InitialRandomCode": 8,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_4034010.png",
+    "CampName": {
+      "Hash": 1363101197,
+      "Hash64": 5121458686211953161
+    },
+    "MonsterList": [
+      402301004,
+      402302003,
+      403201001,
+      403203001,
+      403204001,
+      403205001,
+      403301003,
+      403302001,
+      403303001,
+      403401003,
+      4034016
+    ],
+    "BattleAreaList": [
+      2042102,
+      2046101,
+      2048101
+    ]
+  },
+  {
+    "ID": 18,
+    "InitialRandomCode": 9,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_8002050.png",
+    "CampName": {
+      "Hash": 1363101192,
+      "Hash64": 17477113912497152191
+    },
+    "MonsterList": [
+      800101020,
+      800102021,
+      800104004,
+      800105007,
+      800201022,
+      800301021,
+      800302025,
+      800305021,
+      801201034,
+      801202016
+    ],
+    "BattleAreaList": [
+      2012101,
+      2000201
+    ]
+  },
+  {
+    "ID": 19,
+    "InitialRandomCode": 9,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_8002050.png",
+    "CampName": {
+      "Hash": 1363101191,
+      "Hash64": 816973127544738109
+    },
+    "MonsterList": [
+      800104004,
+      800105007,
+      201101005,
+      201102005,
+      201201013,
+      201301103,
+      201302014,
+      202204006,
+      202205008,
+      202302016
+    ],
+    "BattleAreaList": [
+      1020204,
+      2021101
+    ]
+  },
+  {
+    "ID": 20,
+    "InitialRandomCode": 9,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_8002050.png",
+    "CampName": {
+      "Hash": 959816673,
+      "Hash64": 11679971639520090075
+    },
+    "MonsterList": [
+      800101020,
+      800102021,
+      300101007,
+      300102007,
+      300201010,
+      300203016,
+      300204008,
+      300301009,
+      300302009,
+      301301009
+    ],
+    "BattleAreaList": [
+      1030101,
+      2031101
+    ]
+  },
+  {
+    "ID": 21,
+    "InitialRandomCode": 9,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_8002050.png",
+    "CampName": {
+      "Hash": 959816672,
+      "Hash64": 15553396281403978328
+    },
+    "MonsterList": [
+      800101020,
+      800102021,
+      800104004,
+      800105007,
+      800205801,
+      800210901,
+      800205102,
+      800205202,
+      800205303
+    ],
+    "BattleAreaList": [
+      2023201
+    ]
+  },
+  {
+    "ID": 22,
+    "InitialRandomCode": 9,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_8002050.png",
+    "CampName": {
+      "Hash": 959816675,
+      "Hash64": 1998859593238066368
+    },
+    "MonsterList": [
+      800101020,
+      800102021,
+      800104004,
+      800105007,
+      800205802,
+      800205103,
+      800205203,
+      800205304,
+      800210902
+    ],
+    "BattleAreaList": [
+      2023201
+    ]
+  },
+  {
+    "ID": 23,
+    "InitialRandomCode": 8,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_4044010.png",
+    "CampName": {
+      "Hash": 959816674,
+      "Hash64": 16791019247041661509
+    },
+    "MonsterList": [
+      402201002,
+      403201001,
+      403205001,
+      403301003,
+      403303001,
+      403302005,
+      404401001,
+      404401002,
+      405201003,
+      405202001,
+      405301004,
+      405302001
+    ],
+    "BattleAreaList": [
+      2042101,
+      2042102,
+      1040201
+    ],
+    "BossBattleArea": 1040201
+  },
+  {
+    "ID": 24,
+    "InitialRandomCode": 10,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_4064010.png",
+    "CampName": {
+      "Hash": 959816669,
+      "Hash64": 13570995326280411166
+    },
+    "MonsterList": [
+      402201002,
+      403201001,
+      403205001,
+      403301003,
+      403303001,
+      403302005,
+      406201006,
+      406202001,
+      406301002,
+      406401001,
+      406401101
+    ],
+    "BattleAreaList": [
+      2043201,
+      2041101,
+      2046201
+    ]
+  },
+  {
+    "ID": 25,
+    "InitialRandomCode": 11,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_3024030.png",
+    "CampName": {
+      "Hash": 959816668,
+      "Hash64": 18109138702383773965
+    },
+    "MonsterList": [
+      102301021,
+      102302009,
+      300201010,
+      300303009,
+      300304003,
+      300305008,
+      301202004,
+      3024031,
+      3024032,
+      501201001,
+      501203002,
+      802201002,
+      802202005,
+      802203002
+    ],
+    "BattleAreaList": [
+      2033203,
+      2033101,
+      1030701
+    ],
+    "BossBattleArea": 1030701
+  },
+  {
+    "ID": 26,
+    "InitialRandomCode": 12,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_5014010.png",
+    "CampName": {
+      "Hash": 959816671,
+      "Hash64": 253238459080579966
+    },
+    "MonsterList": [
+      501201001,
+      501203002,
+      501204001,
+      501205001,
+      501206001,
+      501301001,
+      501303001,
+      501401001,
+      5014012
+    ],
+    "BattleAreaList": [
+      1050101,
+      2050101,
+      2050301
+    ],
+    "BossBattleArea": 2050101
+  },
+  {
+    "ID": 27,
+    "InitialRandomCode": 13,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_5014020.png",
+    "CampName": {
+      "Hash": 959816670,
+      "Hash64": 6931580918376033844
+    },
+    "MonsterList": [
+      300203016,
+      501201001,
+      501209002,
+      501304002,
+      501305001,
+      501402003,
+      803201013,
+      803202014,
+      803301015,
+      5014021,
+      501306003,
+      501307002
+    ],
+    "BattleAreaList": [
+      2051101,
+      2050301,
+      2051301
+    ],
+    "BossBattleArea": 2051102
+  },
+  {
+    "ID": 28,
+    "InitialRandomCode": 14,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_5024010.png",
+    "CampName": {
+      "Hash": 959816665,
+      "Hash64": 3520709436839180144
+    },
+    "MonsterList": [
+      202204006,
+      202205008,
+      202302016,
+      202303018,
+      501201001,
+      501203002,
+      502301001,
+      502401001,
+      501210001,
+      5024012
+    ],
+    "BattleAreaList": [
+      2052101,
+      2052102,
+      2051301
+    ],
+    "BossBattleArea": 2052102
+  },
+  {
+    "ID": 29,
+    "InitialRandomCode": 15,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_5014030.png",
+    "CampName": {
+      "Hash": 959816664,
+      "Hash64": 1837948462192283227
+    },
+    "MonsterList": [
+      501201001,
+      501203002,
+      501301001,
+      501303001,
+      501210001,
+      501403001,
+      5014032,
+      502302003,
+      501202003,
+      501211003
+    ],
+    "BattleAreaList": [
+      2053101,
+      2054101,
+      2053102
+    ],
+    "BossBattleArea": 2053102
+  },
+  {
+    "ID": 30,
+    "InitialRandomCode": 14,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_5034010.png",
+    "CampName": {
+      "Hash": -1769066682,
+      "Hash64": 9542590526590342305
+    },
+    "MonsterList": [
+      405201003,
+      405202001,
+      405301004,
+      503401003,
+      5034012,
+      803302003,
+      503301001,
+      803204002,
+      503204001
+    ],
+    "BattleAreaList": [
+      2055101,
+      2000201,
+      2056101
+    ],
+    "BossBattleArea": 2056101
+  },
+  {
+    "ID": 31,
+    "InitialRandomCode": 4,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_2034010.png",
+    "CampName": {
+      "Hash": -1769066683,
+      "Hash64": 2770929889697456668
+    },
+    "MonsterList": [
+      202201016,
+      202206014,
+      202211011,
+      202301015,
+      202303018,
+      203401004,
+      2034017,
+      203301010,
+      203201005,
+      203202006
+    ],
+    "BattleAreaList": [
+      2024201,
+      2024202,
+      2024101
+    ],
+    "BossBattleArea": 2024101
+  },
+  {
+    "ID": 32,
+    "InitialRandomCode": 6,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_8034010.png",
+    "CampName": {
+      "Hash": -1769066680,
+      "Hash64": 2220714457354796613
+    },
+    "MonsterList": [
+      803201013,
+      803202014,
+      803301015,
+      803401006,
+      8034013,
+      803302003,
+      803204002,
+      203301010
+    ],
+    "BattleAreaList": [
+      2033202,
+      2057201,
+      2032102
+    ],
+    "BossBattleArea": 2032102
+  },
+  {
+    "ID": 33,
+    "InitialRandomCode": 16,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_8034020.png",
+    "CampName": {
+      "Hash": -1769066681,
+      "Hash64": 3493373670145864686
+    },
+    "MonsterList": [
+      301301009,
+      803201013,
+      803202014,
+      803301015,
+      803402002,
+      8034023,
+      601301001,
+      800213001,
+      601201001,
+      600202001
+    ],
+    "BattleAreaList": [
+      2058101,
+      2060101,
+      1060101
+    ],
+    "BossBattleArea": 2060102
+  },
+  {
+    "ID": 34,
+    "InitialRandomCode": 16,
+    "IfRandomEnabled": 1,
+    "IconPath": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffCommon.png",
+    "ShowPicPath": "SpriteOutput/MonsterMiddleIcon/Monster_6024010.png",
+    "CampName": {
+      "Hash": -1769066686,
+      "Hash64": 54737956294997093
+    },
+    "MonsterList": [
+      800301021,
+      800304017,
+      800305021,
+      801202016,
+      602401003,
+      6024011,
+      600201001,
+      600202001,
+      604202001,
+      800211001
+    ],
+    "BattleAreaList": [
+      1060101,
+      2060101,
+      2060201
+    ],
+    "BossBattleArea": 2060201
+  }
+]

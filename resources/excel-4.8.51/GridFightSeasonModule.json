@@ -1,0 +1,50 @@
+[
+  {
+    "SeasonID": 1,
+    "SubSeasonID": 1,
+    "ActivityModuleID": 7100201,
+    "MaxRewardExp": 48000,
+    "OfferingID": 11,
+    "ActivityQuestConfigID": 71001
+  },
+  {
+    "SeasonID": 1,
+    "SubSeasonID": 2,
+    "ActivityModuleID": 7100301,
+    "MaxRewardExp": 48000,
+    "OfferingID": 11,
+    "ActivityQuestConfigID": 71001
+  },
+  {
+    "SeasonID": 1,
+    "SubSeasonID": 3,
+    "ActivityModuleID": 7100401,
+    "MaxRewardExp": 48000,
+    "OfferingID": 11,
+    "ActivityQuestConfigID": 71001
+  },
+  {
+    "SeasonID": 1,
+    "SubSeasonID": 4,
+    "ActivityModuleID": 7100501,
+    "MaxRewardExp": 48000,
+    "OfferingID": 11,
+    "ActivityQuestConfigID": 71001
+  },
+  {
+    "SeasonID": 2,
+    "SubSeasonID": 1,
+    "ActivityModuleID": 7110101,
+    "MaxRewardExp": 48000,
+    "OfferingID": 16,
+    "ActivityQuestConfigID": 71101
+  },
+  {
+    "SeasonID": 2,
+    "SubSeasonID": 2,
+    "ActivityModuleID": 7110201,
+    "MaxRewardExp": 48000,
+    "OfferingID": 16,
+    "ActivityQuestConfigID": 71101
+  }
+]

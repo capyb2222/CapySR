@@ -185,8 +185,25 @@ void registerRoutes(http::Server& server) {
                        {"country", "US"}}}});
     });
 
+    server.any("/:product/combo/granter/api/compareProtocolVersion",
+               [](const http::Request& req, http::Response& res) {
+                   std::string language = req.queryValue("language");
+                   if (language.empty()) language = "en";
+                   ok(res, json{{"modified", false},
+                                {"protocol", json{{"id", 0},
+                                                  {"app_id", 11},
+                                                  {"language", language},
+                                                  {"user_proto", ""},
+                                                  {"priv_proto", ""},
+                                                  {"major", 0},
+                                                  {"minimum", 0},
+                                                  {"create_time", "0"},
+                                                  {"teenager_proto", ""},
+                                                  {"third_proto", ""}}}});
+               });
+
     server.any("/:product/combo/granter/api/getConfig", [](const http::Request&, http::Response& res) {
-        ok(res, json{{"protocol", true},
+        ok(res, json{{"protocol", false},
                      {"qr_enabled", false},
                      {"log_level", "INFO"},
                      {"announce_url", ""},
