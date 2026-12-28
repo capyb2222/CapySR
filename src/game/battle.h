@@ -9,6 +9,11 @@
 namespace game {
 class Player;
 
+struct SlotBuff {
+    uint32_t slot = 0;
+    uint32_t buffId = 0;
+};
+
 struct BattleRequest {
     uint32_t casterEntityId = 0;
     uint32_t attackedByEntityId = 0;
@@ -26,6 +31,7 @@ struct BattleRequest {
     uint32_t mazeBuffId = 0;
     uint32_t stageBuffId = 0;
     std::vector<uint32_t> floorBuffIds;
+    std::vector<SlotBuff> slotBuffs;
     uint32_t roundsLimit = 0;
     std::string battleType;
     uint32_t scoreSoFar = 0;

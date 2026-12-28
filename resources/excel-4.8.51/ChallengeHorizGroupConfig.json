@@ -1,0 +1,45 @@
+[
+  {
+    "GroupID": 4001,
+    "MapIDList": [
+      101,
+      102,
+      103,
+      104
+    ],
+    "RewardLineGroupLow": 2000,
+    "RewardLineGroupHigh": 2100,
+    "ScheduleDataID": 204001,
+    "BanAvatarBaseTypeList": [
+      "Rogue"
+    ],
+    "BanDamageTypeList": [
+      "Imaginary"
+    ],
+    "TrialAvatarList": [
+      3711408,
+      3711014,
+      3711222,
+      3711309
+    ],
+    "AvatarWhiteList": [
+      1506,
+      1504,
+      1317,
+      1315
+    ],
+    "AvatarEnhanceLevelMap": {
+      "1510": 1,
+      "1407": 1,
+      "1222": 1,
+      "1401": 2,
+      "1204": 2,
+      "1101": 2,
+      "1221": 3,
+      "1215": 3,
+      "1212": 3,
+      "1211": 3
+    },
+    "PermanentBadgeID": 230801
+  }
+]

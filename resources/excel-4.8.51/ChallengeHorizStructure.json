@@ -1,0 +1,243 @@
+[
+  {
+    "StructureID": 1001,
+    "NodeID": 1,
+    "PreNodeIDList": [],
+    "NodeType": 1
+  },
+  {
+    "StructureID": 1001,
+    "NodeID": 2,
+    "PreNodeIDList": [
+      1
+    ],
+    "NodeType": 1
+  },
+  {
+    "StructureID": 1001,
+    "NodeID": 3,
+    "PreNodeIDList": [
+      2
+    ],
+    "NodeType": 2
+  },
+  {
+    "StructureID": 1001,
+    "NodeID": 4,
+    "PreNodeIDList": [
+      3
+    ],
+    "NodeType": 3
+  },
+  {
+    "StructureID": 2001,
+    "NodeID": 1,
+    "PreNodeIDList": [],
+    "NodeType": 1
+  },
+  {
+    "StructureID": 2001,
+    "NodeID": 2,
+    "PreNodeIDList": [
+      1
+    ],
+    "NodeType": 1
+  },
+  {
+    "StructureID": 2001,
+    "NodeID": 3,
+    "PreNodeIDList": [
+      2
+    ],
+    "NodeType": 2
+  },
+  {
+    "StructureID": 2001,
+    "NodeID": 4,
+    "PreNodeIDList": [
+      3
+    ],
+    "NodeType": 1
+  },
+  {
+    "StructureID": 2001,
+    "NodeID": 5,
+    "PreNodeIDList": [
+      4
+    ],
+    "NodeType": 2
+  },
+  {
+    "StructureID": 2001,
+    "NodeID": 6,
+    "PreNodeIDList": [
+      5
+    ],
+    "NodeType": 3
+  },
+  {
+    "StructureID": 3001,
+    "NodeID": 1,
+    "PreNodeIDList": [],
+    "NodeType": 1
+  },
+  {
+    "StructureID": 3001,
+    "NodeID": 2,
+    "PreNodeIDList": [
+      1
+    ],
+    "NodeType": 1
+  },
+  {
+    "StructureID": 3001,
+    "NodeID": 3,
+    "PreNodeIDList": [
+      2
+    ],
+    "NodeType": 2
+  },
+  {
+    "StructureID": 3001,
+    "NodeID": 4,
+    "PreNodeIDList": [
+      3
+    ],
+    "NodeType": 1
+  },
+  {
+    "StructureID": 3001,
+    "NodeID": 5,
+    "PreNodeIDList": [
+      4
+    ],
+    "NodeType": 2
+  },
+  {
+    "StructureID": 3001,
+    "NodeID": 6,
+    "PreNodeIDList": [
+      5
+    ],
+    "NodeType": 2
+  },
+  {
+    "StructureID": 3001,
+    "NodeID": 7,
+    "PreNodeIDList": [
+      6
+    ],
+    "NodeType": 3
+  },
+  {
+    "StructureID": 3001,
+    "NodeID": 8,
+    "PreNodeIDList": [
+      6
+    ],
+    "NodeType": 3
+  },
+  {
+    "StructureID": 4001,
+    "NodeID": 1,
+    "PreNodeIDList": [],
+    "NodeType": 1
+  },
+  {
+    "StructureID": 4001,
+    "NodeID": 2,
+    "PreNodeIDList": [
+      1
+    ],
+    "NodeType": 1
+  },
+  {
+    "StructureID": 4001,
+    "NodeID": 3,
+    "PreNodeIDList": [
+      2
+    ],
+    "NodeType": 2
+  },
+  {
+    "StructureID": 4001,
+    "NodeID": 4,
+    "PreNodeIDList": [
+      3
+    ],
+    "NodeType": 1
+  },
+  {
+    "StructureID": 4001,
+    "NodeID": 5,
+    "PreNodeIDList": [
+      4
+    ],
+    "NodeType": 2
+  },
+  {
+    "StructureID": 4001,
+    "NodeID": 6,
+    "PreNodeIDList": [
+      5
+    ],
+    "NodeType": 1
+  },
+  {
+    "StructureID": 4001,
+    "NodeID": 7,
+    "PreNodeIDList": [
+      6
+    ],
+    "NodeType": 2
+  },
+  {
+    "StructureID": 4001,
+    "NodeID": 8,
+    "PreNodeIDList": [
+      6
+    ],
+    "NodeType": 2
+  },
+  {
+    "StructureID": 4001,
+    "NodeID": 9,
+    "PreNodeIDList": [
+      7,
+      8
+    ],
+    "NodeType": 2
+  },
+  {
+    "StructureID": 4001,
+    "NodeID": 10,
+    "PreNodeIDList": [
+      9
+    ],
+    "NodeType": 2
+  },
+  {
+    "StructureID": 4001,
+    "NodeID": 11,
+    "PreNodeIDList": [
+      10
+    ],
+    "NodeType": 3
+  },
+  {
+    "StructureID": 4001,
+    "NodeID": 12,
+    "PreNodeIDList": [
+      10
+    ],
+    "NodeType": 3
+  },
+  {
+    "StructureID": 4001,
+    "NodeID": 13,
+    "PreNodeIDList": [
+      10
+    ],
+    "NodeType": 3
+  }
+]

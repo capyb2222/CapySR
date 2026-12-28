@@ -13,6 +13,7 @@
 #include "net/gateway.h"
 #include "net/handler.h"
 #include "proto/dump.h"
+#include "proto/gen/protos.h"
 
 namespace net {
 namespace {
@@ -22,6 +23,23 @@ constexpr uint64_t kEmptyReplyQuietMs = 1000;
 std::string bodyLine(std::string_view name, std::string_view body) {
     std::string fields = proto::dump(name, body);
     return fields.empty() ? util::hexDump(body) : fields;
+}
+
+uint16_t responseIdOf(uint16_t reqId) {
+    if (uint16_t alias = Handlers::get().aliasFor(reqId); alias != 0) return alias;
+    std::string name = cmd::name(reqId);
+    size_t pos = name.find("CsReq");
+    return pos == std::string::npos ? 0 : cmd::id(name.substr(0, pos) + "ScRsp");
+}
+
+std::string replyHead(std::string_view requestHead) {
+    proto::PacketHead request;
+    if (!request.parse(reinterpret_cast<const uint8_t*>(requestHead.data()), requestHead.size())) {
+        return {};
+    }
+    proto::PacketHead reply;
+    reply.packet_id = request.packet_id;
+    return reply.serialize();
 }
 }
 
@@ -77,6 +95,12 @@ void Session::onUdp(const char* data, size_t size) {
 }
 
 void Session::dispatch(const Packet& packet) {
+    reply_ = {responseIdOf(packet.cmdId), replyHead(packet.head)};
+    handle(packet);
+    reply_ = {};
+}
+
+void Session::handle(const Packet& packet) {
     auto& handlers = Handlers::get();
     bool logIt = core::Config::get().log.packets && !handlers.muted(packet.cmdId);
     if (logIt) {
@@ -99,14 +123,11 @@ void Session::dispatch(const Packet& packet) {
     }
 
     std::string name = cmd::name(packet.cmdId);
-    size_t pos = name.find("CsReq");
-    if (pos == std::string::npos) {
+    if (name.find("CsReq") == std::string::npos) {
         if (logIt) logging::debug("net", "ignored {}", name);
         return;
     }
-    uint16_t rspId = handlers.aliasFor(packet.cmdId);
-    if (rspId == 0) rspId = cmd::id(name.substr(0, pos) + "ScRsp");
-    if (rspId == 0) {
+    if (reply_.cmdId == 0) {
         logging::warn("net", "{} has no response id", name);
         return;
     }
@@ -120,14 +141,14 @@ void Session::dispatch(const Packet& packet) {
             lastEmptyReplyMs_ = util::nowMs();
         }
     }
-    sendEmpty(rspId);
+    sendEmpty(reply_.cmdId);
 }
 
 void Session::sendRaw(uint16_t cmdId, std::string_view body) {
     std::lock_guard lock(mutex_);
     if (state_ == SessionState::Closed || !kcp_) return;
 
-    std::string packet = encodePacket(cmdId, {}, body);
+    std::string packet = encodePacket(cmdId, cmdId == reply_.cmdId ? reply_.head : "", body);
     if (packet.size() > kMaxKcpMessage) {
         logging::error("net", "dropping {} ({} bytes): over {} bytes",
                    cmd::name(cmdId), packet.size(), kMaxKcpMessage);

@@ -1,0 +1,637 @@
+[
+  {
+    "ID": 400111,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      2023030
+    ],
+    "EventIDList": [
+      30701101
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [
+      3035017
+    ],
+    "ChallengeTargetID": 5003,
+    "ChallengeColorTargetID": 5004,
+    "StageType": 1
+  },
+  {
+    "ID": 400112,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      1003010
+    ],
+    "EventIDList": [
+      30701102
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [],
+    "ChallengeTargetID": 5007,
+    "ChallengeColorTargetID": 5008,
+    "StageType": 2
+  },
+  {
+    "ID": 400113,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      4044010
+    ],
+    "EventIDList": [
+      30701103
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [
+      3035007
+    ],
+    "ChallengeTargetID": 5005,
+    "ChallengeColorTargetID": 5006,
+    "StageType": 3
+  },
+  {
+    "ID": 400114,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      3003041
+    ],
+    "EventIDList": [
+      30701104
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [
+      3035033
+    ],
+    "ChallengeTargetID": 5001,
+    "ChallengeColorTargetID": 5002,
+    "StageType": 4
+  },
+  {
+    "ID": 400121,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      2023030
+    ],
+    "EventIDList": [
+      30701201
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [
+      3035017
+    ],
+    "ChallengeTargetID": 5003,
+    "ChallengeColorTargetID": 5004,
+    "StageType": 1
+  },
+  {
+    "ID": 400122,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      1003010
+    ],
+    "EventIDList": [
+      30701202
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [],
+    "ChallengeTargetID": 5007,
+    "ChallengeColorTargetID": 5008,
+    "StageType": 2
+  },
+  {
+    "ID": 400123,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      4044010
+    ],
+    "EventIDList": [
+      30701203
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [
+      3035007
+    ],
+    "ChallengeTargetID": 5005,
+    "ChallengeColorTargetID": 5006,
+    "StageType": 3
+  },
+  {
+    "ID": 400124,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      2033010
+    ],
+    "EventIDList": [
+      30701204
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [
+      3035023
+    ],
+    "ChallengeTargetID": 5001,
+    "ChallengeColorTargetID": 5002,
+    "StageType": 4
+  },
+  {
+    "ID": 400125,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      1004010
+    ],
+    "EventIDList": [
+      30701205
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [],
+    "ChallengeTargetID": 5007,
+    "ChallengeColorTargetID": 5008,
+    "StageType": 2
+  },
+  {
+    "ID": 400126,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      3003041
+    ],
+    "EventIDList": [
+      30701206
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [
+      3035033
+    ],
+    "ChallengeTargetID": 5001,
+    "ChallengeColorTargetID": 5002,
+    "StageType": 4
+  },
+  {
+    "ID": 400131,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      2023030
+    ],
+    "EventIDList": [
+      30701301
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [
+      3035017
+    ],
+    "ChallengeTargetID": 5003,
+    "ChallengeColorTargetID": 5004,
+    "StageType": 1
+  },
+  {
+    "ID": 400132,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      8003030
+    ],
+    "EventIDList": [
+      30701302
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [
+      3035025
+    ],
+    "ChallengeTargetID": 5003,
+    "ChallengeColorTargetID": 5004,
+    "StageType": 1
+  },
+  {
+    "ID": 400133,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      3014020
+    ],
+    "EventIDList": [
+      30701303
+    ],
+    "DebuffIDList": [
+      3035200
+    ],
+    "BuffIDList": [
+      3035005
+    ],
+    "ChallengeTargetID": 5001,
+    "ChallengeColorTargetID": 5002,
+    "StageType": 4
+  },
+  {
+    "ID": 400134,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      1003010
+    ],
+    "EventIDList": [
+      30701304
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [],
+    "ChallengeTargetID": 5007,
+    "ChallengeColorTargetID": 5008,
+    "StageType": 2
+  },
+  {
+    "ID": 400135,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      4044010
+    ],
+    "EventIDList": [
+      30701305
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [
+      3035007
+    ],
+    "ChallengeTargetID": 5005,
+    "ChallengeColorTargetID": 5006,
+    "StageType": 3
+  },
+  {
+    "ID": 400136,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      1004010
+    ],
+    "EventIDList": [
+      30701306
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [],
+    "ChallengeTargetID": 5007,
+    "ChallengeColorTargetID": 5008,
+    "StageType": 2
+  },
+  {
+    "ID": 400137,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      5014020
+    ],
+    "EventIDList": [
+      30701307
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [],
+    "ChallengeTargetID": 5005,
+    "ChallengeColorTargetID": 5006,
+    "StageType": 3
+  },
+  {
+    "ID": 400138,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      8034020
+    ],
+    "EventIDList": [
+      30701308
+    ],
+    "DebuffIDList": [
+      3035201
+    ],
+    "BuffIDList": [],
+    "ChallengeTargetID": 5001,
+    "ChallengeColorTargetID": 5002,
+    "StageType": 4
+  },
+  {
+    "ID": 400141,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      2023030
+    ],
+    "EventIDList": [
+      30701401
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [
+      3035017
+    ],
+    "ChallengeTargetID": 5003,
+    "ChallengeColorTargetID": 5004,
+    "StageType": 1
+  },
+  {
+    "ID": 400142,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      8003030
+    ],
+    "EventIDList": [
+      30701402
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [
+      3035025
+    ],
+    "ChallengeTargetID": 5003,
+    "ChallengeColorTargetID": 5004,
+    "StageType": 1
+  },
+  {
+    "ID": 400143,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      3014020
+    ],
+    "EventIDList": [
+      30701403
+    ],
+    "DebuffIDList": [
+      3035200
+    ],
+    "BuffIDList": [
+      3035005
+    ],
+    "ChallengeTargetID": 5001,
+    "ChallengeColorTargetID": 5002,
+    "StageType": 4
+  },
+  {
+    "ID": 400144,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      1003010
+    ],
+    "EventIDList": [
+      30701404
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [],
+    "ChallengeTargetID": 5007,
+    "ChallengeColorTargetID": 5008,
+    "StageType": 2
+  },
+  {
+    "ID": 400145,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      4044010
+    ],
+    "EventIDList": [
+      30701405
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [
+      3035007
+    ],
+    "ChallengeTargetID": 5005,
+    "ChallengeColorTargetID": 5006,
+    "StageType": 3
+  },
+  {
+    "ID": 400146,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      2033010
+    ],
+    "EventIDList": [
+      30701406
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [
+      3035021
+    ],
+    "ChallengeTargetID": 5001,
+    "ChallengeColorTargetID": 5002,
+    "StageType": 4
+  },
+  {
+    "ID": 400147,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      5024020
+    ],
+    "EventIDList": [
+      30701407
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [],
+    "ChallengeTargetID": 5001,
+    "ChallengeColorTargetID": 5002,
+    "StageType": 4
+  },
+  {
+    "ID": 400148,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      5034010
+    ],
+    "EventIDList": [
+      30701408
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [],
+    "ChallengeTargetID": 5001,
+    "ChallengeColorTargetID": 5002,
+    "StageType": 4
+  },
+  {
+    "ID": 400149,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      3003041
+    ],
+    "EventIDList": [
+      30701409
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [
+      3035033
+    ],
+    "ChallengeTargetID": 5001,
+    "ChallengeColorTargetID": 5002,
+    "StageType": 4
+  },
+  {
+    "ID": 400150,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      8034010
+    ],
+    "EventIDList": [
+      30701410
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [
+      3035031
+    ],
+    "ChallengeTargetID": 5003,
+    "ChallengeColorTargetID": 5004,
+    "StageType": 1
+  },
+  {
+    "ID": 400151,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      5014020
+    ],
+    "EventIDList": [
+      30701411
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [],
+    "ChallengeTargetID": 5005,
+    "ChallengeColorTargetID": 5006,
+    "StageType": 3
+  },
+  {
+    "ID": 400152,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      1004010
+    ],
+    "EventIDList": [
+      30701412
+    ],
+    "DebuffIDList": [],
+    "BuffIDList": [],
+    "ChallengeTargetID": 5007,
+    "ChallengeColorTargetID": 5008,
+    "StageType": 2
+  },
+  {
+    "ID": 400153,
+    "MapEntranceID": 3015001,
+    "MazeGroupID": 14,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      8034020
+    ],
+    "EventIDList": [
+      30701413
+    ],
+    "DebuffIDList": [
+      3035201
+    ],
+    "BuffIDList": [
+      3035035
+    ],
+    "ChallengeTargetID": 5001,
+    "ChallengeColorTargetID": 5002,
+    "StageType": 4
+  }
+]

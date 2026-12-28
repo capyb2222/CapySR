@@ -2750,17 +2750,17 @@ message ChallengeBossRelicInfo {
 message ChallengeBossAvatarRelicInfo {
 	map<uint32, ChallengeBossRelicInfo> avatar_relic_slot_map = 1;
 }
-message CLDOIEGCNLD {
+message ChallengeHorizLineupAvatar {
 	uint32 avatar_id = 1;
 	uint32 avatar_type = 2;
 	uint32 slot = 3;
 	uint32 level = 4;
 	uint32 skin_id = 5;
 	ChallengeBossEquipmentInfo equipment = 6;
-	ChallengeBossAvatarRelicInfo OKCGHKDMFAM = 7;
+	ChallengeBossAvatarRelicInfo relic_info = 7;
 }
-message GLLFJFJBIBC {
-	repeated CLDOIEGCNLD MNABNJOEHLF = 1;
+message ChallengeHorizLineup {
+	repeated ChallengeHorizLineupAvatar avatar_list = 1;
 }
 message AIIGHJEIGHE {
 	uint32 stage_index = 1;
@@ -2780,12 +2780,12 @@ message FMDAAIKLAJA {
 	bool JFKMNBHOBCL = 2;
 	bool EGLLMGLLHDL = 3;
 }
-message LKOPJEKBILH {
+message ChallengeHorizGroupBrief {
 	uint32 group_id = 1;
-	uint32 AECBNIPHAFK = 2;
-	uint32 KDBDDJIFCFC = 3;
-	bool GIBCKJEKFLD = 4;
-	bool MPJPPCACMCD = 5;
+	uint32 regular_star_count = 2;
+	uint32 color_star_count = 3;
+	bool is_limited_badge_got = 4;
+	bool is_permanent_badge_got = 5;
 }
 message ECCKHOLLPPC {
 	uint64 ANBJMMOEGJE = 1;
@@ -7252,269 +7252,269 @@ message LHPKCLOCNOD {
 	ItemList reward = 13;
 	repeated uint32 PMIKPMPDLLC = 14;
 }
-message NHBHMLHLBHB {
-	bool LDFKPPCENHI = 3;
+message ChallengeHorizAssistAvatar {
+	bool is_used_by_self = 3;
 	uint32 avatar_id = 8;
 }
-message JGMOGANJDAM {
+message ChallengeHorizAssistUsage {
 	uint32 assist_uid = 1;
-	repeated NHBHMLHLBHB avatar_list = 6;
-	uint32 GALGPDADDCB = 9;
+	repeated ChallengeHorizAssistAvatar avatar_list = 6;
+	uint32 left_times = 9;
 }
-message KBOLKKBMDPF {
+message GetChallengeHorizAssistUsageCsReq {
 }
-message LNOGBIMEJED {
-	repeated JGMOGANJDAM NMIENAFCICC = 2;
+message GetChallengeHorizAssistUsageScRsp {
+	repeated ChallengeHorizAssistUsage assist_list = 2;
 	uint32 retcode = 3;
 }
-message AFGBBICDBHH {
+message ChallengeHorizAssistRecord {
 	HeadFrameInfo head_frame_info = 2;
-	int64 DDAMIHFAOKK = 4;
+	int64 time = 4;
 	uint32 uid = 5;
-	repeated uint32 CPOCNHJAPOP = 6;
+	repeated uint32 node_id_list = 6;
 	string nickname = 7;
 	uint32 head_icon = 8;
-	uint32 AECBNIPHAFK = 9;
+	uint32 regular_star_count = 9;
 	uint32 avatar_id = 11;
 	uint32 map_id = 13;
-	uint32 KDBDDJIFCFC = 14;
+	uint32 color_star_count = 14;
 }
-message DJPGGAPLDNO {
+message GetChallengeHorizAssistRecordCsReq {
 }
-message CJCPIFJJGLB {
+message GetChallengeHorizAssistRecordScRsp {
 	uint32 retcode = 4;
-	repeated AFGBBICDBHH HFLOPHNBKGN = 5;
-	uint32 GALGPDADDCB = 8;
+	repeated ChallengeHorizAssistRecord record_list = 5;
+	uint32 left_times = 8;
 }
-message BNEPFBFCABL {
-	uint32 MEANKLMFIFM = 6;
-	bool MGCDMBNCNFK = 7;
-	bool PMDOKHGAEKC = 8;
+message ChallengeHorizNodeRecord {
+	uint32 color_target_progress = 6;
+	bool is_regular_target_finished = 7;
+	bool is_color_target_finished = 8;
 	BattleEndStatus end_status = 9;
-	GLLFJFJBIBC lineup = 11;
-	uint32 FLLAGKNOAPO = 12;
-	AvatarIdentifier GMIOEGOKAFB = 13;
-	uint32 CDMFHNGEFCN = 15;
+	ChallengeHorizLineup lineup = 11;
+	uint32 regular_target_progress = 12;
+	AvatarIdentifier enhance_avatar = 13;
+	uint32 node_id = 15;
 }
-message NPOEHJHOMMN {
-	repeated AvatarIdentifier peak_avatar_id_list = 5;
-	uint32 CDMFHNGEFCN = 6;
+message ChallengeHorizNodePlan {
+	repeated AvatarIdentifier avatar_list = 5;
+	uint32 node_id = 6;
 }
-message KOONFJKJBEN {
-	uint32 score_id = 9;
-	AvatarIdentifier MLFLPFMLKNF = 10;
+message ChallengeHorizRosterAvatar {
+	uint32 score = 9;
+	AvatarIdentifier avatar = 10;
 }
-message LILDLIEEKED {
+message StartChallengeHorizCsReq {
 	uint32 map_id = 2;
-	repeated KOONFJKJBEN OBGCLMAALOF = 5;
+	repeated ChallengeHorizRosterAvatar roster_list = 5;
 	uint32 group_id = 6;
 }
-message IAMLEAKDNBJ {
-	IFFFOEPGGIA KHFHNDEBGDH = 7;
+message StartChallengeHorizScRsp {
+	ChallengeHorizRun run = 7;
 	uint32 retcode = 14;
 }
-message KEEBIHJANNK {
-	repeated KOONFJKJBEN OBGCLMAALOF = 1;
+message ReplaceChallengeHorizRosterCsReq {
+	repeated ChallengeHorizRosterAvatar roster_list = 1;
 }
-message NOLCKCDFBFC {
+message ReplaceChallengeHorizRosterScRsp {
 	uint32 retcode = 1;
-	IFFFOEPGGIA KHFHNDEBGDH = 8;
+	ChallengeHorizRun run = 8;
 }
-message FBGLDEDLPIM {
+message FinishChallengeHorizCsReq {
 }
-message FIBLLHIIDCG {
+message FinishChallengeHorizScRsp {
 	uint32 retcode = 10;
 }
-message LEBNIANLODK {
-	NPOEHJHOMMN KGOLCEDGCLA = 3;
+message SetChallengeHorizNodeLineupCsReq {
+	ChallengeHorizNodePlan plan = 3;
 }
-message DNGHKMOFKIL {
+message SetChallengeHorizNodeLineupScRsp {
 	uint32 retcode = 12;
 }
-message OAECEPJIKLB {
-	NPOEHJHOMMN KGOLCEDGCLA = 4;
-	uint32 CDMFHNGEFCN = 14;
+message StartChallengeHorizNodeCsReq {
+	ChallengeHorizNodePlan plan = 4;
+	uint32 node_id = 14;
 }
-message ONNGDFEBMCC {
+message StartChallengeHorizNodeScRsp {
 	uint32 retcode = 5;
-	LOIMBDLGBEH challenge_tierce_info = 7;
+	ChallengeHorizController controller = 7;
 }
-message EMDFCGCFNAF {
+message LeaveChallengeHorizNodeCsReq {
 }
-message DIDOIEBPELO {
+message LeaveChallengeHorizNodeScRsp {
 	uint32 retcode = 2;
 }
-message NBJAKGAFPDA {
+message RestartChallengeHorizNodeCsReq {
 }
-message CELLJKMDOGK {
+message RestartChallengeHorizNodeScRsp {
 	uint32 retcode = 5;
-	IFFFOEPGGIA KHFHNDEBGDH = 12;
+	ChallengeHorizRun run = 12;
 }
-message LDHOJHNKJIP {
-	uint32 CDMFHNGEFCN = 9;
-	NPOEHJHOMMN KGOLCEDGCLA = 15;
+message CheckChallengeHorizNodeStartCsReq {
+	uint32 node_id = 9;
+	ChallengeHorizNodePlan plan = 15;
 }
-message GBIHKKHJLID {
+message CheckChallengeHorizNodeStartScRsp {
 	uint32 retcode = 6;
-	repeated uint32 AGOCDNJGJBG = 14;
+	repeated uint32 conflict_node_id_list = 14;
 }
-message BGHGCAKEKDP {
-	repeated uint32 MKPJMHHJEDP = 5;
+message RollbackChallengeHorizNodeCsReq {
+	repeated uint32 node_id_list = 5;
 }
-message PABCPKKIFNH {
+message RollbackChallengeHorizNodeScRsp {
 	uint32 retcode = 2;
 }
-message EFHLINPHEOE {
-	bool IOBCIMIPEOM = 6;
+message ConfirmChallengeHorizNodeSettleCsReq {
+	bool is_override = 6;
 }
-message HJDACBGEOJB {
+message ConfirmChallengeHorizNodeSettleScRsp {
 	uint32 retcode = 8;
 }
-message OMLNAIPAIGA {
-	AvatarIdentifier GMIOEGOKAFB = 6;
+message ChooseChallengeHorizEnhanceCsReq {
+	AvatarIdentifier avatar = 6;
 }
-message PJKIBPLJBFP {
+message ChooseChallengeHorizEnhanceScRsp {
 	uint32 retcode = 4;
-	IFFFOEPGGIA KHFHNDEBGDH = 10;
+	ChallengeHorizRun run = 10;
 }
-message HEAMCIPJFCG {
+message RefreshChallengeHorizEnhanceCsReq {
 }
-message NJONCJPPHJN {
-	uint32 PAHPDBKIBBK = 12;
+message RefreshChallengeHorizEnhanceScRsp {
+	uint32 refresh_times = 12;
 	uint32 retcode = 13;
-	HLLDNDGBOOA GKOJIOBCJLA = 15;
+	ChallengeHorizPendingEnhance pending_enhance = 15;
 }
-message IFFFOEPGGIA {
-	uint32 PAHPDBKIBBK = 1;
-	repeated NPOEHJHOMMN MJOLCFJJJFH = 2;
-	repeated BNEPFBFCABL NPMDIFGMOOD = 3;
-	repeated AvatarIdentifier OLNPADIMCEO = 4;
-	PlayerAssistInfo ODHMGPNECFO = 8;
+message ChallengeHorizRun {
+	uint32 refresh_times = 1;
+	repeated ChallengeHorizNodePlan node_plan_list = 2;
+	repeated ChallengeHorizNodeRecord node_record_list = 3;
+	repeated AvatarIdentifier roster_list = 4;
+	PlayerAssistInfo assist_info = 8;
 	uint32 MJGMMOHBFGJ = 9;
 	uint32 group_id = 10;
 	uint32 map_id = 11;
-	repeated AvatarIdentifier EDMACDEKJIC = 13;
-	HAFNNGLKPGB LGOLKJKCNAF = 14;
-	HLLDNDGBOOA GKOJIOBCJLA = 15;
+	repeated AvatarIdentifier start_enhance_list = 13;
+	ChallengeHorizStarCount start_best = 14;
+	ChallengeHorizPendingEnhance pending_enhance = 15;
 }
-message FFIPCPLLCII {
-	uint32 EEMHFHHKNEF = 7;
+message ChallengeHorizAvatarBuff {
+	uint32 level = 7;
 	uint32 avatar_id = 8;
 }
-message MKIEJCOPAAD {
-	GLLFJFJBIBC lineup = 1;
-	bool PMDOKHGAEKC = 3;
-	uint32 FLLAGKNOAPO = 6;
-	uint32 MEANKLMFIFM = 8;
-	bool MGCDMBNCNFK = 10;
-	uint32 CDMFHNGEFCN = 11;
-	repeated FFIPCPLLCII CKCNKDCMPAH = 12;
+message ChallengeHorizNodeHistory {
+	ChallengeHorizLineup lineup = 1;
+	bool is_color_target_finished = 3;
+	uint32 regular_target_progress = 6;
+	uint32 color_target_progress = 8;
+	bool is_regular_target_finished = 10;
+	uint32 node_id = 11;
+	repeated ChallengeHorizAvatarBuff avatar_buff_list = 12;
 }
-message GJEFHAODINN {
-	repeated MKIEJCOPAAD PMMCAGHMBNN = 6;
-	uint32 record_id = 12;
+message ChallengeHorizMapHistory {
+	repeated ChallengeHorizNodeHistory node_list = 6;
+	uint32 challenge_times = 12;
 	uint32 map_id = 13;
 }
-message IDINBKGNDFG {
-	uint32 KDBDDJIFCFC = 1;
-	repeated uint32 EKAFFBBEFGB = 5;
-	bool MPJPPCACMCD = 8;
-	bool GIBCKJEKFLD = 9;
-	repeated GJEFHAODINN LKCLJIAEGGG = 10;
-	repeated uint32 JNKFIGIPOLK = 11;
+message ChallengeHorizGroupData {
+	uint32 color_star_count = 1;
+	repeated uint32 taken_regular_star_list = 5;
+	bool is_permanent_badge_got = 8;
+	bool is_limited_badge_got = 9;
+	repeated ChallengeHorizMapHistory map_list = 10;
+	repeated uint32 taken_color_star_list = 11;
 	uint32 group_id = 14;
-	uint32 AECBNIPHAFK = 15;
+	uint32 regular_star_count = 15;
 }
-message FCFOMGHPMAC {
-	repeated AvatarIdentifier OLNPADIMCEO = 5;
+message ChallengeHorizLastRoster {
+	repeated AvatarIdentifier roster_list = 5;
 	uint32 group_id = 11;
 	uint32 map_id = 14;
 }
-message CFAOECPGLPP {
+message GetChallengeHorizDataCsReq {
 }
-message DBPPOFOBJAB {
-	FCFOMGHPMAC BPGICLCCHNI = 1;
-	repeated LKOPJEKBILH ADAMNMFBEDF = 6;
-	IDINBKGNDFG LNGLLPJFMJA = 7;
+message GetChallengeHorizDataScRsp {
+	ChallengeHorizLastRoster last_roster = 1;
+	repeated ChallengeHorizGroupBrief group_brief_list = 6;
+	ChallengeHorizGroupData group_data = 7;
 	uint32 retcode = 11;
-	IFFFOEPGGIA KHFHNDEBGDH = 14;
+	ChallengeHorizRun run = 14;
 }
-message LOIMBDLGBEH {
+message ChallengeHorizController {
 	uint32 challenge_id = 1;
 	uint32 map_id = 5;
 	uint32 group_id = 7;
-	uint32 CDMFHNGEFCN = 11;
-	KJKLINAGHGD CGMCKBGFDMJ = 14;
+	uint32 node_id = 11;
+	ChallengeHorizPendingNode pending_node = 14;
 }
-message NGMOEDGCBKA {
+message GetChallengeHorizControllerCsReq {
 }
-message MEEDKOKCPPK {
+message GetChallengeHorizControllerScRsp {
 	uint32 retcode = 10;
-	LOIMBDLGBEH challenge_tierce_info = 12;
+	ChallengeHorizController controller = 12;
 }
-message KJKLINAGHGD {
-	BNEPFBFCABL HDJKGFKPBGN = 4;
-	BNEPFBFCABL BPIKCFAJEPL = 11;
-	uint32 CDMFHNGEFCN = 15;
+message ChallengeHorizPendingNode {
+	ChallengeHorizNodeRecord new_record = 4;
+	ChallengeHorizNodeRecord old_record = 11;
+	uint32 node_id = 15;
 }
-message HHOJCPOJJBM {
-	BNEPFBFCABL ABNAJKNENOJ = 10;
+message ChallengeHorizNodeSettle {
+	ChallengeHorizNodeRecord record = 10;
 }
-message EDPCIOHIOHE {
-	repeated uint32 CPOCNHJAPOP = 7;
+message ChallengeHorizNodeClear {
+	repeated uint32 node_id_list = 7;
 }
-message GFJNEGKELKB {
-	repeated uint32 CPOCNHJAPOP = 13;
+message ChallengeHorizNodePlanClear {
+	repeated uint32 node_id_list = 13;
 }
-message HLLDNDGBOOA {
-	uint32 PAHPDBKIBBK = 9;
-	repeated AvatarIdentifier LNFJMBABGGH = 13;
+message ChallengeHorizPendingEnhance {
+	uint32 refresh_times = 9;
+	repeated AvatarIdentifier candidate_list = 13;
 }
-message HAFNNGLKPGB {
-	uint32 JMFAMMBGICA = 11;
-	uint32 DNFNGHJDOKD = 12;
+message ChallengeHorizStarCount {
+	uint32 color_star_count = 11;
+	uint32 regular_star_count = 12;
 }
-message FINPJAMIPCD {
+message ChallengeHorizFinishRun {
 	uint32 group_id = 4;
 	uint32 map_id = 11;
 }
-message OKGBILEKLBI {
-	uint32 JBFGHGAHEIK = 9;
+message TakeChallengeHorizStarRewardCsReq {
+	uint32 reward_line_group_id = 9;
 	uint32 group_id = 14;
 }
-message ABPOKALGEBJ {
+message TakeChallengeHorizStarRewardScRsp {
 	uint32 retcode = 3;
-	repeated OCCDNAKGKIP DJOBNPIAEJP = 4;
+	repeated ChallengeHorizStarReward reward_list = 4;
 }
-message OCCDNAKGKIP {
-	uint32 AEPNOLALLCB = 3;
+message ChallengeHorizStarReward {
+	uint32 star_count = 3;
 	ItemList reward = 9;
 }
-message FACOPPPLNFC {
-	oneof MMCGBGDJIPN {
-		FINPJAMIPCD ELIDOKIECMG = 1;
-		IFFFOEPGGIA KHFHNDEBGDH = 2;
-		IDINBKGNDFG IIJLEGHAGGD = 5;
-		HHOJCPOJJBM FOPPJGIPOLF = 7;
-		EDPCIOHIOHE BDDHIMKCNNK = 9;
-		KJKLINAGHGD CGMCKBGFDMJ = 10;
-		GFJNEGKELKB ADAHEIMBDKG = 11;
-		HLLDNDGBOOA GKOJIOBCJLA = 15;
+message ChallengeHorizSyncScNotify {
+	oneof data {
+		ChallengeHorizFinishRun finish_run = 1;
+		ChallengeHorizRun run = 2;
+		ChallengeHorizGroupData group_data = 5;
+		ChallengeHorizNodeSettle node_settle = 7;
+		ChallengeHorizNodeClear node_clear = 9;
+		ChallengeHorizPendingNode pending_node = 10;
+		ChallengeHorizNodePlanClear node_plan_clear = 11;
+		ChallengeHorizPendingEnhance pending_enhance = 15;
 	}
 }
-message BBBAHNILJPB {
+message GetChallengeHorizGroupDataCsReq {
 	uint32 uid = 6;
 	uint32 group_id = 12;
 }
-message MPCNKPFOOLI {
+message GetChallengeHorizGroupDataScRsp {
 	uint32 retcode = 3;
-	IDINBKGNDFG NJHMPCBIHNK = 4;
+	ChallengeHorizGroupData group_data = 4;
 	uint32 uid = 8;
 }
-message EKKJPECNGFF {
-	bool AJDCANKOGBK = 9;
+message ReportChallengeHorizAssistCsReq {
+	bool is_start = 9;
 }
-message HFICNKIEDKE {
+message ReportChallengeHorizAssistScRsp {
 	uint32 retcode = 14;
 }
 message ChallengePeakBuild {
@@ -7767,7 +7767,7 @@ message ChallengeTierceStageInfo {
 message ChallengeTierceStageData {
 	repeated BattleTarget battle_target_list = 4;
 	uint32 stage_index = 8;
-	GLLFJFJBIBC lineup = 9;
+	ChallengeHorizLineup lineup = 9;
 	uint32 score_id = 11;
 	uint32 IBECKONIICF = 12;
 	uint32 INLLMKEDGLC = 14;
@@ -13077,7 +13077,7 @@ message DAENDKPEJAN {
 	repeated ONKDAPOKGAC avatar_list = 6;
 	bool MGCDMBNCNFK = 10;
 	bool PMDOKHGAEKC = 12;
-	repeated FFIPCPLLCII CKCNKDCMPAH = 13;
+	repeated ChallengeHorizAvatarBuff CKCNKDCMPAH = 13;
 }
 message FPDCINMDJCE {
 	string remark_name = 9;
@@ -13125,7 +13125,7 @@ message GetFriendBattleRecordDetailScRsp {
 	uint32 retcode = 7;
 	repeated FriendChallengeClearanceInfo EPNLMHPCDKL = 12;
 	BGPIHMLLNGM HCIEFEHCENO = 13;
-	repeated LKOPJEKBILH MJGPKDKKHPK = 14;
+	repeated ChallengeHorizGroupBrief MJGPKDKKHPK = 14;
 }
 message GetFriendDevelopmentInfoCsReq {
 	uint32 uid = 9;
@@ -28014,8 +28014,8 @@ message WorldUnlockScRsp {
 	uint32 CFDCEEMIOCO = 9;
 	uint32 retcode = 14;
 }
-message GOCBELPFLHO {
-	uint32 DLAIECHBNPP = 1;
+message PacketHead {
+	uint32 packet_id = 1;
 	uint32 authkey_ver = 2;
 	uint32 FCFKGLPCPOP = 3;
 	uint32 BMGBBEMHLIG = 4;

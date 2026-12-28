@@ -42,6 +42,7 @@
     "battle_source": "auto",
     "global_buffs": true,
     "unlock_all_challenges": true,
+    "horiz_enhance_choices": 3,
     "main_character": 8008,
     "march_type": 1224,
     "skip_missions": [],

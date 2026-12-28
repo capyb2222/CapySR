@@ -1,0 +1,27 @@
+[
+  {
+    "HardGroupID": 1,
+    "CharacterMin": 8,
+    "CharacterMax": 12,
+    "CharacterMinLevel": 60
+  },
+  {
+    "HardGroupID": 2,
+    "CharacterMin": 12,
+    "CharacterMax": 16,
+    "CharacterMinLevel": 70
+  },
+  {
+    "HardGroupID": 3,
+    "CharacterMin": 16,
+    "CharacterMax": 20,
+    "CharacterMinLevel": 80
+  },
+  {
+    "HardGroupID": 4,
+    "CharacterMin": 24,
+    "CharacterMax": 32,
+    "CharacterMinLevel": 80,
+    "HardTier": 1
+  }
+]

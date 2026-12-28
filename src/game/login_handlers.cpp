@@ -1,6 +1,7 @@
 #include "core/config.h"
 #include "core/logger.h"
 #include "core/util.h"
+#include "data/challenge_horiz.h"
 #include "game/handlers.h"
 #include "game/inventory.h"
 #include "game/player.h"
@@ -70,6 +71,12 @@ void onLoginFinish(net::Session& session, const proto::PlayerLoginFinishCsReq&) 
         proto::ContentPackageSyncDataScNotify notify;
         auto& data = notify.data.emplace();
         for (uint32_t contentId : kUnlockedContentPackages) {
+            proto::ContentPackageInfo info;
+            info.content_id = contentId;
+            info.status = proto::ContentPackageStatus::ContentPackageStatus_Finished;
+            data.content_package_list.push_back(info);
+        }
+        if (uint32_t contentId = data::ChallengeHoriz::get().rules().contentPackageId; contentId != 0) {
             proto::ContentPackageInfo info;
             info.content_id = contentId;
             info.status = proto::ContentPackageStatus::ContentPackageStatus_Finished;

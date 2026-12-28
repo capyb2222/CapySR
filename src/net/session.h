@@ -70,6 +70,7 @@ private:
     void flushEmptyReplies();
     static int kcpOutput(const char* buf, int len, IKCPCB* kcp, void* user);
     void dispatch(const Packet& packet);
+    void handle(const Packet& packet);
 
     Gateway& gateway_;
     uint32_t conv_;
@@ -90,5 +91,10 @@ private:
         uint64_t atMs;
     };
     std::vector<Delayed> delayed_;
+    struct Reply {
+        uint16_t cmdId = 0;
+        std::string head;
+    };
+    Reply reply_;
 };
 }

@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "game/gacha.h"
+#include "game/horiz_state.h"
 #include "game/lineup.h"
 #include "game/roster.h"
 #include "game/scene.h"
@@ -191,6 +192,10 @@ public:
     const TierceRun& tierce() const { return tierce_; }
     std::map<uint32_t, TierceProgress>& tierceHistory() { return tierceHistory_; }
     const std::map<uint32_t, TierceProgress>& tierceHistory() const { return tierceHistory_; }
+    HorizArena& horizArena() { return horizArena_; }
+    const HorizArena& horizArena() const { return horizArena_; }
+    HorizProgress& horiz() { return horiz_; }
+    const HorizProgress& horiz() const { return horiz_; }
     PeakProgress& peakProgress() { return peakProgress_; }
     const PeakProgress& peakProgress() const { return peakProgress_; }
     GachaProgress& gacha() { return gacha_; }
@@ -247,6 +252,8 @@ private:
     PeakProgress peakProgress_;
     TierceRun tierce_;
     std::map<uint32_t, TierceProgress> tierceHistory_;
+    HorizArena horizArena_;
+    HorizProgress horiz_;
     GachaProgress gacha_;
     std::map<uint32_t, ChallengeRecord> challengeRecords_;
     std::map<uint32_t, uint64_t> challengeRewardsTaken_;

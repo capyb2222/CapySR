@@ -3,6 +3,7 @@
 #include "data/scene_res.h"
 #include "game/challenge.h"
 #include "game/handlers.h"
+#include "game/horiz.h"
 #include "game/peak.h"
 #include "game/player.h"
 #include "game/scene.h"
@@ -26,6 +27,7 @@ void onGetCurSceneInfo(net::Session& session, const proto::GetCurSceneInfoCsReq&
     const ChallengeArena* arena = challenge::arena(*player, storage);
     if (arena == nullptr) arena = tierce::arena(*player, storage);
     if (arena == nullptr) arena = peak::arena(*player, storage);
+    if (arena == nullptr) arena = horiz::arena(*player, storage);
     if (scene::load(*player, player->location().entryId, 0, false, info, arena)) {
         rsp.scene = std::move(info);
     } else {

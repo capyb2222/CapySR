@@ -3,12 +3,14 @@
 #include <algorithm>
 #include <mutex>
 
-#include "core/config.h"
 #include "data/excel.h"
 
 namespace game {
 namespace {
 constexpr uint64_t kFirstMetTimestamp = 1712924677;
+constexpr const char* kSkillIndexKey = "SkillIndex";
+constexpr const char* kFinishedRoomsKey = "FinishRoomNum";
+constexpr const char* kParamKeyPrefix = "#ADF_";
 
 uint32_t relicSlot(uint32_t relicId) { return relicId % 10; }
 
@@ -17,6 +19,15 @@ std::vector<uint32_t> exRanksOf(uint32_t avatarId) {
     const std::vector<uint32_t>* ranks = tables.exRanks(avatarId);
     if (ranks == nullptr) ranks = tables.exRanks(tables.baseAvatarId(avatarId));
     return ranks != nullptr ? *ranks : std::vector<uint32_t>{};
+}
+
+void addAbilityValues(proto::BattleBuff& buff) {
+    const std::vector<double>* params = data::Tables::get().abilityBuffParams(buff.id);
+    if (params == nullptr) return;
+    buff.dynamic_values[kFinishedRoomsKey] = 0.0f;
+    for (size_t i = 0; i < params->size(); ++i) {
+        buff.dynamic_values[kParamKeyPrefix + std::to_string(i + 1)] = static_cast<float>((*params)[i]);
+    }
 }
 }
 
@@ -32,11 +43,17 @@ uint32_t equipmentInternalUid(uint32_t uniqueId) {
     return uniqueId <= kEquipmentUidBase ? 0 : uniqueId - kEquipmentUidBase - 1;
 }
 
+proto::AvatarType avatarTypeOf(uint32_t avatarId) {
+    return data::Tables::get().isTrialAvatar(avatarId) ? proto::AvatarType::AvatarType_AvatarTrialType
+                                                       : proto::AvatarType::AvatarType_AvatarFormalType;
+}
+
 Roster::Roster(std::shared_ptr<const SrToolsData> data, uint32_t mainCharacter, uint32_t marchType,
-               std::map<uint32_t, uint32_t> skins)
+               uint32_t worldLevel, std::map<uint32_t, uint32_t> skins)
     : data_(std::move(data)),
       mainCharacter_(mainCharacter),
       marchType_(marchType),
+      worldLevel_(worldLevel),
       skins_(std::move(skins)) {}
 
 uint32_t Roster::skinOf(uint32_t avatarId) const {
@@ -73,7 +90,12 @@ const std::vector<uint32_t>& Roster::baseAvatarIds() {
 uint32_t Roster::resolvePath(uint32_t baseId) const {
     if (baseId == 8001) return mainCharacter_ != 0 ? mainCharacter_ : 8001;
     if (baseId == 1001) return marchType_ != 0 ? marchType_ : 1001;
+    if (const data::TrialAvatarInfo* info = trial(baseId)) return info->avatarId;
     return baseId;
+}
+
+const data::TrialAvatarInfo* Roster::trial(uint32_t avatarId) const {
+    return data::Tables::get().trialAvatar(avatarId, worldLevel_);
 }
 
 const Avatar* Roster::find(uint32_t avatarId) const {
@@ -110,7 +132,7 @@ proto::Avatar Roster::toAvatar(uint32_t baseId) const {
         out.level = src->level;
         out.promotion = src->promotion;
     } else {
-        out.level = 80;
+        out.level = kDefaultAvatarLevel;
         out.promotion = 6;
     }
     if (const Lightcone* lc = lightconeOf(pathId)) {
@@ -153,11 +175,12 @@ proto::LineupAvatar Roster::toLineupAvatar(uint32_t baseId, uint32_t slot) const
     out.slot = slot;
     out.hp = kFullHp;
     out.satiety = 100;
-    out.avatar_type = proto::AvatarType::AvatarType_AvatarFormalType;
+    out.avatar_type = avatarTypeOf(baseId);
 
     uint32_t pathId = resolvePath(baseId);
+    const Avatar* src = trial(baseId) == nullptr ? find(pathId) : nullptr;
     auto& bar = out.sp_bar.emplace();
-    if (const Avatar* src = find(pathId)) {
+    if (src != nullptr) {
         bar.cur_sp = src->spValue * 100;
         bar.max_sp = src->spMax * 100;
     } else if (const data::AvatarInfo* info = data::Tables::get().avatar(pathId)) {
@@ -203,19 +226,26 @@ proto::BattleAvatar Roster::toBattleAvatar(uint32_t baseId, uint32_t index,
     const data::Tables& tables = data::Tables::get();
     uint32_t pathId = resolvePath(baseId);
     const data::AvatarInfo* info = tables.avatar(pathId);
-    const Avatar* src = find(pathId);
+    const data::TrialAvatarInfo* trial = this->trial(baseId);
+    const Avatar* src = trial == nullptr ? find(pathId) : nullptr;
 
     proto::BattleAvatar out;
     out.index = index;
-    out.id = pathId;
-    out.avatar_type = proto::AvatarType::AvatarType_AvatarFormalType;
+    out.id = trial != nullptr ? trial->id : pathId;
+    out.avatar_type = avatarTypeOf(baseId);
     out.hp = kFullHp;
-    out.world_level = core::Config::get().player.worldLevel;
-    out.level = src != nullptr ? src->level : 80;
+    out.world_level = worldLevel_;
+    out.level = src != nullptr ? src->level : kDefaultAvatarLevel;
     out.promotion = src != nullptr ? src->promotion : (info != nullptr ? info->maxPromotion : 6);
     out.rank = src != nullptr ? src->rank : (info != nullptr ? info->maxRank : 6);
     out.enhanced_id = src != nullptr ? src->enhancedId : 0;
-    out.ex_rank_id_list = exRanksOf(pathId);
+    if (trial != nullptr) {
+        out.level = trial->level;
+        out.promotion = trial->promotion;
+        out.rank = trial->rank;
+        out.enhanced_id = trial->enhancedId;
+    }
+    out.ex_rank_id_list = trial != nullptr ? trial->exRankIds : exRanksOf(pathId);
 
     auto& bar = out.sp_bar.emplace();
     if (src != nullptr) {
@@ -242,7 +272,14 @@ proto::BattleAvatar Roster::toBattleAvatar(uint32_t baseId, uint32_t index,
         }
     }
 
-    if (const Lightcone* lc = lightconeOf(pathId)) {
+    if (trial != nullptr) {
+        proto::BattleEquipment equipment;
+        equipment.id = trial->equipmentId;
+        equipment.level = trial->equipmentLevel;
+        equipment.promotion = trial->equipmentPromotion;
+        equipment.rank = trial->equipmentRank;
+        if (equipment.id != 0) out.equipment_list.push_back(equipment);
+    } else if (const Lightcone* lc = lightconeOf(pathId)) {
         proto::BattleEquipment equipment;
         equipment.id = lc->itemId;
         equipment.level = lc->level;
@@ -250,7 +287,7 @@ proto::BattleAvatar Roster::toBattleAvatar(uint32_t baseId, uint32_t index,
         equipment.rank = lc->rank;
         out.equipment_list.push_back(equipment);
     }
-    for (const Relic* relic : relicsOf(pathId)) {
+    for (const Relic* relic : relicsOf(trial == nullptr ? pathId : 0)) {
         proto::BattleRelic battleRelic;
         battleRelic.id = relic->relicId;
         battleRelic.unique_id = relicUniqueId(relic->internalUid);
@@ -282,7 +319,8 @@ proto::BattleAvatar Roster::toBattleAvatar(uint32_t baseId, uint32_t index,
         buff.level = 1;
         buff.owner_index = index;
         buff.wave_flag = 0xFFFFFFFFu;
-        buff.dynamic_values["SkillIndex"] = static_cast<float>(skillIndex);
+        buff.dynamic_values[kSkillIndexKey] = static_cast<float>(skillIndex);
+        addAbilityValues(buff);
         buffs.push_back(std::move(buff));
     }
     return out;

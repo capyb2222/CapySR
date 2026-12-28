@@ -257,9 +257,28 @@ struct PeakGroupInfo {
 };
 
 struct BattleTargetInfo {
+    enum class Compare { AtMost, Below, AtLeast };
+
     uint32_t id = 0;
     uint32_t param = 0;
     bool countsDeaths = false;
+    Compare compare = Compare::AtMost;
+
+    bool met(uint32_t progress) const;
+};
+
+struct TrialAvatarInfo {
+    uint32_t id = 0;
+    uint32_t avatarId = 0;
+    uint32_t level = 1;
+    uint32_t promotion = 0;
+    uint32_t rank = 0;
+    uint32_t enhancedId = 0;
+    std::vector<uint32_t> exRankIds;
+    uint32_t equipmentId = 0;
+    uint32_t equipmentLevel = 0;
+    uint32_t equipmentPromotion = 0;
+    uint32_t equipmentRank = 0;
 };
 
 struct TechniqueBuff {
@@ -367,6 +386,7 @@ public:
     bool battlePassReward(uint32_t itemId) const { return battlePassRewards_.count(itemId) != 0; }
 
     const std::vector<uint32_t>& globalMazeBuffs() const { return globalMazeBuffs_; }
+    const std::vector<double>* abilityBuffParams(uint32_t buffId) const;
     const TechniqueInfo* technique(uint32_t avatarId) const;
     const SummonUnitInfo* summonUnit(uint32_t unitId) const;
 
@@ -391,6 +411,8 @@ public:
     const PeakInfo* peak(uint32_t id) const;
     const std::vector<uint32_t>* peakRewards(uint32_t rewardGroupId) const;
     const BattleTargetInfo* battleTarget(uint32_t id) const;
+    bool isTrialAvatar(uint32_t id) const { return trialAvatars_.count(id) != 0; }
+    const TrialAvatarInfo* trialAvatar(uint32_t id, uint32_t worldLevel) const;
     uint32_t stageInvasion(uint32_t stageId) const;
 
     const std::unordered_map<uint32_t, AvatarInfo>& avatars() const { return avatars_; }
@@ -438,6 +460,7 @@ private:
     std::unordered_map<uint32_t, LightconeInfo> lightcones_;
     std::unordered_set<uint32_t> battlePassRewards_;
     std::vector<uint32_t> globalMazeBuffs_;
+    std::unordered_map<uint32_t, std::vector<double>> abilityBuffParams_;
     std::unordered_map<uint32_t, TechniqueInfo> techniques_;
     std::unordered_map<uint32_t, SummonUnitInfo> summonUnits_;
     std::vector<uint32_t> mainMissions_;
@@ -460,6 +483,7 @@ private:
     std::unordered_map<uint32_t, PeakInfo> peaks_;
     std::unordered_map<uint32_t, std::vector<uint32_t>> peakRewards_;
     std::unordered_map<uint32_t, BattleTargetInfo> battleTargets_;
+    std::unordered_map<uint32_t, std::map<uint32_t, TrialAvatarInfo>> trialAvatars_;
     std::unordered_map<uint32_t, uint32_t> stageInvasions_;
     size_t skillPointCount_ = 0;
     bool loaded_ = false;

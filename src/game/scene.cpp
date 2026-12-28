@@ -11,6 +11,7 @@
 #include "data/grid_fight.h"
 #include "data/scene_res.h"
 #include "game/challenge.h"
+#include "game/horiz.h"
 #include "game/peak.h"
 #include "game/player.h"
 #include "game/tierce.h"
@@ -133,6 +134,7 @@ proto::LineupInfo activeLineup(const Player& player) {
     if (player.tierce().active) return tierce::lineup(player, player.tierce().stage);
     if (player.challenge().active) return challenge::lineup(player, player.challenge().stage);
     if (player.peak().active) return peak::lineup(player);
+    if (player.horizArena().active) return horiz::lineup(player);
     return lineupInfo(player);
 }
 
@@ -140,6 +142,7 @@ uint32_t activeLeader(const Player& player) {
     if (player.tierce().active) return player.tierce().leader;
     if (player.challenge().active) return player.challenge().leader;
     if (player.peak().active) return player.peak().leader;
+    if (player.horizArena().active) return player.horizArena().leader;
     return player.lineups().leaderSlot(player.lineups().curIndex());
 }
 
@@ -152,6 +155,8 @@ void spendMp(Player& player) {
         ++run.mpUsed[run.stage > 1 ? 1 : 0];
     } else if (player.peak().active) {
         ++player.peak().mpUsed;
+    } else if (player.horizArena().active) {
+        ++player.horizArena().mpUsed;
     } else {
         LineupBook& book = player.lineups();
         book.setMp(book.mp() > 0 ? book.mp() - 1 : 0);
@@ -165,6 +170,8 @@ void setActiveLeader(Player& player, uint32_t slot) {
         player.challenge().leader = slot;
     } else if (player.peak().active) {
         player.peak().leader = slot;
+    } else if (player.horizArena().active) {
+        player.horizArena().leader = slot;
     } else {
         LineupBook& book = player.lineups();
         book.setLeaderSlot(book.curIndex(), slot);
@@ -194,7 +201,7 @@ proto::SceneEntityGroupInfo actorGroup(Player& player, const Position& at,
         info.entity_id = entity.entityId;
         info.motion = motion;
         auto& actor = info.actor.emplace();
-        actor.avatar_type = proto::AvatarType::AvatarType_AvatarFormalType;
+        actor.avatar_type = avatarTypeOf(avatarId);
         actor.base_avatar_id = avatarId;
         actor.uid = player.uid();
         group.entity_list.push_back(std::move(info));

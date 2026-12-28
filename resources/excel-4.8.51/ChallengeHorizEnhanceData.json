@@ -1,0 +1,47 @@
+[
+  {
+    "AvatarTag": "DPS",
+    "Level": 1,
+    "MazeBuffID": 3035120
+  },
+  {
+    "AvatarTag": "DPS",
+    "Level": 2,
+    "MazeBuffID": 3035121
+  },
+  {
+    "AvatarTag": "DPS",
+    "Level": 3,
+    "MazeBuffID": 3035122
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 1,
+    "MazeBuffID": 3035123
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 2,
+    "MazeBuffID": 3035124
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 3,
+    "MazeBuffID": 3035125
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 1,
+    "MazeBuffID": 3035126
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 2,
+    "MazeBuffID": 3035127
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 3,
+    "MazeBuffID": 3035128
+  }
+]

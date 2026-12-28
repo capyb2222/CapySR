@@ -7,6 +7,7 @@
 #include "game/challenge.h"
 #include "game/grid_fight.h"
 #include "game/handlers.h"
+#include "game/horiz.h"
 #include "game/inventory.h"
 #include "game/notify.h"
 #include "game/peak.h"
@@ -41,7 +42,8 @@ const SceneEntity* actorOf(const Player& player, uint32_t entityId) {
 }
 
 bool inChallenge(const Player& player) {
-    return player.challenge().active || player.peak().active || player.tierce().active;
+    return player.challenge().active || player.peak().active || player.tierce().active ||
+           player.horizArena().active;
 }
 
 bool clearsFodder(const Player& player, uint32_t skillIndex, const SceneEntity* caster) {
@@ -321,6 +323,7 @@ void onSceneCastSkill(net::Session& session, const proto::SceneCastSkillCsReq& r
     challenge::prepareBattle(*player, request);
     tierce::prepareBattle(*player, request);
     peak::prepareBattle(*player, request);
+    horiz::prepareBattle(*player, request);
     applyFarmElement(*player, request);
     rsp.battle_info = startBattle(session, *player, request);
     reportMonsters(rsp, monsters, proto::MonsterBattleType::MONSTER_BATTLE_TYPE_TRIGGER_BATTLE);
@@ -627,6 +630,7 @@ void onPveBattleResult(net::Session& session, const proto::PVEBattleResultCsReq&
     challenge::battleFinished(session, *player, req);
     tierce::battleFinished(session, *player, req);
     peak::battleFinished(session, *player, req);
+    horiz::battleFinished(session, *player, req);
 
     proto::PVEBattleResultScRsp rsp;
     rsp.retcode = 0;

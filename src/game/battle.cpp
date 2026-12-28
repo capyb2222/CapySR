@@ -187,6 +187,9 @@ void addSharedBuffs(proto::SceneBattleInfo& info, const Player& player, const Ba
     for (uint32_t buffId : request.floorBuffIds) {
         if (buffId != 0) info.buff_list.push_back(makeBuff(buffId, 1, kNoOwner));
     }
+    for (const SlotBuff& buff : request.slotBuffs) {
+        info.buff_list.push_back(makeBuff(buff.buffId, 1, buff.slot));
+    }
 
     const data::Tables& tables = data::Tables::get();
     if (uint32_t invasion = tables.stageInvasion(info.stage_id)) {

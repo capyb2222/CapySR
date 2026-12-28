@@ -192,6 +192,7 @@ void registerAllHandlers() {
     registerChallengeHandlers();
     registerTierceHandlers();
     registerPeakHandlers();
+    registerHorizHandlers();
     registerGachaHandlers();
     registerShopHandlers();
     registerCollectionHandlers();

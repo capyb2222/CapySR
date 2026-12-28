@@ -15,6 +15,7 @@
 #include "core/files.h"
 #include "core/logger.h"
 #include "core/util.h"
+#include "data/challenge_horiz.h"
 #include "data/excel.h"
 #include "data/grid_fight.h"
 #include "data/scene_res.h"
@@ -86,6 +87,7 @@ int main(int argc, char** argv) {
     data::Tables::get().load(config.paths.dataSources);
     data::Tables::get().loadTechniques(config.paths.techniques);
     data::GridFight::get().load(config.paths.dataSources);
+    data::ChallengeHoriz::get().load(config.paths.dataSources);
     data::SceneRes::get().load(config.paths.sceneRes);
     data::SceneRes::get().loadAnchors(config.paths.anchors);
     data::SceneRes::get().loadSections(config.paths.sections);

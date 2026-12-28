@@ -100,6 +100,7 @@ bool Config::load(const std::string& path) {
         pick(*it, "battle_source", gameplay.battleSource);
         pick(*it, "global_buffs", gameplay.globalBuffs);
         pick(*it, "unlock_all_challenges", gameplay.unlockAllChallenges);
+        pick(*it, "horiz_enhance_choices", gameplay.horizEnhanceChoices);
         pick(*it, "main_character", gameplay.mainCharacter);
         pick(*it, "march_type", gameplay.marchType);
         pick(*it, "skip_missions", gameplay.skipMissions);

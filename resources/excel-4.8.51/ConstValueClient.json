@@ -1,0 +1,188 @@
+[
+  {
+    "ConstValueName": "ChallengeHoriz_PowerUp_BuffID",
+    "Value": {
+      "IntValue": 3035999
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_CharacterVariable_BuffNum",
+    "Value": {
+      "IntValue": 4
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_InitBuffNum",
+    "Value": {
+      "IntValue": 1
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_AvatarEnergy",
+    "Value": {
+      "IntValue": 2
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_AvatarTag_Heal",
+    "Value": {
+      "StringValue": "SpriteOutput/ChallengeHoriz/ChallengeHorizTagIcon01.png"
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_AvatarTag_Assist",
+    "Value": {
+      "StringValue": "SpriteOutput/ChallengeHoriz/ChallengeHorizTagIcon02.png"
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_AvatarTag_Dps",
+    "Value": {
+      "StringValue": "SpriteOutput/ChallengeHoriz/ChallengeHorizTagIcon03.png"
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_Reward_Display_Base",
+    "Value": {
+      "MapValue": {
+        "1": {
+          "IntValue": 1000
+        },
+        "262": {
+          "IntValue": 700
+        },
+        "285": {
+          "IntValue": 60
+        },
+        "238": {
+          "IntValue": 1
+        },
+        "236": {
+          "IntValue": 1
+        },
+        "235": {
+          "IntValue": 50
+        },
+        "261": {
+          "IntValue": 96
+        }
+      }
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_AvatarBuild_ResetTime",
+    "Value": {
+      "IntValue": 3
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_OpenMap_Goto_ID",
+    "Value": {
+      "IntValue": 6425
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_LimitedTime_BadgeID_GoldNum",
+    "Value": {
+      "IntValue": 12
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_Permanent_BadgeID_ColorNum",
+    "Value": {
+      "IntValue": 12
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_LimitedTime_BadgeID",
+    "Value": {
+      "IntValue": 230800
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_FriendHelp_Max",
+    "Value": {
+      "IntValue": 20
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_Recommend_Lineup_Score_Threshold_List",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 24
+        },
+        {
+          "IntValue": 16
+        },
+        {
+          "IntValue": 8
+        },
+        {
+          "IntValue": 0
+        }
+      ]
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_BigData_Max_Lineup_Num",
+    "Value": {
+      "IntValue": 300
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_PreMission_ID",
+    "Value": {
+      "IntValue": 8050100
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_EarlyAccessContent_ID",
+    "Value": {
+      "IntValue": 150138
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_Return_Entrance_ID",
+    "Value": {
+      "IntValue": 2058103
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_ActivityPanel_ID",
+    "Value": {
+      "IntValue": 50168
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_Quest_ID",
+    "Value": {
+      "IntValue": 3000157
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_GeneralConfig_ID",
+    "Value": {
+      "IntValue": 4
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_Shop_ID",
+    "Value": {
+      "IntValue": 110
+    }
+  },
+  {
+    "ConstValueName": "ChallengeHoriz_Enhance_Weight",
+    "Value": {
+      "ArrayValue": [
+        {
+          "IntValue": 60
+        },
+        {
+          "IntValue": 50
+        }
+      ]
+    }
+  }
+]

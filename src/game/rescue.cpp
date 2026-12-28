@@ -4,6 +4,7 @@
 #include "core/logger.h"
 #include "data/scene_res.h"
 #include "game/challenge.h"
+#include "game/horiz.h"
 #include "game/peak.h"
 #include "game/player.h"
 #include "game/scene.h"
@@ -49,6 +50,12 @@ std::string unstick(net::Session& session, uint32_t entryId) {
         logging::info("rescue", "uid {}: {}", player->uid(), did);
         return did;
     }
+    if (player->horizArena().active && entryId == 0) {
+        horiz::leave(session, *player);
+        note("left the Odyssey node");
+        logging::info("rescue", "uid {}: {}", player->uid(), did);
+        return did;
+    }
     if (player->challenge().active) {
         player->challenge() = ChallengeRun{};
         note("abandoned the challenge");
@@ -60,6 +67,10 @@ std::string unstick(net::Session& session, uint32_t entryId) {
     if (player->tierce().active) {
         player->tierce() = TierceRun{};
         note("abandoned the challenge floor");
+    }
+    if (player->horizArena().active) {
+        player->horizArena() = HorizArena{};
+        note("abandoned the Odyssey node");
     }
 
     uint32_t target = entryId != 0 ? entryId : player->location().entryId;

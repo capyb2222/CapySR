@@ -8,6 +8,7 @@
 #include "core/files.h"
 #include "core/logger.h"
 #include "core/util.h"
+#include "game/horiz_store.h"
 #include "game/player.h"
 
 using json = nlohmann::json;
@@ -188,6 +189,8 @@ bool loadPlayerState(Player& player) {
         }
     }
 
+    if (auto horiz = j.find("horiz"); horiz != j.end()) readHorizProgress(*horiz, player.horiz());
+
     if (auto gacha = j.find("gacha"); gacha != j.end() && gacha->is_object()) {
         auto readPity = [&gacha](const char* key, GachaPity& pity) {
             auto it = gacha->find(key);
@@ -294,6 +297,9 @@ std::string playerStateJson(const Player& player) {
     } else if (player.peak().active) {
         location = player.peak().origin;
         position = player.peak().originPos;
+    } else if (player.horizArena().active) {
+        location = player.horizArena().origin;
+        position = player.horizArena().originPos;
     }
 
     json j{
@@ -352,6 +358,7 @@ std::string playerStateJson(const Player& player) {
                           {"nodes", nodes}});
     }
     j["tierce"] = tierce;
+    j["horiz"] = horizProgressJson(player.horiz());
 
     auto pity = [](const GachaPity& p) {
         return json{{"since_five", p.sinceFive},

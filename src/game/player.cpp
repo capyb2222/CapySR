@@ -95,7 +95,7 @@ uint32_t Player::gender() const {
 }
 
 Roster Player::roster() const {
-    return Roster(SrTools::instance().data(), mainCharacter_, marchType_, avatarSkins_);
+    return Roster(SrTools::instance().data(), mainCharacter_, marchType_, worldLevel_, avatarSkins_);
 }
 
 void Player::load() {

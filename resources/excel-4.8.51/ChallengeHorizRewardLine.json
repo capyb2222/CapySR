@@ -1,0 +1,82 @@
+[
+  {
+    "GroupID": 2000,
+    "StarCount": 1,
+    "RewardID": 102401
+  },
+  {
+    "GroupID": 2000,
+    "StarCount": 2,
+    "RewardID": 102402
+  },
+  {
+    "GroupID": 2000,
+    "StarCount": 3,
+    "RewardID": 102403
+  },
+  {
+    "GroupID": 2000,
+    "StarCount": 4,
+    "RewardID": 102404
+  },
+  {
+    "GroupID": 2000,
+    "StarCount": 5,
+    "RewardID": 102405
+  },
+  {
+    "GroupID": 2000,
+    "StarCount": 6,
+    "RewardID": 102406
+  },
+  {
+    "GroupID": 2000,
+    "StarCount": 7,
+    "RewardID": 102407
+  },
+  {
+    "GroupID": 2000,
+    "StarCount": 8,
+    "RewardID": 102408
+  },
+  {
+    "GroupID": 2000,
+    "StarCount": 9,
+    "RewardID": 102409
+  },
+  {
+    "GroupID": 2000,
+    "StarCount": 10,
+    "RewardID": 102410
+  },
+  {
+    "GroupID": 2000,
+    "StarCount": 11,
+    "RewardID": 102411
+  },
+  {
+    "GroupID": 2000,
+    "StarCount": 12,
+    "RewardID": 102412
+  },
+  {
+    "GroupID": 2100,
+    "StarCount": 3,
+    "RewardID": 102421
+  },
+  {
+    "GroupID": 2100,
+    "StarCount": 6,
+    "RewardID": 102422
+  },
+  {
+    "GroupID": 2100,
+    "StarCount": 9,
+    "RewardID": 102423
+  },
+  {
+    "GroupID": 2100,
+    "StarCount": 12,
+    "RewardID": 102424
+  }
+]

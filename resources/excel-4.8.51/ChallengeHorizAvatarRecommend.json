@@ -1,0 +1,632 @@
+[
+  {
+    "AvatarID": 1001,
+    "AvatarType": "Healer",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1002,
+    "AvatarType": "DPS",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1003,
+    "AvatarType": "DPS",
+    "BaseScore": 10,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1004,
+    "AvatarType": "Assist",
+    "BaseScore": 34,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1005,
+    "AvatarType": "DPS",
+    "BaseScore": 28,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1006,
+    "AvatarType": "Assist",
+    "BaseScore": 28,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1008,
+    "AvatarType": "DPS",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1009,
+    "AvatarType": "Assist",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1013,
+    "AvatarType": "DPS",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1014,
+    "AvatarType": "DPS",
+    "BaseScore": 34,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1015,
+    "AvatarType": "DPS",
+    "BaseScore": 34,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1101,
+    "AvatarType": "Assist",
+    "BaseScore": 10,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1102,
+    "AvatarType": "DPS",
+    "BaseScore": 38,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1103,
+    "AvatarType": "DPS",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1104,
+    "AvatarType": "Healer",
+    "BaseScore": 10,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1105,
+    "AvatarType": "Healer",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1106,
+    "AvatarType": "Assist",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1107,
+    "AvatarType": "DPS",
+    "BaseScore": 10,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1108,
+    "AvatarType": "DPS",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1109,
+    "AvatarType": "DPS",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1110,
+    "AvatarType": "Healer",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1111,
+    "AvatarType": "DPS",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1112,
+    "AvatarType": "Assist",
+    "BaseScore": 14,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1201,
+    "AvatarType": "DPS",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1202,
+    "AvatarType": "Assist",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1203,
+    "AvatarType": "Healer",
+    "BaseScore": 11,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1204,
+    "AvatarType": "DPS",
+    "BaseScore": 20,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1205,
+    "AvatarType": "DPS",
+    "BaseScore": 28,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1206,
+    "AvatarType": "DPS",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1207,
+    "AvatarType": "Assist",
+    "BaseScore": 4,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1208,
+    "AvatarType": "Healer",
+    "BaseScore": 13,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1209,
+    "AvatarType": "DPS",
+    "BaseScore": 10,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1210,
+    "AvatarType": "DPS",
+    "BaseScore": 4,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1211,
+    "AvatarType": "Healer",
+    "BaseScore": 10,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1212,
+    "AvatarType": "DPS",
+    "BaseScore": 28,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1213,
+    "AvatarType": "DPS",
+    "BaseScore": 13,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1214,
+    "AvatarType": "DPS",
+    "BaseScore": 6,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1215,
+    "AvatarType": "Assist",
+    "BaseScore": 6,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1217,
+    "AvatarType": "Healer",
+    "BaseScore": 38,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1218,
+    "AvatarType": "Assist",
+    "BaseScore": 24,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1220,
+    "AvatarType": "DPS",
+    "BaseScore": 25,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1221,
+    "AvatarType": "DPS",
+    "BaseScore": 24,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1222,
+    "AvatarType": "Healer",
+    "BaseScore": 25,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1223,
+    "AvatarType": "DPS",
+    "BaseScore": 12,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1224,
+    "AvatarType": "Assist",
+    "BaseScore": 12,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1225,
+    "AvatarType": "Assist",
+    "BaseScore": 25,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1301,
+    "AvatarType": "Healer",
+    "BaseScore": 12,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1302,
+    "AvatarType": "DPS",
+    "BaseScore": 15,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1303,
+    "AvatarType": "Assist",
+    "BaseScore": 16,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1304,
+    "AvatarType": "Healer",
+    "BaseScore": 21,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1305,
+    "AvatarType": "DPS",
+    "BaseScore": 16,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1306,
+    "AvatarType": "Assist",
+    "BaseScore": 36,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1307,
+    "AvatarType": "Assist",
+    "BaseScore": 36,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1308,
+    "AvatarType": "DPS",
+    "BaseScore": 31,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1309,
+    "AvatarType": "Assist",
+    "BaseScore": 22,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1310,
+    "AvatarType": "DPS",
+    "BaseScore": 38,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1312,
+    "AvatarType": "Assist",
+    "BaseScore": 9,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 1313,
+    "AvatarType": "Assist",
+    "BaseScore": 27,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1314,
+    "AvatarType": "DPS",
+    "BaseScore": 23,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1315,
+    "AvatarType": "DPS",
+    "BaseScore": 22,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1317,
+    "AvatarType": "DPS",
+    "BaseScore": 26,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1321,
+    "AvatarType": "Assist",
+    "BaseScore": 38,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1401,
+    "AvatarType": "DPS",
+    "BaseScore": 30,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1402,
+    "AvatarType": "DPS",
+    "BaseScore": 30,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1403,
+    "AvatarType": "Assist",
+    "BaseScore": 31,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1404,
+    "AvatarType": "DPS",
+    "BaseScore": 31,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1405,
+    "AvatarType": "DPS",
+    "BaseScore": 32,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1406,
+    "AvatarType": "Assist",
+    "BaseScore": 33,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1407,
+    "AvatarType": "DPS",
+    "BaseScore": 32,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1408,
+    "AvatarType": "DPS",
+    "BaseScore": 34,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1409,
+    "AvatarType": "Healer",
+    "BaseScore": 33,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1410,
+    "AvatarType": "DPS",
+    "BaseScore": 35,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1412,
+    "AvatarType": "Assist",
+    "BaseScore": 35,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1413,
+    "AvatarType": "Assist",
+    "BaseScore": 36,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1414,
+    "AvatarType": "Healer",
+    "BaseScore": 36,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1415,
+    "AvatarType": "Assist",
+    "BaseScore": 37,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1501,
+    "AvatarType": "Assist",
+    "BaseScore": 40,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1502,
+    "AvatarType": "Assist",
+    "BaseScore": 40,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1503,
+    "AvatarType": "Healer",
+    "BaseScore": 46,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1504,
+    "AvatarType": "Assist",
+    "BaseScore": 41,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1505,
+    "AvatarType": "DPS",
+    "BaseScore": 42,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1506,
+    "AvatarType": "DPS",
+    "BaseScore": 42,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1507,
+    "AvatarType": "Assist",
+    "BaseScore": 43,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1508,
+    "AvatarType": "DPS",
+    "BaseScore": 44,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1509,
+    "AvatarType": "DPS",
+    "BaseScore": 44,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1510,
+    "AvatarType": "DPS",
+    "BaseScore": 44,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1511,
+    "AvatarType": "Assist",
+    "BaseScore": 47,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1512,
+    "AvatarType": "Assist",
+    "BaseScore": 45,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1513,
+    "AvatarType": "DPS",
+    "BaseScore": 45,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1514,
+    "AvatarType": "DPS",
+    "BaseScore": 48,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1515,
+    "AvatarType": "Assist",
+    "BaseScore": 48,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1601,
+    "AvatarType": "DPS",
+    "BaseScore": 50,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 1602,
+    "AvatarType": "Assist",
+    "BaseScore": 50,
+    "RankScore": 2
+  },
+  {
+    "AvatarID": 8001,
+    "AvatarType": "DPS",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 8002,
+    "AvatarType": "DPS",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 8003,
+    "AvatarType": "Healer",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 8004,
+    "AvatarType": "Healer",
+    "BaseScore": 3,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 8005,
+    "AvatarType": "Assist",
+    "BaseScore": 13,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 8006,
+    "AvatarType": "Assist",
+    "BaseScore": 13,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 8007,
+    "AvatarType": "Assist",
+    "BaseScore": 23,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 8008,
+    "AvatarType": "Assist",
+    "BaseScore": 23,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 8009,
+    "AvatarType": "Assist",
+    "BaseScore": 33,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 8010,
+    "AvatarType": "Assist",
+    "BaseScore": 33,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 8011,
+    "AvatarType": "Assist",
+    "BaseScore": 43,
+    "RankScore": 1
+  },
+  {
+    "AvatarID": 8012,
+    "AvatarType": "Assist",
+    "BaseScore": 43,
+    "RankScore": 1
+  }
+]

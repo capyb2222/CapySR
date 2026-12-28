@@ -26,6 +26,7 @@ void registerTalkHandlers();
 void registerChallengeHandlers();
 void registerTierceHandlers();
 void registerPeakHandlers();
+void registerHorizHandlers();
 void registerGachaHandlers();
 void registerShopHandlers();
 void registerCollectionHandlers();

@@ -73,6 +73,14 @@ std::vector<uint32_t> u32List(const json& j, const char* key) {
     return out;
 }
 
+std::vector<double> numberList(const json& j, const char* key) {
+    std::vector<double> out;
+    auto it = j.find(key);
+    if (it == j.end() || !it->is_array()) return out;
+    for (const auto& e : *it) out.push_back(numberOf(e));
+    return out;
+}
+
 uint32_t rarityOf(const json& row) {
     auto it = row.find("Rarity");
     if (it == row.end()) return 0;
@@ -121,6 +129,12 @@ uint32_t anchorNumber(const std::string& anchor) {
     while (i < anchor.size() && (anchor[i] < '0' || anchor[i] > '9')) ++i;
     if (i >= anchor.size()) return 0;
     return static_cast<uint32_t>(std::strtoul(anchor.c_str() + i, nullptr, 10));
+}
+
+BattleTargetInfo::Compare compareFromName(const std::string& name) {
+    if (name == "GreaterEqual") return BattleTargetInfo::Compare::AtLeast;
+    if (name == "Less") return BattleTargetInfo::Compare::Below;
+    return BattleTargetInfo::Compare::AtMost;
 }
 
 ChallengeKind kindOfGroup(uint32_t groupId, ChallengeKind fallback) {
@@ -328,6 +342,22 @@ uint32_t Tables::stageInvasion(uint32_t stageId) const {
 const BattleTargetInfo* Tables::battleTarget(uint32_t id) const {
     auto it = battleTargets_.find(id);
     return it == battleTargets_.end() ? nullptr : &it->second;
+}
+
+bool BattleTargetInfo::met(uint32_t progress) const {
+    switch (compare) {
+        case Compare::AtLeast: return progress >= param;
+        case Compare::Below: return progress < param;
+        case Compare::AtMost: break;
+    }
+    return progress <= param;
+}
+
+const TrialAvatarInfo* Tables::trialAvatar(uint32_t id, uint32_t worldLevel) const {
+    auto levels = trialAvatars_.find(id);
+    if (levels == trialAvatars_.end()) return nullptr;
+    auto it = levels->second.upper_bound(worldLevel);
+    return it == levels->second.begin() ? nullptr : &std::prev(it)->second;
 }
 
 const TechniqueInfo* Tables::technique(uint32_t avatarId) const {
@@ -560,7 +590,11 @@ bool Tables::load(const std::vector<std::string>& sources) {
 
         for (const json* row : table("AvatarMazeBuff.json")) {
             uint32_t id = u32(*row, "ID");
-            if (id == 0 || str(*row, "ModifierName").rfind("ADV_GlobalSkill_Maze", 0) != 0) continue;
+            if (id == 0) continue;
+            if (str(*row, "InBattleBindingType") == "CharacterAbility") {
+                abilityBuffParams_.emplace(id, numberList(*row, "ParamList"));
+            }
+            if (str(*row, "ModifierName").rfind("ADV_GlobalSkill_Maze", 0) != 0) continue;
             if (std::find(globalMazeBuffs_.begin(), globalMazeBuffs_.end(), id) ==
                 globalMazeBuffs_.end()) {
                 globalMazeBuffs_.push_back(id);
@@ -913,15 +947,7 @@ bool Tables::load(const std::vector<std::string>& sources) {
                 if (std::find(into.begin(), into.end(), id) == into.end()) into.push_back(id);
             }
         };
-        const std::vector<const json*>& missionRows = table("MainMission.json");
-        if (!missionRows.empty()) mainMissions_.clear();
-        for (const json* row : missionRows) {
-            uint32_t id = u32(*row, "MainMissionID");
-            if (id == 0) continue;
-            if (std::find(mainMissions_.begin(), mainMissions_.end(), id) == mainMissions_.end()) {
-                mainMissions_.push_back(id);
-            }
-        }
+        if (mainMissions_.empty()) ids("MainMission.json", "MainMissionID", mainMissions_);
         ids("TutorialData.json", "TutorialID", tutorials_);
         ids("TutorialGuideGroup.json", "GroupID", tutorialGuides_);
         ids("QuestData.json", "QuestID", quests_);
@@ -1092,7 +1118,24 @@ bool Tables::load(const std::vector<std::string>& sources) {
             uint32_t id = u32(*row, "ID");
             if (id == 0 || battleTargets_.count(id) != 0) continue;
             bool deaths = str(*row, "AbilityName").find("DeathCount") != std::string::npos;
-            battleTargets_.emplace(id, BattleTargetInfo{id, u32(*row, "TargetParam"), deaths});
+            battleTargets_.emplace(id, BattleTargetInfo{id, u32(*row, "TargetParam"), deaths,
+                                                        compareFromName(str(*row, "ParamType"))});
+        }
+        for (const json* row : table("SpecialAvatar.json")) {
+            TrialAvatarInfo info;
+            info.id = u32(*row, "SpecialAvatarID");
+            info.avatarId = u32(*row, "AvatarID");
+            if (info.id == 0 || info.avatarId == 0) continue;
+            info.level = u32(*row, "Level", 1);
+            info.promotion = u32(*row, "Promotion");
+            info.rank = u32(*row, "Rank");
+            info.enhancedId = u32(*row, "EnhancedID");
+            info.exRankIds = u32List(*row, "ExRankIDList");
+            info.equipmentId = u32(*row, "EquipmentID");
+            info.equipmentLevel = u32(*row, "EquipmentLevel");
+            info.equipmentPromotion = u32(*row, "EquipmentPromotion");
+            info.equipmentRank = u32(*row, "EquipmentRank");
+            trialAvatars_[info.id].emplace(u32(*row, "WorldLevel"), info);
         }
 
         for (const json* row : table("InteractConfig.json")) {
@@ -1271,6 +1314,11 @@ std::vector<const ShopInfo*> Tables::shopsOfType(uint32_t type) const {
     }
     std::sort(out.begin(), out.end(), [](const ShopInfo* a, const ShopInfo* b) { return a->id < b->id; });
     return out;
+}
+
+const std::vector<double>* Tables::abilityBuffParams(uint32_t buffId) const {
+    auto it = abilityBuffParams_.find(buffId);
+    return it == abilityBuffParams_.end() ? nullptr : &it->second;
 }
 
 const std::vector<uint32_t>* Tables::exRanks(uint32_t avatarId) const {

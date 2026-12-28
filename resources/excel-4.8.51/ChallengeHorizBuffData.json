@@ -1,0 +1,227 @@
+[
+  {
+    "AvatarTag": "DPS",
+    "Level": 1,
+    "MazeBuffID": 3035129
+  },
+  {
+    "AvatarTag": "DPS",
+    "Level": 2,
+    "MazeBuffID": 3035130
+  },
+  {
+    "AvatarTag": "DPS",
+    "Level": 3,
+    "MazeBuffID": 3035131
+  },
+  {
+    "AvatarTag": "DPS",
+    "Level": 4,
+    "MazeBuffID": 3035132
+  },
+  {
+    "AvatarTag": "DPS",
+    "Level": 5,
+    "MazeBuffID": 3035133
+  },
+  {
+    "AvatarTag": "DPS",
+    "Level": 6,
+    "MazeBuffID": 3035134
+  },
+  {
+    "AvatarTag": "DPS",
+    "Level": 7,
+    "MazeBuffID": 3035135
+  },
+  {
+    "AvatarTag": "DPS",
+    "Level": 8,
+    "MazeBuffID": 3035136
+  },
+  {
+    "AvatarTag": "DPS",
+    "Level": 9,
+    "MazeBuffID": 3035137
+  },
+  {
+    "AvatarTag": "DPS",
+    "Level": 10,
+    "MazeBuffID": 3035138
+  },
+  {
+    "AvatarTag": "DPS",
+    "Level": 11,
+    "MazeBuffID": 3035139
+  },
+  {
+    "AvatarTag": "DPS",
+    "Level": 12,
+    "MazeBuffID": 3035140
+  },
+  {
+    "AvatarTag": "DPS",
+    "Level": 13,
+    "MazeBuffID": 3035141
+  },
+  {
+    "AvatarTag": "DPS",
+    "Level": 14,
+    "MazeBuffID": 3035142
+  },
+  {
+    "AvatarTag": "DPS",
+    "Level": 15,
+    "MazeBuffID": 3035143
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 1,
+    "MazeBuffID": 3035144
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 2,
+    "MazeBuffID": 3035145
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 3,
+    "MazeBuffID": 3035146
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 4,
+    "MazeBuffID": 3035147
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 5,
+    "MazeBuffID": 3035148
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 6,
+    "MazeBuffID": 3035149
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 7,
+    "MazeBuffID": 3035150
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 8,
+    "MazeBuffID": 3035151
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 9,
+    "MazeBuffID": 3035152
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 10,
+    "MazeBuffID": 3035153
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 11,
+    "MazeBuffID": 3035154
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 12,
+    "MazeBuffID": 3035155
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 13,
+    "MazeBuffID": 3035156
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 14,
+    "MazeBuffID": 3035157
+  },
+  {
+    "AvatarTag": "Assist",
+    "Level": 15,
+    "MazeBuffID": 3035158
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 1,
+    "MazeBuffID": 3035159
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 2,
+    "MazeBuffID": 3035160
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 3,
+    "MazeBuffID": 3035161
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 4,
+    "MazeBuffID": 3035162
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 5,
+    "MazeBuffID": 3035163
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 6,
+    "MazeBuffID": 3035164
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 7,
+    "MazeBuffID": 3035165
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 8,
+    "MazeBuffID": 3035166
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 9,
+    "MazeBuffID": 3035167
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 10,
+    "MazeBuffID": 3035168
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 11,
+    "MazeBuffID": 3035169
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 12,
+    "MazeBuffID": 3035170
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 13,
+    "MazeBuffID": 3035171
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 14,
+    "MazeBuffID": 3035172
+  },
+  {
+    "AvatarTag": "Healer",
+    "Level": 15,
+    "MazeBuffID": 3035173
+  }
+]

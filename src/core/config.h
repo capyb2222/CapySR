@@ -63,6 +63,7 @@ struct GameplayConfig {
     std::string battleSource = "auto";
     bool globalBuffs = true;
     bool unlockAllChallenges = true;
+    uint32_t horizEnhanceChoices = 3;
     uint32_t mainCharacter = 8008;
     uint32_t marchType = 1224;
     std::vector<uint32_t> skipMissions;
