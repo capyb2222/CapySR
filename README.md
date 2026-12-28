@@ -30,7 +30,7 @@ A server reimplementation written in C++ for a certain anime game with star and 
 
 ## Prebuilt
 
-Don't want to build it yourself? You can grab the prebuilt from [Releases](https://codeberg.org/CapyTeam/CapySR/releases), and skip to [Running it](#running-it).
+Don't want to build it yourself? You can grab the prebuilt from [Releases](https://github.com/capyb2222/CapySR/releases), and skip to [Running it](#running-it).
 
 ## Requirements (C++ tools are heavy, and is complicated to set up so I recommend you to use prebuilt)
 
@@ -75,7 +75,7 @@ You can edit your characters in the **Builds** tab of the launcher.
 
 Press **Save** when you're done, then relog in game if you're already in. The supported game version is shown at the top of the Builds tab.
 
-## srtools (outdated)
+## srtools
 
 The server also supports <https://srtools.neonteam.dev/>!
 
