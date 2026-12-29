@@ -168072,10 +168072,6 @@
       "Hash64": 4247115005154898319
     },
     "MonsterStrategy": [],
-    "MonsterTips": {
-      "Hash": -1205214382,
-      "Hash64": 8141298589567204948
-    },
     "MonsterID": 4034015,
     "MonsterTemplateID": 4034015,
     "EliteGroup": 1,
@@ -168562,10 +168558,6 @@
       "Hash64": 6121023365921910425
     },
     "MonsterStrategy": [],
-    "MonsterTips": {
-      "Hash": -1205214386,
-      "Hash64": 4791087430483510488
-    },
     "MonsterID": 4034019,
     "MonsterTemplateID": 4034019,
     "EliteGroup": 1,
@@ -194817,7 +194809,8 @@
       502402004,
       502402007,
       502402011,
-      502402008
+      502402008,
+      502402009
     ],
     "OverrideSkillParams": [],
     "RecommendLabelList": [
@@ -199583,10 +199576,6 @@
       "Hash64": 8480497336408447169
     },
     "MonsterStrategy": [],
-    "MonsterTips": {
-      "Hash": -781796570,
-      "Hash64": 8517595727452434838
-    },
     "MonsterID": 6013010,
     "MonsterTemplateID": 6013010,
     "EliteGroup": 1,
@@ -199661,12 +199650,7 @@
       131
     ],
     "UnrecommendLabelList": [],
-    "TutorialExtraEffectIDList": [
-      601301001,
-      10000034,
-      601301002,
-      10000039
-    ]
+    "TutorialExtraEffectIDList": []
   },
   {
     "MonsterName": {
@@ -199678,10 +199662,6 @@
       "Hash64": 8480497336408447169
     },
     "MonsterStrategy": [],
-    "MonsterTips": {
-      "Hash": -781796570,
-      "Hash64": 8517595727452434838
-    },
     "MonsterID": 601301001,
     "MonsterTemplateID": 6013010,
     "EliteGroup": 1,
@@ -199771,12 +199751,7 @@
       131
     ],
     "UnrecommendLabelList": [],
-    "TutorialExtraEffectIDList": [
-      601301001,
-      10000034,
-      601301002,
-      10000039
-    ]
+    "TutorialExtraEffectIDList": []
   },
   {
     "MonsterName": {
@@ -199869,10 +199844,10 @@
     ],
     "UnrecommendLabelList": [],
     "TutorialExtraEffectIDList": [
-      10000034,
-      10000039,
       601301001,
-      601301002
+      10000034,
+      601301002,
+      10000039
     ]
   },
   {
@@ -199990,10 +199965,10 @@
     ],
     "UnrecommendLabelList": [],
     "TutorialExtraEffectIDList": [
-      10000034,
-      10000039,
       601301001,
-      601301002
+      10000034,
+      601301002,
+      10000039
     ]
   },
   {
@@ -201320,7 +201295,49 @@
       602401010,
       602401011
     ],
-    "OverrideSkillParams": [],
+    "OverrideSkillParams": [
+      {
+        "BOKJJKFCFME": 602401010,
+        "NFNILIEFKHJ": {
+          "Value": -1
+        },
+        "ANLGHKHLFDE": {
+          "Value": -1
+        },
+        "PBLPLDJKPEI": [
+          {
+            "Value": -1
+          },
+          {
+            "Value": -1
+          },
+          {
+            "Value": -1
+          },
+          {
+            "Value": -1
+          },
+          {
+            "Value": -1
+          },
+          {
+            "Value": -1
+          },
+          {
+            "Value": -1
+          },
+          {
+            "Value": 3
+          },
+          {
+            "Value": 3
+          },
+          {
+            "Value": 0.05000000004656613
+          }
+        ]
+      }
+    ],
     "RecommendLabelList": [
       130
     ],
@@ -264942,7 +264959,9 @@
       131
     ],
     "UnrecommendLabelList": [],
-    "TutorialExtraEffectIDList": []
+    "TutorialExtraEffectIDList": [
+      10000034
+    ]
   },
   {
     "MonsterName": {
@@ -265050,7 +265069,9 @@
       131
     ],
     "UnrecommendLabelList": [],
-    "TutorialExtraEffectIDList": []
+    "TutorialExtraEffectIDList": [
+      10000034
+    ]
   },
   {
     "MonsterName": {
@@ -265161,6 +265182,8 @@
       131
     ],
     "UnrecommendLabelList": [],
-    "TutorialExtraEffectIDList": []
+    "TutorialExtraEffectIDList": [
+      10000034
+    ]
   }
 ]

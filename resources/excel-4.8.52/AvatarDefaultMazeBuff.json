@@ -665,16 +665,14 @@
     "ID": 8009,
     "SkillIndex": 2,
     "DefaultMazeBuffIDList": [
-      800901,
-      800902
+      800901
     ]
   },
   {
     "ID": 8010,
     "SkillIndex": 2,
     "DefaultMazeBuffIDList": [
-      800901,
-      800902
+      800901
     ]
   },
   {

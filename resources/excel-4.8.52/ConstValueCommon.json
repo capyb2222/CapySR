@@ -1992,5 +1992,11 @@
     "Value": {
       "IntValue": 10000004
     }
+  },
+  {
+    "ConstValueName": "MazePuzzle_Raiden_ReviveCoin",
+    "Value": {
+      "IntValue": 450002
+    }
   }
 ]

@@ -82,7 +82,7 @@ std::string gatewayBody(const std::string& version) {
         gate.ifix_url = urls.ifixUrl;
         gate.lua_version = urls.luaVersion;
         gate.i_fix_patch_revision = urls.ifixVersion;
-        gate.asset_bundle_url_android = urls.assetBundleUrl;
+        gate.asset_bundle_url_android = urls.assetBundleUrlB;
         if (!urls.empty()) {
             logging::info("dispatch", "hotfix for {}: {}", version, urls.exResourceUrl);
         }

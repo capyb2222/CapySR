@@ -31765,6 +31765,19 @@
     "DisplayItemList": []
   },
   {
+    "ID": 2604,
+    "Name": {
+      "Hash": 29549720,
+      "Hash64": 902816975695972750
+    },
+    "Desc": {
+      "Hash": 1470096194,
+      "Hash64": 1613873267638355568
+    },
+    "ShowMonsterList": [],
+    "DisplayItemList": []
+  },
+  {
     "ID": 3001,
     "Name": {
       "Hash": 2000207828,

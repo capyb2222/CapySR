@@ -5352,6 +5352,7 @@
     "AIPath": "Config/ConfigAI/ComplexSkillAIGlobalGroup/Avatar/Avatar_FireflyA_00_ComplexSkillAI.json",
     "SkilltreePrefabPath": "UI/Avatar/Widget/FinalitySkillTreeGroup.prefab",
     "DamageTypeResistance": [],
+    "Release": true,
     "SideAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/1601.png",
     "WaitingAvatarHeadIconPath": "SpriteOutput/AvatarIconTeam/1601.png",
     "AvatarCutinImgPath": "SpriteOutput/AvatarCutinFigures/1601.png",

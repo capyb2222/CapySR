@@ -126,5 +126,14 @@
         "ifix_version": "0",
         "lua_url": "https://autopatchos.starrails.com/lua/BetaLive/output_17658920_fde650f08026_1b97150953314b",
         "lua_version": "17658920"
+    },
+    "OSBETAWin4.8.52": {
+        "asset_bundle_url": "https://autopatchos.starrails.com/asb/BetaLive/output_17786875_826957ad9a45_da478dab93353b",
+        "asset_bundle_url_b": "https://autopatchos.starrails.com/asb/BetaLive/output_17754447_02d33298cb8b_ec735545b807e7",
+        "ex_resource_url": "https://autopatchos.starrails.com/design_data/BetaLive/output_17786875_705af5f3ef6a_e01c9cf0f29803",
+        "ifix_url": "https://autopatchos.starrails.com/ifix/BetaLive/output_0_40d2ce0253_6d871f8bca6eb4",
+        "ifix_version": "0",
+        "lua_url": "https://autopatchos.starrails.com/lua/BetaLive/output_17754575_131da2988777_f61d67afebd9c3",
+        "lua_version": "17754575"
     }
 }

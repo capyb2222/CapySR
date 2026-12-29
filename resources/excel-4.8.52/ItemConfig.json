@@ -9583,95 +9583,6 @@
     "ItemGroup": 1223
   },
   {
-    "ID": 110301,
-    "ItemMainType": "Material",
-    "ItemSubType": "TracePath",
-    "InventoryDisplayTag": 1,
-    "Rarity": "NotNormal",
-    "PurposeType": 3,
-    "isVisible": true,
-    "ItemName": {
-      "Hash": -374826285,
-      "Hash64": 12053153230393821357
-    },
-    "ItemDesc": {
-      "Hash": -1217151723,
-      "Hash64": 4667391097292565817
-    },
-    "ItemBGDesc": {
-      "Hash": 554251742,
-      "Hash64": 7298616700156595408
-    },
-    "ItemIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemFigureIconPath": "SpriteOutput/ItemFigures/Figure_Testmaterial01.png",
-    "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemAvatarIconPath": "",
-    "PileLimit": 99999,
-    "CustomDataList": [],
-    "ReturnItemIDList": [],
-    "ItemGroup": 1224,
-    "SellType": "Destroy"
-  },
-  {
-    "ID": 110302,
-    "ItemMainType": "Material",
-    "ItemSubType": "TracePath",
-    "InventoryDisplayTag": 1,
-    "Rarity": "Rare",
-    "PurposeType": 3,
-    "isVisible": true,
-    "ItemName": {
-      "Hash": 1191257656,
-      "Hash64": 7824360058248474834
-    },
-    "ItemDesc": {
-      "Hash": 348932218,
-      "Hash64": 15855484924384797915
-    },
-    "ItemBGDesc": {
-      "Hash": 150967215,
-      "Hash64": 1727273434219904332
-    },
-    "ItemIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemFigureIconPath": "SpriteOutput/ItemFigures/Figure_Testmaterial01.png",
-    "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemAvatarIconPath": "",
-    "PileLimit": 99999,
-    "CustomDataList": [],
-    "ReturnItemIDList": [],
-    "ItemGroup": 1224,
-    "SellType": "Destroy"
-  },
-  {
-    "ID": 110303,
-    "ItemMainType": "Material",
-    "ItemSubType": "TracePath",
-    "InventoryDisplayTag": 1,
-    "Rarity": "VeryRare",
-    "PurposeType": 3,
-    "isVisible": true,
-    "ItemName": {
-      "Hash": -1537625699,
-      "Hash64": 9030958883429934897
-    },
-    "ItemDesc": {
-      "Hash": 1915016159,
-      "Hash64": 2379544626785611903
-    },
-    "ItemBGDesc": {
-      "Hash": 1717051156,
-      "Hash64": 5138817134425348078
-    },
-    "ItemIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemFigureIconPath": "SpriteOutput/ItemFigures/Figure_Testmaterial01.png",
-    "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemAvatarIconPath": "",
-    "PileLimit": 99999,
-    "CustomDataList": [],
-    "ReturnItemIDList": [],
-    "ItemGroup": 1224
-  },
-  {
     "ID": 110311,
     "ItemMainType": "Material",
     "ItemSubType": "TracePath",
@@ -9848,95 +9759,6 @@
     "CustomDataList": [],
     "ReturnItemIDList": [],
     "ItemGroup": 1226
-  },
-  {
-    "ID": 110331,
-    "ItemMainType": "Material",
-    "ItemSubType": "TracePath",
-    "InventoryDisplayTag": 1,
-    "Rarity": "NotNormal",
-    "PurposeType": 3,
-    "isVisible": true,
-    "ItemName": {
-      "Hash": -374826286,
-      "Hash64": 4079195466421134566
-    },
-    "ItemDesc": {
-      "Hash": -1217151720,
-      "Hash64": 9310683479922129202
-    },
-    "ItemBGDesc": {
-      "Hash": 554251739,
-      "Hash64": 4244113837184633843
-    },
-    "ItemIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemFigureIconPath": "SpriteOutput/ItemFigures/Figure_Testmaterial01.png",
-    "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemAvatarIconPath": "",
-    "PileLimit": 99999,
-    "CustomDataList": [],
-    "ReturnItemIDList": [],
-    "ItemGroup": 1227,
-    "SellType": "Destroy"
-  },
-  {
-    "ID": 110332,
-    "ItemMainType": "Material",
-    "ItemSubType": "TracePath",
-    "InventoryDisplayTag": 1,
-    "Rarity": "Rare",
-    "PurposeType": 3,
-    "isVisible": true,
-    "ItemName": {
-      "Hash": 1191257655,
-      "Hash64": 9232142943027120825
-    },
-    "ItemDesc": {
-      "Hash": 348932221,
-      "Hash64": 18202722044673544783
-    },
-    "ItemBGDesc": {
-      "Hash": 150967212,
-      "Hash64": 3909518904233738141
-    },
-    "ItemIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemFigureIconPath": "SpriteOutput/ItemFigures/Figure_Testmaterial01.png",
-    "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemAvatarIconPath": "",
-    "PileLimit": 99999,
-    "CustomDataList": [],
-    "ReturnItemIDList": [],
-    "ItemGroup": 1227,
-    "SellType": "Destroy"
-  },
-  {
-    "ID": 110333,
-    "ItemMainType": "Material",
-    "ItemSubType": "TracePath",
-    "InventoryDisplayTag": 1,
-    "Rarity": "VeryRare",
-    "PurposeType": 3,
-    "isVisible": true,
-    "ItemName": {
-      "Hash": -1537625700,
-      "Hash64": 87138796484749415
-    },
-    "ItemDesc": {
-      "Hash": 1915016162,
-      "Hash64": 13170693810127745851
-    },
-    "ItemBGDesc": {
-      "Hash": 1717051153,
-      "Hash64": 17044334189773298359
-    },
-    "ItemIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemFigureIconPath": "SpriteOutput/ItemFigures/Figure_Testmaterial01.png",
-    "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemAvatarIconPath": "",
-    "PileLimit": 99999,
-    "CustomDataList": [],
-    "ReturnItemIDList": [],
-    "ItemGroup": 1227
   },
   {
     "ID": 110341,
@@ -10898,122 +10720,6 @@
     "ItemGroup": 1100
   },
   {
-    "ID": 110439,
-    "ItemMainType": "Material",
-    "ItemSubType": "AvatarRank",
-    "InventoryDisplayTag": 1,
-    "Rarity": "VeryRare",
-    "PurposeType": 2,
-    "isVisible": true,
-    "ItemName": {
-      "Hash": -25244141,
-      "Hash64": 3546181708296254308
-    },
-    "ItemDesc": {
-      "Hash": -1996869583,
-      "Hash64": 5284527824495706153
-    },
-    "ItemBGDesc": {
-      "Hash": -790116128,
-      "Hash64": 9702835613733560487
-    },
-    "ItemIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemFigureIconPath": "SpriteOutput/ItemFigures/Figure_Testmaterial01.png",
-    "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemAvatarIconPath": "",
-    "PileLimit": 99999,
-    "CustomDataList": [],
-    "ReturnItemIDList": [],
-    "ItemGroup": 1100
-  },
-  {
-    "ID": 110440,
-    "ItemMainType": "Material",
-    "ItemSubType": "AvatarRank",
-    "InventoryDisplayTag": 1,
-    "Rarity": "VeryRare",
-    "PurposeType": 2,
-    "isVisible": true,
-    "ItemName": {
-      "Hash": 1897070157,
-      "Hash64": 16366245492750032842
-    },
-    "ItemDesc": {
-      "Hash": -74555289,
-      "Hash64": 6014711634365683919
-    },
-    "ItemBGDesc": {
-      "Hash": 1132198180,
-      "Hash64": 3938588295211467521
-    },
-    "ItemIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemFigureIconPath": "SpriteOutput/ItemFigures/Figure_Testmaterial01.png",
-    "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemAvatarIconPath": "",
-    "PileLimit": 99999,
-    "CustomDataList": [],
-    "ReturnItemIDList": [],
-    "ItemGroup": 1100
-  },
-  {
-    "ID": 110441,
-    "ItemMainType": "Material",
-    "ItemSubType": "AvatarRank",
-    "InventoryDisplayTag": 1,
-    "Rarity": "VeryRare",
-    "PurposeType": 2,
-    "isVisible": true,
-    "ItemName": {
-      "Hash": 330986216,
-      "Hash64": 9702196080771428907
-    },
-    "ItemDesc": {
-      "Hash": -1640639230,
-      "Hash64": 640210000490786044
-    },
-    "ItemBGDesc": {
-      "Hash": -433885761,
-      "Hash64": 17003276494443473254
-    },
-    "ItemIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemFigureIconPath": "SpriteOutput/ItemFigures/Figure_Testmaterial01.png",
-    "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemAvatarIconPath": "",
-    "PileLimit": 99999,
-    "CustomDataList": [],
-    "ReturnItemIDList": [],
-    "ItemGroup": 1100
-  },
-  {
-    "ID": 110442,
-    "ItemMainType": "Material",
-    "ItemSubType": "AvatarRank",
-    "InventoryDisplayTag": 1,
-    "Rarity": "VeryRare",
-    "PurposeType": 2,
-    "isVisible": true,
-    "ItemName": {
-      "Hash": -1235097725,
-      "Hash64": 14563922490353820278
-    },
-    "ItemDesc": {
-      "Hash": 1088244125,
-      "Hash64": 4236940449418427258
-    },
-    "ItemBGDesc": {
-      "Hash": -30601234,
-      "Hash64": 17664229590571690469
-    },
-    "ItemIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemFigureIconPath": "SpriteOutput/ItemFigures/Figure_Testmaterial01.png",
-    "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemAvatarIconPath": "",
-    "PileLimit": 99999,
-    "CustomDataList": [],
-    "ReturnItemIDList": [],
-    "ItemGroup": 1100
-  },
-  {
     "ID": 110443,
     "ItemMainType": "Material",
     "ItemSubType": "AvatarRank",
@@ -11036,35 +10742,6 @@
     "ItemIconPath": "SpriteOutput/ItemIcon/110443.png",
     "ItemFigureIconPath": "SpriteOutput/ItemFigures/110443.png",
     "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/110443.png",
-    "ItemAvatarIconPath": "",
-    "PileLimit": 99999,
-    "CustomDataList": [],
-    "ReturnItemIDList": [],
-    "ItemGroup": 1100
-  },
-  {
-    "ID": 110444,
-    "ItemMainType": "Material",
-    "ItemSubType": "AvatarRank",
-    "InventoryDisplayTag": 1,
-    "Rarity": "VeryRare",
-    "PurposeType": 2,
-    "isVisible": true,
-    "ItemName": {
-      "Hash": -72298311,
-      "Hash64": 5500654143572286403
-    },
-    "ItemDesc": {
-      "Hash": 1894813179,
-      "Hash64": 10544883705888473937
-    },
-    "ItemBGDesc": {
-      "Hash": -1193400648,
-      "Hash64": 4418894350970663305
-    },
-    "ItemIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
-    "ItemFigureIconPath": "SpriteOutput/ItemFigures/Figure_Testmaterial01.png",
-    "ItemCurrencyIconPath": "SpriteOutput/ItemIcon/Icon_Testmaterial01.png",
     "ItemAvatarIconPath": "",
     "PileLimit": 99999,
     "CustomDataList": [],
@@ -12716,9 +12393,9 @@
       "Hash": -1030743520,
       "Hash64": 6948189453907252146
     },
-    "ItemIconPath": "SpriteOutput/ItemIcon/120006.png",
-    "ItemFigureIconPath": "SpriteOutput/ItemFigures/120006.png",
-    "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/120006.png",
+    "ItemIconPath": "SpriteOutput/ItemIcon/120007.png",
+    "ItemFigureIconPath": "SpriteOutput/ItemFigures/120007.png",
+    "ItemCurrencyIconPath": "SpriteOutput/ItemCurrency/120007.png",
     "ItemAvatarIconPath": "",
     "PileLimit": 99999,
     "CustomDataList": [],
@@ -50389,6 +50066,60 @@
     "ReturnItemIDList": []
   },
   {
+    "ID": 227023,
+    "ItemMainType": "Usable",
+    "ItemSubType": "PlayerOutfit",
+    "InventoryDisplayTag": 1,
+    "Rarity": "SuperRare",
+    "isVisible": true,
+    "ItemName": {
+      "Hash": 1089985303,
+      "Hash64": 8664607567933425265
+    },
+    "ItemDesc": {
+      "Hash": 247664093,
+      "Hash64": 17484204936913305490
+    },
+    "ItemBGDesc": {
+      "Hash": 938619734,
+      "Hash64": 7845007375861232110
+    },
+    "ItemIconPath": "SpriteOutput/ItemIcon/DressIcon/227023.png",
+    "ItemFigureIconPath": "SpriteOutput/ItemFigures/DressIcon/227023.png",
+    "ItemCurrencyIconPath": "",
+    "ItemAvatarIconPath": "",
+    "PileLimit": 1,
+    "CustomDataList": [],
+    "ReturnItemIDList": []
+  },
+  {
+    "ID": 227024,
+    "ItemMainType": "Usable",
+    "ItemSubType": "PlayerOutfit",
+    "InventoryDisplayTag": 1,
+    "Rarity": "SuperRare",
+    "isVisible": true,
+    "ItemName": {
+      "Hash": -1638898052,
+      "Hash64": 15296074116774304919
+    },
+    "ItemDesc": {
+      "Hash": -2124988902,
+      "Hash64": 16939268594748897646
+    },
+    "ItemBGDesc": {
+      "Hash": 535335207,
+      "Hash64": 1035632272729939127
+    },
+    "ItemIconPath": "SpriteOutput/ItemIcon/DressIcon/227024.png",
+    "ItemFigureIconPath": "SpriteOutput/ItemFigures/DressIcon/227024.png",
+    "ItemCurrencyIconPath": "",
+    "ItemAvatarIconPath": "",
+    "PileLimit": 1,
+    "CustomDataList": [],
+    "ReturnItemIDList": []
+  },
+  {
     "ID": 250001,
     "ItemMainType": "Material",
     "ItemSubType": "MuseumExhibit",
@@ -57203,10 +56934,6 @@
     "ItemDesc": {
       "Hash": -1219919695,
       "Hash64": 15549785962719851796
-    },
-    "ItemBGDesc": {
-      "Hash": -13176918,
-      "Hash64": 1641910877177603187
     },
     "ItemIconPath": "SpriteOutput/ItemIcon/281033.png",
     "ItemFigureIconPath": "SpriteOutput/ItemFigures/281033.png",

@@ -1,6 +1,6 @@
 # CapySR
 
-A server reimplementation written in C++ for a certain anime game with star and rails. Targets the `5.0 beta v1` (`4.8.51`, usually the latest one).
+A server reimplementation written in C++ for a certain anime game with star and rails. Targets the `5.0 beta v2` (`4.8.52`, usually the latest one).
 
 ![Screenshot](firefly.png)
 
@@ -19,6 +19,7 @@ A server reimplementation written in C++ for a certain anime game with star and 
 | Anomaly Arbitration | 🟢 | Works, but there's still small bugs I don't planned to fix |
 | Battle flow | 🟢 |  |
 | Techniques | 🟢 |  |
+| Isee's Odyssey | 🟢 |  |
 | Shop | 🟡 | Buying works but roll shop is missing |
 | Friend system | 🟡 | Applying/deleting missing |
 | Quest | 🔴 | Never planned to implement soon |
@@ -49,7 +50,12 @@ Then find the outputs at `build\bin\` (`capysr.exe` and `CapyLauncher.exe`).
 
 ## Running it
 
-Supports both `CN` and `OS` client, as long as you update your config and have the corresponding client. You can get the `OS` client here: [4.8.51](https://gofile.io/d/gv417nDS). Recommends you use 7z to extract.
+Supports both `CN` and `OS` client, as long as you update your config and have the corresponding client.
+
+| Version | Full Client | Hdiff |
+|--------|--------|-------|
+| 4.8.51 | [OS](https://gofile.io/d/gv417nDS) |  |
+| 4.8.52 |  | [OS](https://transfer.it/t/8QNo9JkwVTyR) (from 4.8.51)|
 
 ### With CapyLauncher
 

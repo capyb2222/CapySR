@@ -16012,6 +16012,8 @@
         "Type": "Auto"
       }
     ],
+    "RewardID": 12065000,
+    "DisplayRewardID": 12065000,
     "SubRewardList": []
   },
   {
@@ -56574,6 +56576,27 @@
     "SubRewardList": []
   },
   {
+    "MainMissionID": 4010271,
+    "Type": "Branch",
+    "WorldID": 601,
+    "DisplayPriority": 4010271,
+    "NextMainMissionList": [],
+    "TakeOperation": "And",
+    "BeginOperation": "And",
+    "TakeParam": [
+      {
+        "Type": "PlayerLevel",
+        "Value": 21
+      }
+    ],
+    "BeginParam": [
+      {
+        "Type": "Auto"
+      }
+    ],
+    "SubRewardList": []
+  },
+  {
     "MainMissionID": 5000510,
     "Type": "Branch",
     "SubType": "World",
@@ -60546,6 +60569,8 @@
         "Type": "Auto"
       }
     ],
+    "RewardID": 12065003,
+    "DisplayRewardID": 12065003,
     "SubRewardList": []
   },
   {
@@ -60759,7 +60784,8 @@
     "BeginOperation": "And",
     "TakeParam": [
       {
-        "Type": "Manual"
+        "Type": "MultiSequence",
+        "Value": 1065000
       }
     ],
     "BeginParam": [
@@ -60767,7 +60793,14 @@
         "Type": "Auto"
       }
     ],
-    "SubRewardList": []
+    "SubRewardList": [
+      2002009,
+      2002010,
+      2002011,
+      2002012,
+      2002013,
+      2002014
+    ]
   },
   {
     "MainMissionID": 4340601,
@@ -60841,7 +60874,8 @@
     "BeginOperation": "And",
     "TakeParam": [
       {
-        "Type": "Manual"
+        "Type": "PlayerLevel",
+        "Value": 21
       }
     ],
     "BeginParam": [
@@ -60849,6 +60883,8 @@
         "Type": "Auto"
       }
     ],
+    "RewardID": 1100,
+    "DisplayRewardID": 1100,
     "SubRewardList": []
   },
   {
@@ -60959,6 +60995,14 @@
         "Type": "Auto"
       }
     ],
-    "SubRewardList": []
+    "SubRewardList": [
+      2001938,
+      2001939,
+      2001940,
+      2001941,
+      2001942,
+      2001943,
+      2001944
+    ]
   }
 ]

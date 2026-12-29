@@ -18521,5 +18521,378 @@
       "Hash64": 3191138621858736041
     },
     "RewardID": 100
+  },
+  {
+    "GroupID": 10801,
+    "TutorialGuideIDList": [
+      1080101
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "MessageText": {
+      "Hash": -944962105,
+      "Hash64": 9767463666401553421
+    },
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10802,
+    "TutorialGuideIDList": [
+      221901
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "MessageText": {
+      "Hash": -541677578,
+      "Hash64": 7205744080964999467
+    },
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10803,
+    "TutorialGuideIDList": [
+      10810301,
+      10810302
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "MessageText": {
+      "Hash": -2107761519,
+      "Hash64": 15939747697153181005
+    },
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10804,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10805,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10806,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10807,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10808,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10809,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10810,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10811,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10812,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10813,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10814,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10815,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10816,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10817,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10818,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10819,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10820,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10821,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10822,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10823,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10824,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10825,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10826,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10827,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10828,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10829,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
+  },
+  {
+    "GroupID": 10830,
+    "TutorialGuideIDList": [
+      222501
+    ],
+    "TutorialType": 1,
+    "CanReview": true,
+    "TutorialShowType": "Hide",
+    "TriggerParams": [],
+    "FinishTriggerParams": [],
+    "RewardID": 201
   }
 ]

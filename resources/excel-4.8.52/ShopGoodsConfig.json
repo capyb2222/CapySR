@@ -11121,7 +11121,7 @@
   },
   {
     "GoodsID": 379012,
-    "ItemID": 203009,
+    "ItemID": 203010,
     "ItemCount": 1,
     "CurrencyList": [
       450001
@@ -13172,7 +13172,10 @@
       1
     ],
     "LimitValue2List": [],
-    "OnShelfValue1List": [],
+    "OnShelfType1": "Gender",
+    "OnShelfValue1List": [
+      1
+    ],
     "OnShelfValue2List": [],
     "LimitTimes": 1,
     "ShopID": 501,
@@ -13194,7 +13197,10 @@
       1
     ],
     "LimitValue2List": [],
-    "OnShelfValue1List": [],
+    "OnShelfType1": "Gender",
+    "OnShelfValue1List": [
+      2
+    ],
     "OnShelfValue2List": [],
     "LimitTimes": 1,
     "ShopID": 501,

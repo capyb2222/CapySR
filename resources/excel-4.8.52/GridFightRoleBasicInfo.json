@@ -3516,7 +3516,8 @@
     "TraitList": [
       100102,
       100902,
-      200302
+      200302,
+      300902
     ],
     "IsInPool": true,
     "BackendRankList": [],

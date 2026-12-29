@@ -199143,9 +199143,7 @@
     "PointType": 1,
     "AnchorType": "Point09",
     "MaxLevel": 1,
-    "PrePoint": [
-      1601101
-    ],
+    "PrePoint": [],
     "StatusAddList": [
       {
         "PropertyType": "CriticalChanceBase",
@@ -199183,9 +199181,7 @@
     "PointType": 1,
     "AnchorType": "Point10",
     "MaxLevel": 1,
-    "PrePoint": [
-      1601101
-    ],
+    "PrePoint": [],
     "StatusAddList": [
       {
         "PropertyType": "BreakDamageAddedRatioBase",
@@ -199227,7 +199223,9 @@
     "PointType": 1,
     "AnchorType": "Point11",
     "MaxLevel": 1,
-    "PrePoint": [],
+    "PrePoint": [
+      1601101
+    ],
     "StatusAddList": [
       {
         "PropertyType": "CriticalChanceBase",
@@ -199269,7 +199267,9 @@
     "PointType": 1,
     "AnchorType": "Point12",
     "MaxLevel": 1,
-    "PrePoint": [],
+    "PrePoint": [
+      1601101
+    ],
     "StatusAddList": [
       {
         "PropertyType": "SpeedDelta",
@@ -224356,9 +224356,7 @@
     "PointType": 1,
     "AnchorType": "Point09",
     "MaxLevel": 1,
-    "PrePoint": [
-      8011101
-    ],
+    "PrePoint": [],
     "StatusAddList": [
       {
         "PropertyType": "CriticalChanceBase",
@@ -224396,9 +224394,7 @@
     "PointType": 1,
     "AnchorType": "Point10",
     "MaxLevel": 1,
-    "PrePoint": [
-      8011101
-    ],
+    "PrePoint": [],
     "StatusAddList": [
       {
         "PropertyType": "SpeedDelta",
@@ -224440,7 +224436,9 @@
     "PointType": 1,
     "AnchorType": "Point11",
     "MaxLevel": 1,
-    "PrePoint": [],
+    "PrePoint": [
+      8011101
+    ],
     "StatusAddList": [
       {
         "PropertyType": "CriticalChanceBase",
@@ -224482,7 +224480,9 @@
     "PointType": 1,
     "AnchorType": "Point12",
     "MaxLevel": 1,
-    "PrePoint": [],
+    "PrePoint": [
+      8011101
+    ],
     "StatusAddList": [
       {
         "PropertyType": "CriticalDamageBase",
@@ -226651,9 +226651,7 @@
     "PointType": 1,
     "AnchorType": "Point09",
     "MaxLevel": 1,
-    "PrePoint": [
-      8012101
-    ],
+    "PrePoint": [],
     "StatusAddList": [
       {
         "PropertyType": "CriticalChanceBase",
@@ -226691,9 +226689,7 @@
     "PointType": 1,
     "AnchorType": "Point10",
     "MaxLevel": 1,
-    "PrePoint": [
-      8012101
-    ],
+    "PrePoint": [],
     "StatusAddList": [
       {
         "PropertyType": "SpeedDelta",
@@ -226735,7 +226731,9 @@
     "PointType": 1,
     "AnchorType": "Point11",
     "MaxLevel": 1,
-    "PrePoint": [],
+    "PrePoint": [
+      8012101
+    ],
     "StatusAddList": [
       {
         "PropertyType": "CriticalChanceBase",
@@ -226777,7 +226775,9 @@
     "PointType": 1,
     "AnchorType": "Point12",
     "MaxLevel": 1,
-    "PrePoint": [],
+    "PrePoint": [
+      8012101
+    ],
     "StatusAddList": [
       {
         "PropertyType": "CriticalDamageBase",

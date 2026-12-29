@@ -56,11 +56,13 @@ HotfixUrls lookupHotfix(const std::string& version) {
 
     HotfixUrls urls;
     urls.assetBundleUrl = field(*it, "asset_bundle_url");
+    urls.assetBundleUrlB = field(*it, "asset_bundle_url_b");
     urls.exResourceUrl = field(*it, "ex_resource_url");
     urls.luaUrl = field(*it, "lua_url");
     urls.ifixUrl = field(*it, "ifix_url");
     urls.ifixVersion = field(*it, "ifix_version");
     urls.luaVersion = field(*it, "lua_version");
+    if (urls.assetBundleUrlB.empty()) urls.assetBundleUrlB = urls.assetBundleUrl;
     if (urls.luaVersion.empty()) urls.luaVersion = revisionOf(urls.luaUrl);
     if (urls.ifixVersion.empty()) urls.ifixVersion = revisionOf(urls.ifixUrl);
     return urls;
@@ -72,6 +74,7 @@ void storeHotfix(const std::string& version, const HotfixUrls& urls) {
     json file = loadFile(cfg.hotfix.file);
     json entry;
     entry["asset_bundle_url"] = urls.assetBundleUrl;
+    entry["asset_bundle_url_b"] = urls.assetBundleUrlB;
     entry["ex_resource_url"] = urls.exResourceUrl;
     entry["lua_url"] = urls.luaUrl;
     entry["ifix_url"] = urls.ifixUrl;

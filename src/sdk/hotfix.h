@@ -5,6 +5,7 @@
 namespace sdk {
 struct HotfixUrls {
     std::string assetBundleUrl;
+    std::string assetBundleUrlB;
     std::string exResourceUrl;
     std::string luaUrl;
     std::string ifixUrl;

@@ -4457,7 +4457,7 @@
     "InBattleBindingKey": "SkillMaze",
     "ParamList": [],
     "BuffDescParamByAvatarSkillID": 160207,
-    "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/IconDeBuffStun.png",
+    "BuffIcon": "SpriteOutput/BuffIcon/Inlevel/Avatar/Icon1602Maze.png",
     "BuffName": {
       "Hash": 1017346146,
       "Hash64": 2125564287308376258
@@ -4474,7 +4474,6 @@
     "MazeBuffType": "Character",
     "UseType": "AddBattleBuff",
     "MazeBuffIconType": "Debuff",
-    "MazeBuffPool": 3,
     "DisplayType": "Fixed"
   },
   {
@@ -4626,7 +4625,6 @@
     },
     "BuffEffect": "MazeBuffEffect_800902",
     "MazeBuffType": "Character",
-    "UseType": "AddBattleBuff",
     "MazeBuffIconType": "Other",
     "MazeBuffPool": 3,
     "DisplayType": "Fixed"
