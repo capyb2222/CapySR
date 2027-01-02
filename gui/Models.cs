@@ -106,6 +106,7 @@ namespace CapyLauncher
         public bool ShowDebug { get; set; }
         public bool AutoScroll { get; set; } = true;
         public string TextLanguage { get; set; } = "";
+        public string UpdateNotes { get; set; } = "";
 
         public static Settings Load()
         {

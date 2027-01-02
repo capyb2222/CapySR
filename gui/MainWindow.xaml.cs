@@ -42,6 +42,7 @@ namespace CapyLauncher
         readonly string launcherDir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
         readonly ServerHost server;
         readonly ServerConfig config;
+        readonly Updater updater;
         readonly Settings settings = Settings.Load();
         readonly Random random = new Random();
         readonly ObservableCollection<LogLine> lines = new ObservableCollection<LogLine>();
@@ -66,7 +67,7 @@ namespace CapyLauncher
         State state = State.Stopped;
         DateTime startedAt;
         string dispatch, gamePort, lastError;
-        bool closing;
+        bool closing, installing, dialogOpen;
         int frame;
 
         public MainWindow()
@@ -74,6 +75,7 @@ namespace CapyLauncher
             InitializeComponent();
             server = new ServerHost(launcherDir);
             config = ServerConfig.Load(server.Root);
+            updater = new Updater(server.Root);
             server.Line += text => incoming.Enqueue(text);
             server.Exited += (code, asked) => Dispatcher.BeginInvoke(new Action(() => OnExited(code, asked)));
 
@@ -119,6 +121,76 @@ namespace CapyLauncher
                 Toast("A CapySR server is already running outside the launcher", warn: true);
             Dispatcher.BeginInvoke(new Action(() => MovePill(TabHome, false)), DispatcherPriority.Loaded);
             LoadBuilds();
+            CheckForUpdates();
+        }
+
+        bool Busy() =>
+            server.Running || server.Strangers().Length > 0 || !PlayButton.IsEnabled || dialogOpen || (builds != null && builds.Dirty);
+
+        async void CheckForUpdates()
+        {
+            if (settings.UpdateNotes.Length > 0)
+            {
+                string notes = settings.UpdateNotes;
+                settings.UpdateNotes = "";
+                settings.Save();
+                await Ask("CapySR was updated", notes, "OK", no: null);
+            }
+
+            Release release;
+            try
+            {
+                release = await Task.Run(() =>
+                {
+                    updater.Clean();
+                    return updater.Check();
+                });
+            }
+            catch (Exception)
+            {
+                return;
+            }
+            if (release == null)
+                return;
+            if (Busy())
+            {
+                Toast("CapySR has an update. Stop the server and reopen the launcher to get it", warn: true);
+                return;
+            }
+            if (release.Version != updater.Version && !await Ask("CapySR " + release.Version + " is out",
+                "It needs the " + release.Version + " game client, and you're on " + updater.Version + ". Your save, builds and config are kept.",
+                "Update", no: "Not now"))
+                return;
+            await InstallUpdate(release);
+        }
+
+        async Task InstallUpdate(Release release)
+        {
+            OpenDialog("Updating CapySR…", "Downloading the update", null);
+            try
+            {
+                int shown = -1;
+                await Task.Run(() => updater.Update(release, (done, total) =>
+                {
+                    int percent = (int)(done * 100 / total);
+                    if (percent == shown)
+                        return;
+                    shown = percent;
+                    Dispatcher.BeginInvoke(new Action(() => DialogText.Text = "Downloading the update, " + percent + "%"));
+                }, () => Dispatcher.Invoke(() => installing = !server.Running)));
+                settings.UpdateNotes = release.Notes.Length > 600 ? release.Notes.Substring(0, 600) + "…" : release.Notes;
+                settings.Save();
+                Process.Start(new ProcessStartInfo(updater.LauncherExe) { UseShellExecute = false, WorkingDirectory = server.Root });
+            }
+            catch (Exception error)
+            {
+                installing = false;
+                HideDialog(false);
+                Toast("Couldn't update: " + error.Message, warn: true);
+                return;
+            }
+            installing = false;
+            Close();
         }
 
         // ---- builds ----
@@ -318,6 +390,11 @@ namespace CapyLauncher
         {
             if (closing)
                 return;
+            if (installing)
+            {
+                e.Cancel = true;
+                return;
+            }
             if (builds != null && builds.Dirty)
             {
                 e.Cancel = true;
@@ -1011,6 +1088,7 @@ namespace CapyLauncher
             answer = new TaskCompletionSource<bool>();
             DialogYes.Content = yes;
             DialogNo.Content = no;
+            DialogNo.Visibility = no == null ? Visibility.Collapsed : Visibility.Visible;
             DialogYes.Background = (Brush)FindResource(danger ? "Danger" : "Capy");
             OpenDialog(title, text, yes);
             return answer.Task;
@@ -1018,6 +1096,7 @@ namespace CapyLauncher
 
         void OpenDialog(string title, string text, string yes)
         {
+            dialogOpen = true;
             DialogTitle.Text = title;
             DialogText.Text = text;
             DialogButtons.Visibility = yes == null ? Visibility.Collapsed : Visibility.Visible;
@@ -1033,8 +1112,9 @@ namespace CapyLauncher
 
         void HideDialog(bool result)
         {
+            dialogOpen = false;
             var fade = new DoubleAnimation(0, TimeSpan.FromMilliseconds(160));
-            fade.Completed += (s, e) => Overlay.Visibility = Visibility.Collapsed;
+            fade.Completed += (s, e) => { if (!dialogOpen) Overlay.Visibility = Visibility.Collapsed; };
             Overlay.BeginAnimation(OpacityProperty, fade);
             if (Shell.Effect is BlurEffect blur)
             {

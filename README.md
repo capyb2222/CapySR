@@ -33,6 +33,8 @@ A server reimplementation written in C++ for a certain anime game with star and 
 
 Don't want to build it yourself? You can grab the prebuilt from [Releases](https://github.com/capyb2222/CapySR/releases), and skip to [Running it](#running-it).
 
+The prebuilt updates itself when you open `CapyLauncher.exe`. Your save, builds and config changes are kept, and it asks first if the update is for a newer game version. Delete `version.json` if you don't want updates.
+
 ## Requirements (C++ tools are heavy, and is complicated to set up so I recommend you to use prebuilt)
 
 1. Visual Studio 2026 Community (or the smaller Build Tools): https://visualstudio.microsoft.com/downloads/

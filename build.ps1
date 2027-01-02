@@ -126,6 +126,29 @@ function Initialize-Dotnet {
     $env:PATH = "$dir;$env:PATH"
 }
 
+function Write-Manifest($dist) {
+    $commit = git -C $root log -1 --format="%H %ct"
+    if ($LASTEXITCODE -ne 0) { throw "could not read the current commit" }
+    $sha, $time = $commit -split " "
+    $catalog = [IO.File]::ReadAllText((Join-Path $dist "resources\Catalog.json"))
+    if ($catalog -notmatch '"version":\s*"[^"]*\((\d+\.\d+\.\d+)\)"') { throw "resources/Catalog.json has no game version" }
+    $manifest = [ordered]@{
+        version = $matches[1]
+        commit = $sha
+        date = [DateTimeOffset]::FromUnixTimeSeconds([long]$time).UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ssZ", [Globalization.CultureInfo]::InvariantCulture)
+        files = [ordered]@{}
+        defaults = [ordered]@{}
+    }
+    foreach ($file in Get-ChildItem $dist -Recurse -File) {
+        $name = $file.FullName.Substring($dist.Length + 1).Replace("\", "/")
+        $manifest.files[$name] = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+    }
+    foreach ($name in "config/config.json", "config/hotfix.json") {
+        $manifest.defaults[$name] = [IO.File]::ReadAllText((Join-Path $dist $name))
+    }
+    [IO.File]::WriteAllText((Join-Path $dist "version.json"), ($manifest | ConvertTo-Json -Depth 4))
+}
+
 $python = Get-Python
 Initialize-Protobuf $python
 $protoc = Get-Protoc
@@ -165,6 +188,8 @@ if ($Package) {
         Copy-Item -Recurse (Join-Path $root $dir) (Join-Path $dist $dir)
     }
     Copy-Item (Join-Path $root "data\freesr-data.json") (Join-Path $dist "data")
+    if (Test-Path (Join-Path $root ".git")) { Write-Manifest $dist }
+    else { Write-Host "not a git clone, so this package won't update itself" -ForegroundColor Yellow }
     $zip = "$dist.zip"
     if (Test-Path $zip) { Remove-Item -Force $zip }
     Compress-Archive -Path "$dist\*" -DestinationPath $zip

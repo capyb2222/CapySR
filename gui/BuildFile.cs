@@ -265,10 +265,12 @@ namespace CapyLauncher
 
         // ---- saving ----
 
-        public string ToJson()
+        public string ToJson() => Json(root);
+
+        public static string Json(object value)
         {
             var text = new StringBuilder();
-            Write(text, root, 0);
+            Write(text, value, 0);
             text.Append('\n');
             return text.ToString();
         }
