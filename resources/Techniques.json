@@ -2,6 +2,7 @@
  "summon_units": {
   "10031": {
    "attach": false,
+   "group": "TeamField",
    "triggers": {
     "AddDebuffOnEnemyTrigger": {
      "enter": [
@@ -20,6 +21,7 @@
   },
   "10041": {
    "attach": false,
+   "group": "TeamField",
    "triggers": {
     "AddDebuffOnEnemyTrigger": {
      "enter": [
@@ -36,8 +38,44 @@
     }
    }
   },
+  "12121": {
+   "attach": true,
+   "group": "TeamField",
+   "triggers": {
+    "HitNpcMonsterTrigger": {
+     "enter": [
+      {
+       "add": 121201,
+       "life": 500
+      },
+      {
+       "add": 121203,
+       "life": 500
+      }
+     ],
+     "exit": [
+      {
+       "life": 1.5,
+       "refresh": 121203
+      },
+      {
+       "remove": 121201
+      }
+     ]
+    },
+    "HitPropTrigger": {
+     "enter": [
+      {
+       "hit_prop": true
+      }
+     ],
+     "exit": []
+    }
+   }
+  },
   "12181": {
    "attach": false,
+   "group": "TeamField",
    "triggers": {
     "AddDebuffOnEnemyTrigger": {
      "enter": [
@@ -62,8 +100,36 @@
     }
    }
   },
+  "12201": {
+   "attach": false,
+   "triggers": {
+    "HitNpcMonsterTrigger": {
+     "enter": [
+      {
+       "add": 122003,
+       "life": 90061
+      }
+     ],
+     "exit": [
+      {
+       "life": 0.5,
+       "refresh": 122003
+      }
+     ]
+    },
+    "HitPropTrigger": {
+     "enter": [
+      {
+       "hit_prop": true
+      }
+     ],
+     "exit": []
+    }
+   }
+  },
   "13051": {
    "attach": false,
+   "group": "TeamField",
    "triggers": {
     "HitNpcMonsterTrigger": {
      "enter": [
@@ -82,6 +148,7 @@
   },
   "13091": {
    "attach": true,
+   "group": "TeamField",
    "triggers": {
     "AttractNpcMonsterTrigger": {
      "enter": [
@@ -108,6 +175,7 @@
   },
   "13121": {
    "attach": false,
+   "group": "TeamField",
    "triggers": {
     "MishaFieldTrigger": {
      "enter": [
@@ -139,6 +207,7 @@
   },
   "13211": {
    "attach": false,
+   "group": "TeamField",
    "triggers": {
     "AddDebuffOnEnemyTrigger": {
      "enter": [
@@ -198,6 +267,51 @@
     }
    }
   },
+  "14061": {
+   "attach": true,
+   "triggers": {
+    "AttractNpcMonsterTrigger": {
+     "enter": [
+      {
+       "add": 140603,
+       "life": -1
+      }
+     ],
+     "exit": []
+    }
+   }
+  },
+  "14062": {
+   "attach": false,
+   "triggers": {}
+  },
+  "14071": {
+   "attach": true,
+   "triggers": {
+    "CastoriceNpcMonsterTrigger": {
+     "enter": [
+      {
+       "add": 140702,
+       "life": -1
+      }
+     ],
+     "exit": [
+      {
+       "life": 0.5,
+       "refresh": 140702
+      }
+     ]
+    },
+    "HitPropTrigger": {
+     "enter": [
+      {
+       "hit_prop": true
+      }
+     ],
+     "exit": []
+    }
+   }
+  },
   "14082": {
    "attach": true,
    "triggers": {
@@ -210,7 +324,13 @@
      "exit": []
     },
     "PhainonFieldTrigger_Monster": {
-     "enter": [],
+     "enter": [
+      {
+       "add": 140802,
+       "life": -1,
+       "normal_only": true
+      }
+     ],
      "exit": [
       {
        "remove": 140802
@@ -221,6 +341,7 @@
   },
   "14101": {
    "attach": false,
+   "group": "TeamField",
    "triggers": {
     "AttractNpcMonsterTrigger": {
      "enter": [
@@ -245,6 +366,26 @@
     }
    }
   },
+  "14151": {
+   "attach": true,
+   "group": "TeamField",
+   "triggers": {
+    "HitNpcMonsterTrigger": {
+     "enter": [
+      {
+       "add": 141502,
+       "life": 500
+      }
+     ],
+     "exit": [
+      {
+       "life": 1,
+       "refresh": 141502
+      }
+     ]
+    }
+   }
+  },
   "15061": {
    "attach": false,
    "triggers": {
@@ -257,7 +398,13 @@
      "exit": []
     },
     "MarkKillableMonsterTrigger": {
-     "enter": [],
+     "enter": [
+      {
+       "add": 150603,
+       "life": 90061,
+       "normal_only": true
+      }
+     ],
      "exit": [
       {
        "life": 0.5,
@@ -269,6 +416,7 @@
   },
   "15091": {
    "attach": false,
+   "group": "TeamField",
    "triggers": {
     "AddDebuffOnEnemyTrigger": {
      "enter": [
@@ -293,8 +441,90 @@
     }
    }
   },
+  "15111": {
+   "attach": true,
+   "group": "TeamField",
+   "triggers": {
+    "HitNpcMonsterTrigger": {
+     "enter": [
+      {
+       "add": 151103,
+       "life": 500
+      }
+     ],
+     "exit": [
+      {
+       "remove": 151103
+      }
+     ]
+    }
+   }
+  },
+  "16012": {
+   "attach": true,
+   "triggers": {
+    "FreezeNpcMonsterTrigger": {
+     "enter": [
+      {
+       "add": 160102,
+       "life": -1
+      }
+     ],
+     "exit": [
+      {
+       "life": 0.5,
+       "refresh": 160102
+      }
+     ]
+    },
+    "MarkKillableMonsterTrigger": {
+     "enter": [
+      {
+       "add": 160103,
+       "life": 90061,
+       "normal_only": true
+      }
+     ],
+     "exit": [
+      {
+       "life": 0.5,
+       "refresh": 160103
+      }
+     ]
+    }
+   }
+  },
+  "16021": {
+   "attach": false,
+   "group": "TeamField",
+   "triggers": {
+    "HitNpcMonsterTrigger": {
+     "enter": [
+      {
+       "add": 160201,
+       "life": 90061
+      }
+     ],
+     "exit": [
+      {
+       "life": 0.5,
+       "refresh": 160201
+      }
+     ]
+    },
+    "HitPropTrigger": {
+     "enter": [
+      {
+       "hit_prop": true
+      }
+     ],
+     "exit": []
+    }
+   }
+  },
   "80071": {
    "attach": false,
+   "group": "TeamField",
    "triggers": {
     "PlayerBoy_30_FieldTrigger": {
      "enter": [
@@ -495,6 +725,15 @@
      "id": 121202,
      "life": 20.0
     }
+   ],
+   "summons": [
+    {
+     "attach": true,
+     "buff": 0,
+     "follows": 121202,
+     "life": 20.0,
+     "unit": 12121
+    }
    ]
   },
   "1213": {
@@ -523,7 +762,7 @@
    "summons": [
     {
      "buff": 0,
-     "life": -1,
+     "life": 15.566,
      "unit": 12181
     }
    ]
@@ -536,11 +775,20 @@
    "cast": [
     {
      "id": 122004,
-     "life": -1
+     "life": 20.5
     },
     {
      "id": 122001,
      "life": 20.0
+    }
+   ],
+   "summons": [
+    {
+     "attach": true,
+     "buff": 0,
+     "follows": 122004,
+     "life": 20.5,
+     "unit": 12201
     }
    ]
   },
@@ -665,14 +913,18 @@
      "id": 130801,
      "life": 1.1
     }
-   ]
+   ],
+   "defeats_normals": true,
+   "pays_on_hit": true
   },
   "1309": {
    "attack_clears": [],
    "cast": [],
    "summons": [
     {
+     "attach": true,
      "buff": 130902,
+     "follows": 130902,
      "life": 15.0,
      "unit": 13091
     }
@@ -728,8 +980,14 @@
      "life": 20.0
     }
    ],
+   "ended_by": [
+    "LocalPlayer_Rappa_00_MazeSkill_Abort",
+    "LocalPlayer_Rappa_00_MazeSkill_End",
+    "LocalPlayer_Rappa_00_MazeSkill_TriggerHitMonster"
+   ],
    "summons": [
     {
+     "attach": true,
      "buff": 0,
      "life": 25,
      "unit": 13171
@@ -744,7 +1002,7 @@
    "summons": [
     {
      "buff": 0,
-     "life": -1,
+     "life": 20.283,
      "unit": 13211
     }
    ]
@@ -814,11 +1072,52 @@
      "id": 140601,
      "life": 15.0
     }
+   ],
+   "summons": [
+    {
+     "attach": true,
+     "buff": 0,
+     "follows": 140601,
+     "life": 15.0,
+     "unit": 14061
+    },
+    {
+     "attach": true,
+     "buff": 0,
+     "follows": 140601,
+     "life": 15.0,
+     "unit": 14062
+    }
+   ]
+  },
+  "1407": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 140704,
+     "life": 20.0
+    }
+   ],
+   "ended_by": [
+    "LocalPlayer_Castorice_MazeSkill_Input",
+    "LocalPlayer_Castorice_MazeSkill_Out"
+   ],
+   "summons": [
+    {
+     "attach": true,
+     "buff": 0,
+     "follows": 140704,
+     "life": 20.0,
+     "unit": 14071
+    }
    ]
   },
   "1408": {
    "attack_clears": [],
    "cast": [],
+   "cost": 2,
+   "defeats_normals": true,
+   "pays_on_hit": true,
    "summons": [
     {
      "buff": 0,
@@ -888,6 +1187,15 @@
      "id": 141501,
      "life": 30
     }
+   ],
+   "summons": [
+    {
+     "attach": true,
+     "buff": 0,
+     "follows": 141501,
+     "life": 30,
+     "unit": 14151
+    }
    ]
   },
   "1501": {
@@ -933,13 +1241,16 @@
   "1506": {
    "attack_clears": [],
    "cast": [],
+   "defeats_normals": true,
+   "pays_on_hit": true,
    "summons": [
     {
-     "buff": 0,
+     "buff": 150601,
      "life": -1,
      "unit": 15061
     }
-   ]
+   ],
+   "toggles": true
   },
   "1508": {
    "attack_clears": [],
@@ -956,7 +1267,7 @@
    "summons": [
     {
      "buff": 0,
-     "life": -1,
+     "life": 10.12,
      "unit": 15091
     }
    ]
@@ -968,23 +1279,29 @@
      "id": 151001,
      "life": 30.0
     }
-   ]
+   ],
+   "cost": 2,
+   "defeats_normals": true,
+   "ended_by": [
+    "LocalPlayer_HimekoNova_MazeSkill_FastOut",
+    "LocalPlayer_HimekoNova_MazeSkill_Out"
+   ],
+   "pays_on_hit": true
   },
   "1511": {
-   "attack_clears": [
-    151102,
-    151103
-   ],
+   "attack_clears": [],
    "cast": [
     {
      "id": 151102,
-     "life": -1
+     "life": 20.0
     }
    ],
    "summons": [
     {
-     "buff": 151103,
-     "life": -1,
+     "attach": true,
+     "buff": 151101,
+     "follows": 151102,
+     "life": 20.0,
      "unit": 15111
     }
    ]
@@ -995,6 +1312,63 @@
     {
      "id": 151201,
      "life": -1
+    }
+   ]
+  },
+  "1513": {
+   "attack_clears": [],
+   "cast": [],
+   "pays_on_hit": true
+  },
+  "1514": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 151402,
+     "life": 20.0
+    }
+   ],
+   "ended_by": [
+    "LocalPlayer_Ellen_00_MazeSkill_Abort"
+   ]
+  },
+  "1515": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 151501,
+     "life": -1
+    }
+   ]
+  },
+  "1601": {
+   "attack_clears": [],
+   "cast": [],
+   "defeats_normals": true,
+   "ended_by": [
+    "LocalPlayer_FireflyA_00_ExitMazeState"
+   ],
+   "pays_on_hit": true,
+   "summons": [
+    {
+     "attach": true,
+     "buff": 160101,
+     "life": -1,
+     "unit": 16012
+    }
+   ],
+   "toggles": true
+  },
+  "1602": {
+   "attack_clears": [],
+   "cast": [],
+   "no_battle": true,
+   "on_hit": [],
+   "summons": [
+    {
+     "buff": 0,
+     "life": 15.0,
+     "unit": 16021
     }
    ]
   },
@@ -1078,6 +1452,24 @@
     },
     {
      "id": 800902,
+     "life": -1
+    }
+   ]
+  },
+  "8011": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 801101,
+     "life": -1
+    }
+   ]
+  },
+  "8012": {
+   "attack_clears": [],
+   "cast": [
+    {
+     "id": 801101,
      "life": -1
     }
    ]

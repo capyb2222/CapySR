@@ -5,6 +5,7 @@
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
+#include <vector>
 
 #include "core/logger.h"
 #include "net/packet.h"
@@ -12,6 +13,7 @@
 
 namespace net {
 using HandlerFn = std::function<void(Session&, const Packet&)>;
+using UpdateFn = std::function<void(Session&)>;
 
 class Handlers {
 public:
@@ -21,11 +23,13 @@ public:
     void addEmpty(uint16_t reqId);
     void addAlias(uint16_t reqId, uint16_t rspId);
     void muteLog(uint16_t cmdId);
+    void onUpdate(UpdateFn fn) { updates_.push_back(std::move(fn)); }
 
     const HandlerFn* find(uint16_t cmdId) const;
     bool isEmptyReply(uint16_t cmdId) const;
     uint16_t aliasFor(uint16_t reqId) const;
     bool muted(uint16_t cmdId) const;
+    const std::vector<UpdateFn>& updates() const { return updates_; }
     size_t count() const { return handlers_.size(); }
     size_t emptyCount() const { return empties_.size(); }
 
@@ -34,6 +38,7 @@ private:
     std::unordered_set<uint16_t> empties_;
     std::unordered_map<uint16_t, uint16_t> aliases_;
     std::unordered_set<uint16_t> muted_;
+    std::vector<UpdateFn> updates_;
 };
 
 template <class Req, class Fn>

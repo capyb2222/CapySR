@@ -345,6 +345,8 @@ FinishTutorialGuideScRsp
 RefreshTriggerByClientCsReq
 RefreshTriggerByClientScRsp
 RefreshTriggerByClientScNotify
+DeleteSummonUnitCsReq
+DeleteSummonUnitScRsp
 SearchPlayerCsReq
 SearchPlayerScRsp
 GetUnreleasedBlockInfoCsReq

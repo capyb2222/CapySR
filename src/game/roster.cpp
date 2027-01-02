@@ -21,6 +21,47 @@ std::vector<uint32_t> exRanksOf(uint32_t avatarId) {
     return ranks != nullptr ? *ranks : std::vector<uint32_t>{};
 }
 
+std::vector<proto::AvatarSkillTree> tracesOf(uint32_t avatarId, uint32_t enhancedId,
+                                             const std::map<uint32_t, uint32_t>* levels) {
+    std::vector<proto::AvatarSkillTree> out;
+    const std::vector<data::SkillTreePoint>* tree = data::Tables::get().skillTree(avatarId);
+    auto add = [&](uint32_t pointId, uint32_t level) {
+        proto::AvatarSkillTree node;
+        node.point_id = pointId;
+        node.level = level;
+        out.push_back(node);
+    };
+    if (levels == nullptr) {
+        if (tree == nullptr) return out;
+        for (const data::SkillTreePoint& point : *tree) {
+            if (point.enhancedId == enhancedId) add(point.pointId, point.maxLevel);
+        }
+        return out;
+    }
+    for (const auto& [pointId, level] : *levels) {
+        uint32_t wanted = pointId;
+        if (tree != nullptr) {
+            auto saved = std::find_if(tree->begin(), tree->end(),
+                                      [&](const data::SkillTreePoint& p) { return p.pointId == pointId; });
+            if (saved != tree->end() && saved->enhancedId != enhancedId) {
+                auto twin = std::find_if(tree->begin(), tree->end(), [&](const data::SkillTreePoint& p) {
+                    return p.enhancedId == enhancedId && p.anchorType == saved->anchorType;
+                });
+                if (twin == tree->end() || levels->contains(twin->pointId)) continue;
+                wanted = twin->pointId;
+            }
+        }
+        add(wanted, level);
+    }
+    return out;
+}
+
+void setSavedEnergy(proto::SpBarInfo& bar, const Avatar& saved) {
+    const data::AvatarInfo* info = data::Tables::get().avatar(saved.avatarId);
+    bar.max_sp = info != nullptr && info->usesEnergy ? info->spNeed : saved.spMax * 100;
+    bar.cur_sp = std::min(saved.spValue * 100, bar.max_sp);
+}
+
 void addAbilityValues(proto::BattleBuff& buff) {
     const std::vector<double>* params = data::Tables::get().abilityBuffParams(buff.id);
     if (params == nullptr) return;
@@ -181,8 +222,7 @@ proto::LineupAvatar Roster::toLineupAvatar(uint32_t baseId, uint32_t slot) const
     const Avatar* src = trial(baseId) == nullptr ? find(pathId) : nullptr;
     auto& bar = out.sp_bar.emplace();
     if (src != nullptr) {
-        bar.cur_sp = src->spValue * 100;
-        bar.max_sp = src->spMax * 100;
+        setSavedEnergy(bar, *src);
     } else if (const data::AvatarInfo* info = data::Tables::get().avatar(pathId)) {
         bar.cur_sp = info->spNeed / 2;
         bar.max_sp = info->spNeed;
@@ -249,28 +289,14 @@ proto::BattleAvatar Roster::toBattleAvatar(uint32_t baseId, uint32_t index,
 
     auto& bar = out.sp_bar.emplace();
     if (src != nullptr) {
-        bar.cur_sp = src->spValue * 100;
-        bar.max_sp = src->spMax * 100;
+        setSavedEnergy(bar, *src);
     } else {
         bar.max_sp = info != nullptr ? info->spNeed : kFullHp;
         bar.cur_sp = bar.max_sp / 2;
     }
 
-    if (src != nullptr && !src->skills.empty()) {
-        for (const auto& [point, level] : src->skills) {
-            proto::AvatarSkillTree node;
-            node.point_id = point;
-            node.level = level;
-            out.skilltree_list.push_back(node);
-        }
-    } else if (const std::vector<data::SkillTreePoint>* tree = tables.skillTree(pathId)) {
-        for (const data::SkillTreePoint& point : *tree) {
-            proto::AvatarSkillTree node;
-            node.point_id = point.pointId;
-            node.level = point.maxLevel;
-            out.skilltree_list.push_back(node);
-        }
-    }
+    out.skilltree_list = tracesOf(pathId, out.enhanced_id,
+                                  src != nullptr && !src->skills.empty() ? &src->skills : nullptr);
 
     if (trial != nullptr) {
         proto::BattleEquipment equipment;
@@ -309,7 +335,7 @@ proto::BattleAvatar Roster::toBattleAvatar(uint32_t baseId, uint32_t index,
         techniques = src->techniques;
     } else if (info != nullptr && !info->techniqueBuffs.empty()) {
         techniques = info->techniqueBuffs;
-    } else {
+    } else if (tables.knowsAvatarBuff(pathId * 100 + 1)) {
         techniques.push_back(pathId * 100 + 1);
     }
     for (uint32_t buffId : techniques) {

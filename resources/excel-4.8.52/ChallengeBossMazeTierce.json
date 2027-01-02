@@ -1,0 +1,726 @@
+[
+  {
+    "ID": 30185,
+    "PreChallengeMazeID": 30184,
+    "MapEntranceID": 3013102,
+    "LCHKKJDBLGM": [],
+    "MazeGroupID": 5,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      4034013
+    ],
+    "EventIDList": [
+      420464
+    ],
+    "DamageType": [
+      "Physical",
+      "Ice",
+      "Thunder",
+      "Quantum"
+    ],
+    "ChallengeTargetID": [
+      5001,
+      5002,
+      5003
+    ],
+    "ChallengeTierceTargetID": 5000,
+    "RewardID": 101713,
+    "EGEEJLHBALB": [
+      {
+        "ItemID": 122003
+      },
+      {
+        "ItemID": 1,
+        "ItemNum": 900
+      },
+      {
+        "ItemID": 262,
+        "ItemNum": 700
+      },
+      {
+        "ItemID": 213,
+        "ItemNum": 24
+      },
+      {
+        "ItemID": 223,
+        "ItemNum": 12
+      },
+      {
+        "ItemID": 233,
+        "ItemNum": 24
+      },
+      {
+        "ItemID": 261,
+        "ItemNum": 96
+      },
+      {
+        "ItemID": 2,
+        "ItemNum": 380000
+      }
+    ],
+    "OGALGHMIIAH": [
+      {
+        "ItemID": 122003
+      },
+      {
+        "ItemID": 1
+      },
+      {
+        "ItemID": 262
+      },
+      {
+        "ItemID": 213
+      },
+      {
+        "ItemID": 223
+      },
+      {
+        "ItemID": 233
+      },
+      {
+        "ItemID": 261
+      },
+      {
+        "ItemID": 2
+      }
+    ],
+    "FGGCCCDKMHE": [],
+    "KILOONNMNAJ": []
+  },
+  {
+    "ID": 30195,
+    "PreChallengeMazeID": 30194,
+    "MapEntranceID": 3012201,
+    "LCHKKJDBLGM": [],
+    "MazeGroupID": 8,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      3003015
+    ],
+    "EventIDList": [
+      420494
+    ],
+    "DamageType": [
+      "Fire",
+      "Ice",
+      "Thunder",
+      "Imaginary"
+    ],
+    "ChallengeTargetID": [
+      5001,
+      5002,
+      5003
+    ],
+    "ChallengeTierceTargetID": 5000,
+    "RewardID": 101713,
+    "EGEEJLHBALB": [
+      {
+        "ItemID": 122003
+      },
+      {
+        "ItemID": 1,
+        "ItemNum": 900
+      },
+      {
+        "ItemID": 262,
+        "ItemNum": 700
+      },
+      {
+        "ItemID": 213,
+        "ItemNum": 24
+      },
+      {
+        "ItemID": 223,
+        "ItemNum": 12
+      },
+      {
+        "ItemID": 233,
+        "ItemNum": 24
+      },
+      {
+        "ItemID": 261,
+        "ItemNum": 96
+      },
+      {
+        "ItemID": 2,
+        "ItemNum": 380000
+      }
+    ],
+    "OGALGHMIIAH": [
+      {
+        "ItemID": 122003
+      },
+      {
+        "ItemID": 1
+      },
+      {
+        "ItemID": 262
+      },
+      {
+        "ItemID": 213
+      },
+      {
+        "ItemID": 223
+      },
+      {
+        "ItemID": 233
+      },
+      {
+        "ItemID": 261
+      },
+      {
+        "ItemID": 2
+      }
+    ],
+    "FGGCCCDKMHE": [],
+    "KILOONNMNAJ": []
+  },
+  {
+    "ID": 30205,
+    "PreChallengeMazeID": 30204,
+    "MapEntranceID": 3014002,
+    "LCHKKJDBLGM": [],
+    "MazeGroupID": 11,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      5014014
+    ],
+    "EventIDList": [
+      420524
+    ],
+    "DamageType": [
+      "Physical",
+      "Fire",
+      "Quantum",
+      "Imaginary"
+    ],
+    "ChallengeTargetID": [
+      5001,
+      5002,
+      5003
+    ],
+    "ChallengeTierceTargetID": 5000,
+    "RewardID": 101713,
+    "EGEEJLHBALB": [
+      {
+        "ItemID": 122003
+      },
+      {
+        "ItemID": 1,
+        "ItemNum": 900
+      },
+      {
+        "ItemID": 262,
+        "ItemNum": 700
+      },
+      {
+        "ItemID": 213,
+        "ItemNum": 24
+      },
+      {
+        "ItemID": 223,
+        "ItemNum": 12
+      },
+      {
+        "ItemID": 233,
+        "ItemNum": 24
+      },
+      {
+        "ItemID": 261,
+        "ItemNum": 96
+      },
+      {
+        "ItemID": 2,
+        "ItemNum": 380000
+      }
+    ],
+    "OGALGHMIIAH": [
+      {
+        "ItemID": 122003
+      },
+      {
+        "ItemID": 1
+      },
+      {
+        "ItemID": 262
+      },
+      {
+        "ItemID": 213
+      },
+      {
+        "ItemID": 223
+      },
+      {
+        "ItemID": 233
+      },
+      {
+        "ItemID": 261
+      },
+      {
+        "ItemID": 2
+      }
+    ],
+    "FGGCCCDKMHE": [],
+    "KILOONNMNAJ": []
+  },
+  {
+    "ID": 30215,
+    "PreChallengeMazeID": 30214,
+    "MapEntranceID": 3012602,
+    "LCHKKJDBLGM": [],
+    "MazeGroupID": 7,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      2034012
+    ],
+    "EventIDList": [
+      420554
+    ],
+    "DamageType": [
+      "Physical",
+      "Fire",
+      "Wind",
+      "Quantum"
+    ],
+    "ChallengeTargetID": [
+      5001,
+      5002,
+      5003
+    ],
+    "ChallengeTierceTargetID": 5000,
+    "RewardID": 101713,
+    "EGEEJLHBALB": [
+      {
+        "ItemID": 122003
+      },
+      {
+        "ItemID": 1,
+        "ItemNum": 900
+      },
+      {
+        "ItemID": 262,
+        "ItemNum": 700
+      },
+      {
+        "ItemID": 213,
+        "ItemNum": 24
+      },
+      {
+        "ItemID": 223,
+        "ItemNum": 12
+      },
+      {
+        "ItemID": 233,
+        "ItemNum": 24
+      },
+      {
+        "ItemID": 261,
+        "ItemNum": 96
+      },
+      {
+        "ItemID": 2,
+        "ItemNum": 380000
+      }
+    ],
+    "OGALGHMIIAH": [
+      {
+        "ItemID": 122003
+      },
+      {
+        "ItemID": 1
+      },
+      {
+        "ItemID": 262
+      },
+      {
+        "ItemID": 213
+      },
+      {
+        "ItemID": 223
+      },
+      {
+        "ItemID": 233
+      },
+      {
+        "ItemID": 261
+      },
+      {
+        "ItemID": 2
+      }
+    ],
+    "FGGCCCDKMHE": [],
+    "KILOONNMNAJ": []
+  },
+  {
+    "ID": 30225,
+    "PreChallengeMazeID": 30224,
+    "MapEntranceID": 3012402,
+    "LCHKKJDBLGM": [],
+    "MazeGroupID": 6,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      3024012
+    ],
+    "EventIDList": [
+      420584
+    ],
+    "DamageType": [
+      "Physical",
+      "Fire",
+      "Ice",
+      "Imaginary"
+    ],
+    "ChallengeTargetID": [
+      5001,
+      5002,
+      5003
+    ],
+    "ChallengeTierceTargetID": 5000,
+    "RewardID": 101713,
+    "EGEEJLHBALB": [
+      {
+        "ItemID": 122003
+      },
+      {
+        "ItemID": 1,
+        "ItemNum": 900
+      },
+      {
+        "ItemID": 262,
+        "ItemNum": 700
+      },
+      {
+        "ItemID": 213,
+        "ItemNum": 24
+      },
+      {
+        "ItemID": 223,
+        "ItemNum": 12
+      },
+      {
+        "ItemID": 233,
+        "ItemNum": 24
+      },
+      {
+        "ItemID": 261,
+        "ItemNum": 96
+      },
+      {
+        "ItemID": 2,
+        "ItemNum": 380000
+      }
+    ],
+    "OGALGHMIIAH": [
+      {
+        "ItemID": 122003
+      },
+      {
+        "ItemID": 1
+      },
+      {
+        "ItemID": 262
+      },
+      {
+        "ItemID": 213
+      },
+      {
+        "ItemID": 223
+      },
+      {
+        "ItemID": 233
+      },
+      {
+        "ItemID": 261
+      },
+      {
+        "ItemID": 2
+      }
+    ],
+    "FGGCCCDKMHE": [],
+    "KILOONNMNAJ": []
+  },
+  {
+    "ID": 30235,
+    "PreChallengeMazeID": 30234,
+    "MapEntranceID": 3014002,
+    "LCHKKJDBLGM": [],
+    "MazeGroupID": 11,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      5014014
+    ],
+    "EventIDList": [
+      420614
+    ],
+    "DamageType": [
+      "Physical",
+      "Fire",
+      "Quantum",
+      "Imaginary"
+    ],
+    "ChallengeTargetID": [
+      5001,
+      5002,
+      5003
+    ],
+    "ChallengeTierceTargetID": 5000,
+    "RewardID": 101713,
+    "EGEEJLHBALB": [
+      {
+        "ItemID": 122003
+      },
+      {
+        "ItemID": 1,
+        "ItemNum": 900
+      },
+      {
+        "ItemID": 262,
+        "ItemNum": 700
+      },
+      {
+        "ItemID": 213,
+        "ItemNum": 24
+      },
+      {
+        "ItemID": 223,
+        "ItemNum": 12
+      },
+      {
+        "ItemID": 233,
+        "ItemNum": 24
+      },
+      {
+        "ItemID": 261,
+        "ItemNum": 96
+      },
+      {
+        "ItemID": 2,
+        "ItemNum": 380000
+      }
+    ],
+    "OGALGHMIIAH": [
+      {
+        "ItemID": 122003
+      },
+      {
+        "ItemID": 1
+      },
+      {
+        "ItemID": 262
+      },
+      {
+        "ItemID": 213
+      },
+      {
+        "ItemID": 223
+      },
+      {
+        "ItemID": 233
+      },
+      {
+        "ItemID": 261
+      },
+      {
+        "ItemID": 2
+      }
+    ],
+    "FGGCCCDKMHE": [],
+    "KILOONNMNAJ": []
+  },
+  {
+    "ID": 30245,
+    "PreChallengeMazeID": 30244,
+    "MapEntranceID": 3014101,
+    "LCHKKJDBLGM": [],
+    "MazeGroupID": 8,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      5014024
+    ],
+    "EventIDList": [
+      420644
+    ],
+    "DamageType": [
+      "Physical",
+      "Fire",
+      "Quantum",
+      "Imaginary"
+    ],
+    "ChallengeTargetID": [
+      5001,
+      5002,
+      5003
+    ],
+    "ChallengeTierceTargetID": 5000,
+    "RewardID": 101713,
+    "EGEEJLHBALB": [
+      {
+        "ItemID": 122003
+      },
+      {
+        "ItemID": 1,
+        "ItemNum": 900
+      },
+      {
+        "ItemID": 262,
+        "ItemNum": 700
+      },
+      {
+        "ItemID": 213,
+        "ItemNum": 24
+      },
+      {
+        "ItemID": 223,
+        "ItemNum": 12
+      },
+      {
+        "ItemID": 233,
+        "ItemNum": 24
+      },
+      {
+        "ItemID": 261,
+        "ItemNum": 96
+      },
+      {
+        "ItemID": 2,
+        "ItemNum": 380000
+      }
+    ],
+    "OGALGHMIIAH": [
+      {
+        "ItemID": 122003
+      },
+      {
+        "ItemID": 1
+      },
+      {
+        "ItemID": 262
+      },
+      {
+        "ItemID": 213
+      },
+      {
+        "ItemID": 223
+      },
+      {
+        "ItemID": 233
+      },
+      {
+        "ItemID": 261
+      },
+      {
+        "ItemID": 2
+      }
+    ],
+    "FGGCCCDKMHE": [
+      117
+    ],
+    "KILOONNMNAJ": []
+  },
+  {
+    "ID": 30255,
+    "PreChallengeMazeID": 30254,
+    "MapEntranceID": 3014101,
+    "LCHKKJDBLGM": [],
+    "MazeGroupID": 8,
+    "ConfigList": [
+      200001
+    ],
+    "NpcMonsterIDList": [
+      5014024
+    ],
+    "EventIDList": [
+      420644
+    ],
+    "DamageType": [
+      "Physical",
+      "Fire",
+      "Quantum",
+      "Imaginary"
+    ],
+    "ChallengeTargetID": [
+      5001,
+      5002,
+      5003
+    ],
+    "ChallengeTierceTargetID": 5000,
+    "RewardID": 101713,
+    "EGEEJLHBALB": [
+      {
+        "ItemID": 122003
+      },
+      {
+        "ItemID": 1,
+        "ItemNum": 900
+      },
+      {
+        "ItemID": 262,
+        "ItemNum": 700
+      },
+      {
+        "ItemID": 213,
+        "ItemNum": 24
+      },
+      {
+        "ItemID": 223,
+        "ItemNum": 12
+      },
+      {
+        "ItemID": 233,
+        "ItemNum": 24
+      },
+      {
+        "ItemID": 261,
+        "ItemNum": 96
+      },
+      {
+        "ItemID": 2,
+        "ItemNum": 380000
+      }
+    ],
+    "OGALGHMIIAH": [
+      {
+        "ItemID": 122003
+      },
+      {
+        "ItemID": 1
+      },
+      {
+        "ItemID": 262
+      },
+      {
+        "ItemID": 213
+      },
+      {
+        "ItemID": 223
+      },
+      {
+        "ItemID": 233
+      },
+      {
+        "ItemID": 261
+      },
+      {
+        "ItemID": 2
+      }
+    ],
+    "FGGCCCDKMHE": [
+      117
+    ],
+    "KILOONNMNAJ": []
+  }
+]

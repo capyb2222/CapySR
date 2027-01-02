@@ -15,6 +15,7 @@ struct AvatarInfo {
     std::string damageType;
     std::string baseType;
     uint32_t spNeed = 10000;
+    bool usesEnergy = false;
     uint32_t maxPromotion = 6;
     uint32_t maxRank = 6;
     uint32_t rarity = 0;
@@ -44,6 +45,7 @@ struct SkillTreePoint {
     uint32_t level = 1;
     uint32_t maxLevel = 1;
     uint32_t anchorType = 0;
+    uint32_t enhancedId = 0;
     bool defaultUnlock = false;
 };
 
@@ -288,15 +290,22 @@ struct TechniqueBuff {
 
 struct TechniqueSummon {
     uint32_t buffId = 0;
+    uint32_t followsBuffId = 0;
     uint32_t unitId = 0;
     float lifeTime = -1.0f;
+    bool attached = false;
 };
 
 struct TechniqueInfo {
     std::vector<TechniqueBuff> cast;
     std::vector<TechniqueSummon> summons;
     std::vector<uint32_t> attackClears;
+    uint32_t cost = 1;
     bool startsBattle = true;
+    bool toggles = false;
+    bool defeatsNormals = false;
+    bool paysOnHit = false;
+    std::vector<std::string> endedBy;
     std::vector<TechniqueBuff> onHit;
 };
 
@@ -306,6 +315,7 @@ struct TriggerTask {
     TriggerOp op = TriggerOp::AddBuff;
     uint32_t buffId = 0;
     float lifeTime = -1.0f;
+    bool normalOnly = false;
 };
 
 struct SummonTrigger {
@@ -315,6 +325,7 @@ struct SummonTrigger {
 
 struct SummonUnitInfo {
     bool attachToCaster = false;
+    std::string uniqueGroup;
     std::map<std::string, SummonTrigger> triggers;
 };
 
@@ -386,6 +397,7 @@ public:
     bool battlePassReward(uint32_t itemId) const { return battlePassRewards_.count(itemId) != 0; }
 
     const std::vector<uint32_t>& globalMazeBuffs() const { return globalMazeBuffs_; }
+    bool knowsAvatarBuff(uint32_t buffId) const { return avatarBuffs_.count(buffId) != 0; }
     const std::vector<double>* abilityBuffParams(uint32_t buffId) const;
     const TechniqueInfo* technique(uint32_t avatarId) const;
     const SummonUnitInfo* summonUnit(uint32_t unitId) const;
@@ -460,6 +472,7 @@ private:
     std::unordered_map<uint32_t, LightconeInfo> lightcones_;
     std::unordered_set<uint32_t> battlePassRewards_;
     std::vector<uint32_t> globalMazeBuffs_;
+    std::unordered_set<uint32_t> avatarBuffs_;
     std::unordered_map<uint32_t, std::vector<double>> abilityBuffParams_;
     std::unordered_map<uint32_t, TechniqueInfo> techniques_;
     std::unordered_map<uint32_t, SummonUnitInfo> summonUnits_;

@@ -23,7 +23,6 @@ namespace game {
 namespace {
 constexpr uint32_t kBasicAttack = 0;
 constexpr uint32_t kTechnique = 1;
-constexpr uint32_t kFodderKillers[] = {1308, 1408, 1506, 1510};
 constexpr uint32_t kMpBoxes[] = {100025, 101016, 102006, 103015, 104009, 105012, 105202};
 constexpr uint32_t kMpBoxRestore = 2;
 constexpr uint32_t kPropDestructed = 25;
@@ -44,12 +43,6 @@ const SceneEntity* actorOf(const Player& player, uint32_t entityId) {
 bool inChallenge(const Player& player) {
     return player.challenge().active || player.peak().active || player.tierce().active ||
            player.horizArena().active;
-}
-
-bool clearsFodder(const Player& player, uint32_t skillIndex, const SceneEntity* caster) {
-    if (skillIndex != kTechnique || caster == nullptr || inChallenge(player)) return false;
-    return std::find(std::begin(kFodderKillers), std::end(kFodderKillers), caster->avatarId) !=
-           std::end(kFodderKillers);
 }
 
 bool isMinion(uint32_t monsterId) {
@@ -79,10 +72,11 @@ void addBuffs(Player& player, std::vector<SceneBuff>& added, uint32_t entityId, 
     }
 }
 
-std::vector<uint32_t> summonsOf(const Player& player, uint32_t unitId = 0) {
+template <class Match>
+std::vector<uint32_t> summonsWhere(const Player& player, Match&& match) {
     std::vector<uint32_t> ids;
     for (const SceneEntity& entity : player.sceneState().entities()) {
-        if (entity.kind == EntityKind::Summon && (unitId == 0 || entity.configId == unitId)) ids.push_back(entity.entityId);
+        if (entity.kind == EntityKind::Summon && match(entity)) ids.push_back(entity.entityId);
     }
     return ids;
 }
@@ -92,21 +86,64 @@ void dropSummons(net::Session& session, Player& player, const std::vector<uint32
     for (uint32_t id : ids) player.sceneState().remove(id);
 }
 
+void endSummons(net::Session& session, Player& player, const std::vector<uint32_t>& ids) {
+    SceneState& scene = player.sceneState();
+    std::vector<SceneBuff> ended;
+    for (uint32_t id : ids) {
+        const SceneEntity* unit = scene.find(id);
+        if (unit == nullptr) continue;
+        for (const SceneBuff& buff : scene.buffs()) {
+            bool given = buff.entityId == unit->casterEntityId &&
+                         std::find(unit->casterBuffs.begin(), unit->casterBuffs.end(), buff.buffId) !=
+                             unit->casterBuffs.end();
+            if (given || buff.summonEntityId == id) {
+                ended.push_back({.entityId = buff.entityId, .buffId = buff.buffId});
+            }
+        }
+    }
+    std::erase_if(ended, [&](const SceneBuff& buff) { return !scene.removeBuff(buff.entityId, buff.buffId); });
+    notify::buffsRemoved(session, ended);
+    dropSummons(session, player, ids);
+}
+
+void makeRoom(net::Session& session, Player& player, const std::vector<data::TechniqueSummon>& units) {
+    const data::Tables& tables = data::Tables::get();
+    std::vector<uint32_t> again = summonsWhere(player, [&](const SceneEntity& entity) {
+        return std::any_of(units.begin(), units.end(), [&](const data::TechniqueSummon& unit) {
+            return unit.unitId == entity.configId;
+        });
+    });
+    dropSummons(session, player, again);
+    endSummons(session, player, summonsWhere(player, [&](const SceneEntity& entity) {
+        const data::SummonUnitInfo* old = tables.summonUnit(entity.configId);
+        if (old == nullptr || old->uniqueGroup.empty()) return false;
+        return std::any_of(units.begin(), units.end(), [&](const data::TechniqueSummon& unit) {
+            const data::SummonUnitInfo* fresh = tables.summonUnit(unit.unitId);
+            return fresh != nullptr && fresh->uniqueGroup == old->uniqueGroup;
+        });
+    }));
+}
+
 void summon(net::Session& session, Player& player, std::vector<SceneBuff>& added, const SceneEntity& caster,
             const data::TechniqueSummon& unit, const proto::MotionInfo* at) {
-    dropSummons(session, player, summonsOf(player, unit.unitId));
     const data::SummonUnitInfo* info = data::Tables::get().summonUnit(unit.unitId);
-    bool attached = unit.buffId != 0 || (info != nullptr && info->attachToCaster);
+    bool attached = unit.attached || (info != nullptr && info->attachToCaster);
+    int32_t lifeMs = unit.lifeTime < 0 ? -1 : static_cast<int32_t>(unit.lifeTime * 1000.0f);
+    if (unit.buffId == 0 && lifeMs < 0) lifeMs = kFieldLifeMs;
+
     SceneEntity entity;
     entity.entityId = player.sceneState().nextSummonEntityId();
     entity.kind = EntityKind::Summon;
     entity.configId = unit.unitId;
     entity.avatarId = caster.avatarId;
     entity.attachEntityId = attached ? caster.entityId : 0;
+    entity.casterEntityId = caster.entityId;
+    entity.expiresMs = lifeMs < 0 ? 0 : util::nowMs() + static_cast<uint64_t>(lifeMs);
+    for (uint32_t buffId : {unit.buffId, unit.followsBuffId}) {
+        if (buffId != 0) entity.casterBuffs.push_back(buffId);
+    }
     player.sceneState().add(entity);
 
-    int32_t lifeMs = unit.lifeTime < 0 ? -1 : static_cast<int32_t>(unit.lifeTime * 1000.0f);
-    if (unit.buffId == 0 && lifeMs < 0) lifeMs = kFieldLifeMs;
     proto::MotionInfo motion = toMotion(player.position());
     if (!attached && at != nullptr && at->pos.has()) {
         motion.pos = at->pos;
@@ -127,14 +164,49 @@ void summon(net::Session& session, Player& player, std::vector<SceneBuff>& added
     added.push_back(buff);
 }
 
+bool expired(const SceneBuff& buff, uint64_t nowMs) {
+    return buff.lifeTime >= 0 && buff.addedMs + static_cast<uint64_t>(buff.lifeTime * 1000.0f) <= nowMs;
+}
+
+bool endTechnique(net::Session& session, Player& player, const SceneEntity& caster,
+                  const data::TechniqueInfo& technique) {
+    std::vector<uint32_t> summons = summonsWhere(player, [&](const SceneEntity& entity) {
+        return entity.casterEntityId == caster.entityId;
+    });
+    uint64_t nowMs = util::nowMs();
+    bool running = !summons.empty();
+    std::vector<SceneBuff> ended;
+    for (const SceneBuff& buff : player.sceneState().buffs()) {
+        bool cast = std::any_of(technique.cast.begin(), technique.cast.end(),
+                                [&](const data::TechniqueBuff& own) { return own.id == buff.buffId; });
+        if (!cast || buff.entityId != caster.entityId) continue;
+        running = running || !expired(buff, nowMs);
+        ended.push_back({.entityId = buff.entityId, .buffId = buff.buffId});
+    }
+    if (!running) return false;
+    for (const SceneBuff& buff : ended) player.sceneState().removeBuff(buff.entityId, buff.buffId);
+    notify::buffsRemoved(session, ended);
+    endSummons(session, player, summons);
+    return true;
+}
+
 void castTechnique(net::Session& session, Player& player, const SceneEntity& caster,
-                   const proto::MotionInfo* at, const std::vector<uint32_t>& monsters = {}) {
+                   const proto::SceneCastSkillCsReq& req, const std::vector<uint32_t>& monsters = {}) {
     const data::TechniqueInfo* technique = techniqueOf(player, &caster);
     if (technique == nullptr) return;
 
     std::vector<SceneBuff> added;
-    addBuffs(player, added, caster.entityId, caster.avatarId, technique->cast);
-    for (const data::TechniqueSummon& unit : technique->summons) summon(session, player, added, caster, unit, at);
+    if (req.maze_ability_str.empty()) {
+        if (technique->toggles && endTechnique(session, player, caster, *technique)) return;
+        makeRoom(session, player, technique->summons);
+        addBuffs(player, added, caster.entityId, caster.avatarId, technique->cast);
+        for (const data::TechniqueSummon& unit : technique->summons) {
+            summon(session, player, added, caster, unit, targetMotion(req));
+        }
+    } else if (std::find(technique->endedBy.begin(), technique->endedBy.end(), req.maze_ability_str) !=
+               technique->endedBy.end()) {
+        endTechnique(session, player, caster, *technique);
+    }
     for (uint32_t monster : monsters) addBuffs(player, added, monster, caster.avatarId, technique->onHit);
     notify::buffsAdded(session, added);
 }
@@ -144,23 +216,19 @@ void swingAttack(net::Session& session, Player& player, const SceneEntity& caste
     if (technique == nullptr) return;
 
     std::vector<SceneBuff> cleared;
-    std::vector<uint32_t> summons;
     for (uint32_t buffId : technique->attackClears) {
-        for (const SceneBuff& buff : player.sceneState().buffs()) {
-            if (buff.entityId == caster.entityId && buff.buffId == buffId && buff.summonEntityId != 0) {
-                summons.push_back(buff.summonEntityId);
-            }
-        }
         if (player.sceneState().removeBuff(caster.entityId, buffId)) {
             cleared.push_back({.entityId = caster.entityId, .buffId = buffId});
         }
     }
     notify::buffsRemoved(session, cleared);
-    dropSummons(session, player, summons);
-}
-
-bool expired(const SceneBuff& buff, uint64_t nowMs) {
-    return buff.lifeTime >= 0 && buff.addedMs + static_cast<uint64_t>(buff.lifeTime * 1000.0f) <= nowMs;
+    endSummons(session, player, summonsWhere(player, [&](const SceneEntity& entity) {
+        return entity.casterEntityId == caster.entityId &&
+               std::any_of(entity.casterBuffs.begin(), entity.casterBuffs.end(), [&](uint32_t buffId) {
+                   return std::any_of(cleared.begin(), cleared.end(),
+                                      [&](const SceneBuff& buff) { return buff.buffId == buffId; });
+               });
+    }));
 }
 
 void consumeSceneBuffs(net::Session& session, Player& player, const std::vector<uint32_t>& fought) {
@@ -179,7 +247,7 @@ void consumeSceneBuffs(net::Session& session, Player& player, const std::vector<
         }
     }
     notify::buffsRemoved(session, consumed);
-    dropSummons(session, player, summonsOf(player));
+    dropSummons(session, player, summonsWhere(player, [](const SceneEntity&) { return true; }));
 }
 
 void syncMp(net::Session& session, const Player& player, proto::SyncLineupReason reason) {
@@ -187,6 +255,13 @@ void syncMp(net::Session& session, const Player& player, proto::SyncLineupReason
     sync.lineup = scene::activeLineup(player);
     sync.reason_list.push_back(reason);
     session.send(cmd::SyncLineupNotify, sync);
+}
+
+void payForCast(net::Session& session, Player& player, uint32_t castId, uint32_t points) {
+    player.sceneState().setPaid(castId);
+    scene::spendMp(player, points);
+    player.save();
+    syncMp(session, player, proto::SyncLineupReason::SyncLineupReason_SyncReasonNone);
 }
 
 void breakMpBoxes(net::Session& session, Player& player, const std::vector<uint32_t>& hit) {
@@ -288,21 +363,25 @@ void onSceneCastSkill(net::Session& session, const proto::SceneCastSkillCsReq& r
                    monsters.size());
 
     if (monsters.empty()) {
-        if (caster != nullptr && req.skill_index == kTechnique) castTechnique(session, *player, *caster, targetMotion(req));
+        if (caster != nullptr && req.skill_index == kTechnique) castTechnique(session, *player, *caster, req);
         if (caster != nullptr && req.skill_index == kBasicAttack) swingAttack(session, *player, *caster);
         session.send(cmd::SceneCastSkillScRsp, rsp);
         return;
     }
 
     const data::TechniqueInfo* technique = techniqueOf(*player, caster);
+    if (req.skill_index == kTechnique && technique != nullptr && technique->paysOnHit &&
+        !player->sceneState().hasPaid(req.cast_entity_id)) {
+        payForCast(session, *player, req.cast_entity_id, technique->cost);
+    }
     if (req.skill_index == kTechnique && technique != nullptr && !technique->startsBattle) {
-        castTechnique(session, *player, *caster, targetMotion(req), monsters);
+        castTechnique(session, *player, *caster, req, monsters);
         reportMonsters(rsp, monsters, proto::MonsterBattleType::MONSTER_BATTLE_TYPE_NO_BATTLE);
         session.send(cmd::SceneCastSkillScRsp, rsp);
         return;
     }
 
-    if (clearsFodder(*player, req.skill_index, caster)) {
+    if (req.skill_index == kTechnique && technique != nullptr && technique->defeatsNormals && !inChallenge(*player)) {
         bool allMinions = std::all_of(monsters.begin(), monsters.end(), [&](uint32_t entityId) {
             const SceneEntity* entity = player->sceneState().find(entityId);
             return entity != nullptr && isMinion(entity->configId);
@@ -334,9 +413,8 @@ void onSceneCastSkillCostMp(net::Session& session, const proto::SceneCastSkillCo
     Player* player = playerOf(session, "SceneCastSkillCostMp");
     if (player == nullptr) return;
 
-    scene::spendMp(*player);
-    player->save();
-    syncMp(session, *player, proto::SyncLineupReason::SyncLineupReason_SyncReasonNone);
+    const data::TechniqueInfo* technique = techniqueOf(*player, actorOf(*player, req.attacked_by_entity_id));
+    payForCast(session, *player, req.cast_entity_id, technique != nullptr ? technique->cost : 1);
 
     proto::SceneCastSkillCostMpScRsp rsp;
     rsp.retcode = 0;
@@ -656,6 +734,8 @@ void runTriggerTasks(net::Session& session, Player& player, const SceneEntity& u
         for (uint32_t target : targets) {
             const SceneEntity* entity = scene.find(target);
             if (entity == nullptr || entity->kind != EntityKind::Monster) continue;
+            if (task.normalOnly && (inChallenge(player) || !isMinion(entity->configId))) continue;
+            if (task.op == data::TriggerOp::RefreshBuff && !scene.hasBuff(target, task.buffId)) continue;
             if (task.op == data::TriggerOp::RemoveBuff) {
                 SceneBuff gone;
                 gone.entityId = target;
@@ -669,7 +749,7 @@ void runTriggerTasks(net::Session& session, Player& player, const SceneEntity& u
             buff.ownerAvatarId = unit.avatarId;
             buff.lifeTime = task.lifeTime > 0 ? task.lifeTime : -1.0f;
             buff.addedMs = util::nowMs();
-            buff.summonEntityId = unit.attachEntityId;
+            buff.summonEntityId = unit.entityId;
             scene.addBuff(buff);
             added.push_back(buff);
         }
@@ -729,6 +809,29 @@ void onRefreshTriggerByClient(net::Session& session, const proto::RefreshTrigger
     rsp.refresh_trigger = true;
     session.send(cmd::RefreshTriggerByClientScRsp, rsp);
 }
+
+void onDeleteSummonUnit(net::Session& session, const proto::DeleteSummonUnitCsReq& req) {
+    if (Player* player = session.player()) {
+        endSummons(session, *player, summonsWhere(*player, [&](const SceneEntity& entity) {
+            return std::find(req.entity_id_list.begin(), req.entity_id_list.end(), entity.entityId) !=
+                   req.entity_id_list.end();
+        }));
+    }
+    proto::DeleteSummonUnitScRsp rsp;
+    rsp.retcode = 0;
+    rsp.entity_id_list = req.entity_id_list;
+    session.send(cmd::DeleteSummonUnitScRsp, rsp);
+}
+
+void expireSummons(net::Session& session) {
+    Player* player = session.player();
+    if (player == nullptr) return;
+    uint64_t nowMs = util::nowMs();
+    std::vector<uint32_t> over = summonsWhere(*player, [&](const SceneEntity& entity) {
+        return entity.expiresMs != 0 && entity.expiresMs <= nowMs;
+    });
+    if (!over.empty()) endSummons(session, *player, over);
+}
 }
 
 void registerBattleHandlers() {
@@ -751,5 +854,7 @@ void registerBattleHandlers() {
     net::on<proto::CocoonSweepCsReq>(cmd::CocoonSweepCsReq, onCocoonSweep);
     net::on<proto::FarmElementSweepCsReq>(cmd::FarmElementSweepCsReq, onFarmElementSweep);
     net::on<proto::RefreshTriggerByClientCsReq>(cmd::RefreshTriggerByClientCsReq, onRefreshTriggerByClient);
+    net::on<proto::DeleteSummonUnitCsReq>(cmd::DeleteSummonUnitCsReq, onDeleteSummonUnit);
+    net::Handlers::get().onUpdate(expireSummons);
 }
 }

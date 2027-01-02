@@ -49,6 +49,7 @@ proto::MotionInfo motionOf(const data::ResVector& pos, const data::ResVector& ro
 void SceneState::reset() {
     entities_.clear();
     buffs_.clear();
+    paidCast_ = 0;
     propCursor_ = kPropEntityIdBase;
     npcCursor_ = kNpcEntityIdBase;
     monsterCursor_ = kMonsterEntityIdBase;
@@ -70,6 +71,12 @@ void SceneState::removeKind(EntityKind kind) {
 void SceneState::addBuff(const SceneBuff& buff) {
     removeBuff(buff.entityId, buff.buffId);
     buffs_.push_back(buff);
+}
+
+bool SceneState::hasBuff(uint32_t entityId, uint32_t buffId) const {
+    return std::any_of(buffs_.begin(), buffs_.end(), [&](const SceneBuff& b) {
+        return b.entityId == entityId && b.buffId == buffId;
+    });
 }
 
 bool SceneState::removeBuff(uint32_t entityId, uint32_t buffId) {
@@ -146,20 +153,20 @@ uint32_t activeLeader(const Player& player) {
     return player.lineups().leaderSlot(player.lineups().curIndex());
 }
 
-void spendMp(Player& player) {
+void spendMp(Player& player, uint32_t points) {
     if (player.tierce().active) {
         TierceRun& run = player.tierce();
-        ++run.mpUsed[std::min<uint32_t>(run.stage, 2)];
+        run.mpUsed[std::min<uint32_t>(run.stage, 2)] += points;
     } else if (player.challenge().active) {
         ChallengeRun& run = player.challenge();
-        ++run.mpUsed[run.stage > 1 ? 1 : 0];
+        run.mpUsed[run.stage > 1 ? 1 : 0] += points;
     } else if (player.peak().active) {
-        ++player.peak().mpUsed;
+        player.peak().mpUsed += points;
     } else if (player.horizArena().active) {
-        ++player.horizArena().mpUsed;
+        player.horizArena().mpUsed += points;
     } else {
         LineupBook& book = player.lineups();
-        book.setMp(book.mp() > 0 ? book.mp() - 1 : 0);
+        book.setMp(book.mp() > points ? book.mp() - points : 0);
     }
 }
 

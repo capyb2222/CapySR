@@ -402,10 +402,17 @@ bool Tables::loadTechniques(const std::string& path) {
         info.cast = buffsOf("cast");
         info.onHit = buffsOf("on_hit");
         info.attackClears = entry.value("attack_clears", std::vector<uint32_t>{});
+        info.cost = entry.value("cost", 1u);
         info.startsBattle = !entry.value("no_battle", false);
+        info.toggles = entry.value("toggles", false);
+        info.defeatsNormals = entry.value("defeats_normals", false);
+        info.paysOnHit = entry.value("pays_on_hit", false);
+        info.endedBy = entry.value("ended_by", std::vector<std::string>{});
         for (const json& summon : entry.value("summons", json::array())) {
             TechniqueSummon unit;
             unit.buffId = summon.value("buff", 0u);
+            unit.followsBuffId = summon.value("follows", 0u);
+            unit.attached = summon.value("attach", false);
             unit.unitId = summon.value("unit", 0u);
             unit.lifeTime = summon.value("life", -1.0f);
             if (unit.unitId != 0) info.summons.push_back(unit);
@@ -421,6 +428,7 @@ bool Tables::loadTechniques(const std::string& path) {
             if (!entry.is_object()) continue;
             TriggerTask task;
             task.lifeTime = entry.value("life", -1.0f);
+            task.normalOnly = entry.value("normal_only", false);
             if (entry.contains("add")) {
                 task.buffId = entry.value("add", 0u);
             } else if (entry.contains("remove")) {
@@ -444,6 +452,7 @@ bool Tables::loadTechniques(const std::string& path) {
             if (unitId == 0 || !entry.is_object()) continue;
             SummonUnitInfo unit;
             unit.attachToCaster = entry.value("attach", false);
+            unit.uniqueGroup = entry.value("group", std::string{});
             json triggers = entry.value("triggers", json::object());
             for (const auto& [name, trigger] : triggers.items()) {
                 if (!trigger.is_object()) continue;
@@ -571,6 +580,7 @@ bool Tables::load(const std::vector<std::string>& sources) {
             info.rarity = rarityOf(*row);
             uint32_t spNeed = u32(*row, "SPNeed");
             info.spNeed = spNeed != 0 ? spNeed * 100 : 10000;
+            info.usesEnergy = spNeed != 0;
             info.attackBuffId = attackBuffForElement(info.damageType);
             avatars_.emplace(id, std::move(info));
         }
@@ -591,6 +601,7 @@ bool Tables::load(const std::vector<std::string>& sources) {
         for (const json* row : table("AvatarMazeBuff.json")) {
             uint32_t id = u32(*row, "ID");
             if (id == 0) continue;
+            avatarBuffs_.insert(id);
             if (str(*row, "InBattleBindingType") == "CharacterAbility") {
                 abilityBuffParams_.emplace(id, numberList(*row, "ParamList"));
             }
@@ -631,6 +642,7 @@ bool Tables::load(const std::vector<std::string>& sources) {
             point.level = u32(*row, "Level", 1);
             point.maxLevel = u32(*row, "MaxLevel", 1);
             point.anchorType = anchorNumber(str(*row, "AnchorType"));
+            point.enhancedId = u32(*row, "EnhancedID");
             point.defaultUnlock = boolOf(*row, "DefaultUnlock");
             points.push_back(point);
             ++skillPointCount_;
@@ -1014,6 +1026,8 @@ bool Tables::load(const std::vector<std::string>& sources) {
             }
         };
         challengeTierces("ChallengeMazeTierce.json");
+        challengeTierces("ChallengeStoryMazeTierce.json");
+        challengeTierces("ChallengeBossMazeTierce.json");
         challengeTierces("ChallengeMazeTierceConfig.json");
 
         for (const json* row : table("ChallengeStoryMazeExtra.json")) {

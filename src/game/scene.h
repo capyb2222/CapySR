@@ -42,6 +42,9 @@ struct SceneEntity {
     uint32_t avatarId = 0;
     uint32_t state = 0;
     uint32_t attachEntityId = 0;
+    uint32_t casterEntityId = 0;
+    uint64_t expiresMs = 0;
+    std::vector<uint32_t> casterBuffs;
     std::map<std::string, std::vector<uint32_t>> caught;
 };
 
@@ -67,9 +70,13 @@ public:
     const std::vector<SceneEntity>& entities() const { return entities_; }
 
     void addBuff(const SceneBuff& buff);
+    bool hasBuff(uint32_t entityId, uint32_t buffId) const;
     bool removeBuff(uint32_t entityId, uint32_t buffId);
     std::vector<SceneBuff> takeBuffs();
     const std::vector<SceneBuff>& buffs() const { return buffs_; }
+
+    bool hasPaid(uint32_t castId) const { return castId != 0 && castId == paidCast_; }
+    void setPaid(uint32_t castId) { paidCast_ = castId; }
 
     const Position& spawn() const { return spawn_; }
     void setSpawn(const Position& at) { spawn_ = at; }
@@ -83,6 +90,7 @@ private:
     std::vector<SceneEntity> entities_;
     std::vector<SceneBuff> buffs_;
     Position spawn_;
+    uint32_t paidCast_ = 0;
     uint32_t propCursor_ = kPropEntityIdBase;
     uint32_t npcCursor_ = kNpcEntityIdBase;
     uint32_t monsterCursor_ = kMonsterEntityIdBase;
@@ -106,7 +114,7 @@ proto::LineupInfo lineupInfo(const Player& player);
 proto::LineupInfo activeLineup(const Player& player);
 uint32_t activeLeader(const Player& player);
 void setActiveLeader(Player& player, uint32_t slot);
-void spendMp(Player& player);
+void spendMp(Player& player, uint32_t points);
 proto::SceneMapInfo mapInfo(const Player& player, uint32_t floorId);
 
 proto::SceneEntityGroupInfo actorGroup(Player& player, const Position& at);

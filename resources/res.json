@@ -165869,7 +165869,7 @@
         "planeType": 4,
         "worldId": 999,
         "sections": [],
-        "savedValues": {}
+        "savedValues": {"SoundGroupState": 0}
       }
     },
     "3000204": {
@@ -166969,7 +166969,7 @@
         "planeType": 4,
         "worldId": 999,
         "sections": [],
-        "savedValues": {}
+        "savedValues": {"FSV_KeyLevel": 1, "Bird": 0, "RotLevel_01": 0, "KeyLevelChange": 0, "MapChange": 1}
       }
     },
     "3012603": {
@@ -167320,7 +167320,54 @@
         "planeType": 4,
         "worldId": 999,
         "sections": [],
-        "savedValues": {}
+        "savedValues": {
+          "SceneStateByMainMission": 0,
+          "FSV_StatueLeft": 0,
+          "FSV_StatueRight": 0,
+          "FSV_SStatueRight01": 0,
+          "FSV_SStatueRight02": 0,
+          "FSV_SStatueLeft01": 0,
+          "FSV_SStatueLeft02": 0,
+          "FSV_StatueLeft_Day": 0,
+          "FSV_StatueRight_Day": 0,
+          "FSV_SStatueRight01_Day": 0,
+          "FSV_SStatueRight02_Day": 0,
+          "FSV_SStatueLeft01_Day": 0,
+          "FSV_SStatueLeft02_Day": 0,
+          "FSV_StartingGateState": 0,
+          "FSV_LeftFireState": 0,
+          "FSV_RightFireState": 0,
+          "FSV_Roadblocks1State": 0,
+          "FSV_Roadblocks2State": 0,
+          "FSV_Roadblocks3State": 0,
+          "FSV_LeftStatueState": 0,
+          "FSV_RightStatueState": 0,
+          "FSV_PlayingRoom1DoorState": 0,
+          "FSV_PlayingRoom3DoorState": 0,
+          "FSV_EraSwitched_Infusion": 0,
+          "FSV_OracleMachine_Ball_1": 0,
+          "FSV_CenterPlatform_Night": 0,
+          "FSV_CenterPlatform_Day": 0,
+          "FSV_ZhuHunBattle": 0,
+          "FSV_Activity303": 0,
+          "FSV_OracleMachine_Bridge_1": 0,
+          "FSV_UnlockElevator_R11": 0,
+          "FSV_R11_Puzzle_State": 0,
+          "FSV_QTEGotchard_RewardGet_01": 0,
+          "FSV_QTEGotchard_RewardGet_02": 0,
+          "FSV_OracleMachine_Chest_1": 0,
+          "FSV_OracleMachine_Chest_2": 0,
+          "FSV_AllStatueReady": 0,
+          "FSV_LeftStatueState_1st": 0,
+          "FSV_RightStatueState_1st": 0,
+          "FSV_2F_Ball_1": 0,
+          "FSV_Caishi_LeftBall_1": 0,
+          "FSV_Caishi_RightBall_1": 0,
+          "FSV_GoldenSpear": 0,
+          "FSV_JumpFirstRoom": 0,
+          "FSV_JumpSecondRoom": 0,
+          "FSV_SkipPuzzle_Infusion": 0
+        }
       }
     },
     "3013101": {
@@ -167880,7 +167927,13 @@
           "FSV_EntranceUnlockZX": 1,
           "FSV_1054110_Pedestrian_1": 100,
           "FSV_1054110_Pedestrian_2": 200,
-          "FSV_1054110_Pedestrian_3": 150
+          "FSV_1054110_Pedestrian_3": 150,
+          "FSV_430AirBattleState": 0,
+          "FSV_DevilCityTeleportUnlock": 0,
+          "FSV_avatarMainMission": 0,
+          "FSV_SubTutorial": 0,
+          "FSV_FluteMoonState": 0,
+          "FSV_Crowd662": 0
         }
       }
     },
@@ -167953,7 +168006,39 @@
         "planeType": 4,
         "worldId": 999,
         "sections": [],
-        "savedValues": {}
+        "savedValues": {
+          "FSV_Lobby02_2F_Door": 0,
+          "FSV_Lobby02_Corridor_Block": 0,
+          "FSV_Building03_Door": 0,
+          "FSV_OldRoom_Corridor_Door": 0,
+          "FSV_Lobby03Headmaster_Door": 0,
+          "FSV_FirstMainMission_Lock": 0,
+          "FSV_ConjuringRoom _Door": 0,
+          "FSV_Archives_Door": 0,
+          "FSV_5D_ArtRoom_Wall": 0,
+          "FSV_Rooftop_Door": 0,
+          "FSV_GymRoom_Door": 0,
+          "FSV_Lobby02_1F_2F": 0,
+          "FSV_Lobby02_Corridor_CLBlock": 0,
+          "SceneStateByMainMission": 0,
+          "FSV_Gym_SecretRoom": 0,
+          "FSV_AnywhereDoor01": 0,
+          "FSV_OldRoom_Door": 0,
+          "FSV_GetMountainMoon": 0,
+          "FSV_SubStateByMainMission": 0,
+          "FSV_OceanWave": 0,
+          "FSV_Load_G311": 0,
+          "FSV_Gym_Platform_Controller": 0,
+          "FSV_Lobby01_Corridor_Block": 0,
+          "FSV_UnlockFlute2050101": 0,
+          "FSV_5D_Class": 0,
+          "FSV_TeleportPMCY": 0,
+          "FSV_5D_Class_Locked": 0,
+          "FSV_UnlockLimao20501": 0,
+          "FSV_DuskRoomDoor": 0,
+          "FSV_DustDuelState": 0,
+          "FSV_longJieNPC": 0
+        }
       }
     },
     "3014003": {
@@ -167986,7 +168071,35 @@
         "planeType": 4,
         "worldId": 999,
         "sections": [],
-        "savedValues": {}
+        "savedValues": {
+          "SceneStateByMainMission": 0,
+          "SeaCondition": 0,
+          "FSV_MoonBossClear": 0,
+          "FSV_Office": 0,
+          "FSV_Gang": 0,
+          "FSV_CrossRiverEnter_Tingyun": 0,
+          "FSV_Office_Yinlang": 0,
+          "FSV_GechuanMissionFinished": 0,
+          "FSV_AnywhereDoor01": 0,
+          "FSV_FiveDim_FlyCar_Enable": 0,
+          "FSV_BuSiTuLoad": 0,
+          "FSV_OfficeOpen": 0,
+          "FSV_5DBridgeOpen": 0,
+          "FSV_5DBridgeUnlock": 0,
+          "FSV_RandomLili": 0,
+          "FSV_SwitchConnection": 0,
+          "FSV_LiliEvent": 0,
+          "FSV_LiliForMission": 0,
+          "FSV_UnlockFlute2050301": 0,
+          "FSV_UnlockLimao20503": 0,
+          "FSV_FiveDim_DownCar_Enable": 0,
+          "FSV_Busitu": 0,
+          "FSV_4.4FateCup": 0,
+          "FSV_4.4FateBoard": 0,
+          "FSV_4.4Fate_BlackBoard": 0,
+          "FSV_BaosheDoor": 0,
+          "FSV_Moon": 0
+        }
       }
     },
     "3014101": {
@@ -219033,7 +219146,21 @@
         "planeType": 8,
         "worldId": 999,
         "sections": [],
-        "savedValues": {}
+        "savedValues": {
+          "FSV_Constellation01": 1,
+          "FSV_Constellation02": 1,
+          "FSV_Constellation03": 1,
+          "FSV_Constellation04": 1,
+          "FSV_Constellation05": 1,
+          "FSV_Constellation06": 1,
+          "FSV_Constellation07": 1,
+          "FSV_Constellation08": 1,
+          "FSV_Constellation09": 1,
+          "FSV_Constellation10": 1,
+          "FSV_Constellation11": 1,
+          "FSV_Constellation12": 1,
+          "FSV_StageSwitch": 1
+        }
       }
     },
     "30540001": {
@@ -219117,7 +219244,13 @@
           "FSV_EntranceUnlockZX": 1,
           "FSV_1054110_Pedestrian_1": 100,
           "FSV_1054110_Pedestrian_2": 200,
-          "FSV_1054110_Pedestrian_3": 150
+          "FSV_1054110_Pedestrian_3": 150,
+          "FSV_430AirBattleState": 0,
+          "FSV_DevilCityTeleportUnlock": 0,
+          "FSV_avatarMainMission": 0,
+          "FSV_SubTutorial": 0,
+          "FSV_FluteMoonState": 0,
+          "FSV_Crowd662": 0
         }
       }
     },
@@ -219223,7 +219356,13 @@
           "FSV_1054110_Pedestrian_2": 200,
           "FSV_1054110_Pedestrian_3": 150,
           "FSV_EntranceUnlockHY": 1,
-          "MonsterKilled": 1
+          "MonsterKilled": 1,
+          "FSV_430AirBattleState": 0,
+          "FSV_DevilCityTeleportUnlock": 0,
+          "FSV_avatarMainMission": 0,
+          "FSV_SubTutorial": 0,
+          "FSV_FluteMoonState": 0,
+          "FSV_Crowd662": 0
         }
       }
     },
@@ -219330,7 +219469,12 @@
           "FSV_1054110_Pedestrian_3": 150,
           "FSV_EntranceUnlockHY": 2,
           "FSV_430AirBattleState": 3,
-          "MonsterKilled": 1
+          "MonsterKilled": 1,
+          "FSV_DevilCityTeleportUnlock": 0,
+          "FSV_avatarMainMission": 0,
+          "FSV_SubTutorial": 0,
+          "FSV_FluteMoonState": 0,
+          "FSV_Crowd662": 0
         }
       }
     },
@@ -277046,7 +277190,259 @@
         "planeType": 4,
         "worldId": 999,
         "sections": [],
-        "savedValues": {}
+        "savedValues": {
+          "FSV_SpaceFoldDone": 0,
+          "FSV_SpaceFold_Pre_Done": 0,
+          "FSV_System_LocalWeather": 0,
+          "FSV_SpaceFold_Debug": 0,
+          "FSV_Mascot_FirstInt": 0,
+          "FSV_Train_Upgraded": 0,
+          "FSV_UFOTower_Activate": 0,
+          "FSV_SanitizingDoor_Unlock": 0,
+          "FSV_AllElevatorLevel_Unlocked": 0,
+          "FSV_BroadcastTrailblazerVoice": 0,
+          "FSV_Elevator01_Floor": 0,
+          "FSV_UFOBUS_Taken": 0,
+          "FSV_FlowerInGlass01": 0,
+          "FSV_FlowerInGlass02": 0,
+          "FSV_FlowerInGlass03": 0,
+          "FSV_FlowerInGlass04": 0,
+          "FSV_XSRL": 0,
+          "FSV_TrainHead01": 0,
+          "FSV_Translate": 0,
+          "FSV_BopMissionFinish_01": 0,
+          "FSV_BopMissionFinish_02": 0,
+          "FSV_Finish5000600": 0
+        }
+      }
+    },
+    "3014802": {
+      "P30148_F30148002": {
+        "scenes": {
+          "5": {
+            "monsters": [
+              {"groupId": 5, "instId": 200001, "pos": {"x": -112928, "y": -764226, "z": -180604}, "rot": {"x": 0, "y": 0, "z": 0}, "eventId": 99999011, "monsterId": 1002040}
+            ],
+            "npcs": [],
+            "props": [],
+            "teleports": {},
+            "chests": [],
+            "finishedSubMissions": [],
+            "finishedMainMissions": []
+          },
+          "6": {
+            "monsters": [
+              {"groupId": 6, "instId": 200001, "pos": {"x": -112928, "y": -764226, "z": -180604}, "rot": {"x": 0, "y": 0, "z": 0}, "eventId": 99999011, "monsterId": 1002040}
+            ],
+            "npcs": [],
+            "props": [],
+            "teleports": {},
+            "chests": [],
+            "finishedSubMissions": [],
+            "finishedMainMissions": []
+          }
+        },
+        "isEnteredSceneInfo": true,
+        "planeType": 4,
+        "worldId": 999,
+        "sections": [],
+        "savedValues": {
+          "FSV_RoadState": 0,
+          "FSV_JigsawManState": 0,
+          "FSV_FD_TapeChase": 0,
+          "FSV_ShuttleBus_Leave": 0,
+          "FSV_TapeDecoState": 0,
+          "FSV_SecurityCheck": 0,
+          "FSV_Tape1State": 0,
+          "FSV_Tape2State": 0,
+          "FSV_TapeContained": 0,
+          "FSV_ProjectionContainZone": 0,
+          "FSV_ZZZShutter": 0,
+          "FSV_ZZZEntry": 0,
+          "FSV_Shutter_March7th": 0,
+          "FSV_Shutter_Spike": 0,
+          "FSV_RoomSwitch": 0,
+          "FSV_ShuttleBus_Visible": 0,
+          "FSV_Fridge": 0,
+          "FSV_Portal": 0,
+          "FSV_ProjectorPortal": 0,
+          "FSV_FirstTour": 0,
+          "FSV_FilmState": 0,
+          "FSV_FilmCount": 0,
+          "FSV_ProjectionState": 0,
+          "FSV_ZZZActivityState": 0,
+          "SceneStateByMainMission": 0,
+          "FSV_ChallengeHorizEntry": 0,
+          "FSV_CentralHallLock": 0,
+          "FSV_ScreenContent": 0,
+          "FSV_ZZZFridge": 0,
+          "FSV_ZZZFD": 0,
+          "FSV_EventPaperBox": 0
+        }
+      }
+    },
+    "3015003": {
+      "P30150_F30150003": {
+        "scenes": {
+          "2": {
+            "monsters": [],
+            "npcs": [],
+            "props": [{"groupId": 2, "instId": 300005, "pos": {"x": 0, "y": 0, "z": 0}, "rot": {"x": 0, "y": 0, "z": 0}, "propId": 100, "propState": 0}],
+            "teleports": {},
+            "chests": [],
+            "finishedSubMissions": [],
+            "finishedMainMissions": []
+          },
+          "3": {
+            "monsters": [],
+            "npcs": [],
+            "props": [{"groupId": 3, "instId": 300005, "pos": {"x": 900000, "y": 101000, "z": 0}, "rot": {"x": 0, "y": 0, "z": 0}, "propId": 100, "propState": 0}],
+            "teleports": {},
+            "chests": [],
+            "finishedSubMissions": [],
+            "finishedMainMissions": []
+          },
+          "14": {
+            "monsters": [
+              {"groupId": 14, "instId": 200001, "pos": {"x": 1805526, "y": -21320, "z": 10}, "rot": {"x": 0, "y": 270000, "z": 0}, "eventId": 99999011, "monsterId": 1002040}
+            ],
+            "npcs": [],
+            "props": [],
+            "teleports": {},
+            "chests": [],
+            "finishedSubMissions": [],
+            "finishedMainMissions": []
+          },
+          "15": {
+            "monsters": [
+              {"groupId": 15, "instId": 200001, "pos": {"x": 1805526, "y": -21320, "z": 10}, "rot": {"x": 0, "y": 270000, "z": 0}, "eventId": 99999011, "monsterId": 1002040}
+            ],
+            "npcs": [],
+            "props": [],
+            "teleports": {},
+            "chests": [],
+            "finishedSubMissions": [],
+            "finishedMainMissions": []
+          }
+        },
+        "isEnteredSceneInfo": true,
+        "planeType": 4,
+        "worldId": 999,
+        "sections": [],
+        "savedValues": {
+          "FSV_C002FM": 0,
+          "FSV_C002FM_01": 0,
+          "FSV_C002FM_02": 0,
+          "FSV_C002FM_03": 0,
+          "FSV_CurPuzzleID": 0,
+          "FSV_C002BattlePhase": 0,
+          "FSV_NameCheck": 0,
+          "FSV_C002BaguaInteractState": 0,
+          "FSV_BopMissionFinish_01": 0,
+          "FSV_BopMissionFinish_02": 0,
+          "FSV_CannonState": 0,
+          "FSV_C002S99MainUFOUnlocked": 0,
+          "FSV_C002C01FrontUFOUnlocked": 0,
+          "FSV_C002S99BaguaLocked": 0,
+          "FSV_C002C01BaguaLocked": 0,
+          "FSV_C002FinalBossUFOUnlocked": 0,
+          "FSV_C002SupplyElevatorUnlocked": 0
+        }
+      }
+    },
+    "3014601": {
+      "P30146_F30146001": {
+        "scenes": {
+          "6": {
+            "monsters": [
+              {"groupId": 6, "instId": 200001, "pos": {"x": -204790, "y": -163012, "z": -3470}, "rot": {"x": 0, "y": 70000, "z": 0}, "eventId": 99999011, "monsterId": 1002040}
+            ],
+            "npcs": [],
+            "props": [],
+            "teleports": {},
+            "chests": [],
+            "finishedSubMissions": [],
+            "finishedMainMissions": []
+          },
+          "7": {
+            "monsters": [
+              {"groupId": 7, "instId": 200001, "pos": {"x": -204790, "y": -163012, "z": -3470}, "rot": {"x": 0, "y": 70000, "z": 0}, "eventId": 99999011, "monsterId": 1002040}
+            ],
+            "npcs": [],
+            "props": [],
+            "teleports": {},
+            "chests": [],
+            "finishedSubMissions": [],
+            "finishedMainMissions": []
+          },
+          "8": {
+            "monsters": [
+              {"groupId": 8, "instId": 200001, "pos": {"x": -218690, "y": -197641, "z": -15570}, "rot": {"x": 0, "y": 270000, "z": 0}, "eventId": 99999011, "monsterId": 1002040}
+            ],
+            "npcs": [],
+            "props": [],
+            "teleports": {},
+            "chests": [],
+            "finishedSubMissions": [],
+            "finishedMainMissions": []
+          },
+          "9": {
+            "monsters": [
+              {"groupId": 9, "instId": 200001, "pos": {"x": -218690, "y": -197641, "z": -15570}, "rot": {"x": 0, "y": 270000, "z": 0}, "eventId": 99999011, "monsterId": 1002040}
+            ],
+            "npcs": [],
+            "props": [],
+            "teleports": {},
+            "chests": [],
+            "finishedSubMissions": [],
+            "finishedMainMissions": []
+          },
+          "10": {
+            "monsters": [
+              {"groupId": 10, "instId": 200001, "pos": {"x": -218690, "y": -197641, "z": -15570}, "rot": {"x": 0, "y": 270000, "z": 0}, "eventId": 99999011, "monsterId": 1002040}
+            ],
+            "npcs": [],
+            "props": [],
+            "teleports": {},
+            "chests": [],
+            "finishedSubMissions": [],
+            "finishedMainMissions": []
+          },
+          "16": {
+            "monsters": [],
+            "npcs": [],
+            "props": [{"groupId": 16, "instId": 300001, "pos": {"x": -231080, "y": -197392, "z": -15390}, "rot": {"x": 0, "y": 270000, "z": 0}, "propId": 100, "propState": 0}],
+            "teleports": {},
+            "chests": [],
+            "finishedSubMissions": [],
+            "finishedMainMissions": []
+          }
+        },
+        "isEnteredSceneInfo": true,
+        "planeType": 4,
+        "worldId": 999,
+        "sections": [],
+        "savedValues": {
+          "FSV_FinalRoomState": 0,
+          "8046114_entrance_active": 0,
+          "FSV_IsInFiveDim": 0,
+          "FSV_FinalTunnelState": 0,
+          "FSV_FinishMainLineFD1": 0,
+          "FSV_FinishMainLineFD2": 0,
+          "FSV_FinishMainLineFD3": 0,
+          "FSV_FinishMainLineFD4": 0,
+          "FSV_FinishMainLineFD5": 0,
+          "FSV_FinishMainLineFD6": 0,
+          "FSV_FinalTunnelGateState": 0,
+          "FSV_46ActivityAfterNPC": 0,
+          "FSV_WorkLinePartHead": 0,
+          "FSV_WorkLinePartWing": 0,
+          "FSV_WorkLinePartTail": 0,
+          "FSV_WorkLinePartPaint": 0,
+          "FSV_460PetEntranceOpen": 0,
+          "FSV_WorkLinePartCore": 0,
+          "SceneStateByMainMission": 0
+        }
       }
     }
   },
@@ -277552,7 +277948,10 @@
     "44303003": 44303003,
     "44305002": 44305002,
     "20581001": 2058101,
-    "30150001": 3015001
+    "30150001": 3015001,
+    "30148002": 3014802,
+    "30150003": 3015003,
+    "30146001": 3014601
   },
   "relicAvatarRecommend": {
     "101": [1105, 1110, 1203, 1211, 1217, 1222, 1301, 1409],

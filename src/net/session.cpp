@@ -177,7 +177,10 @@ void Session::flushOutbound() {
 void Session::update(uint32_t nowMs) {
     std::lock_guard lock(mutex_);
     if (kcp_) ikcp_update(kcp_, nowMs);
-    if (player_) player_->savePending();
+    if (player_) {
+        player_->savePending();
+        for (const UpdateFn& step : Handlers::get().updates()) step(*this);
+    }
     if (emptyReplyCount_ != 0 && util::nowMs() >= lastEmptyReplyMs_ + kEmptyReplyQuietMs) {
         flushEmptyReplies();
     }
